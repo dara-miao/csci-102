@@ -1,0 +1,458 @@
+<!doctype html>
+<html>
+<head>
+	<link rel="stylesheet" href="https://bytes.usc.edu/cs102/style/style.css" />
+	<link rel="stylesheet" href="https://bytes.usc.edu/cs102/style/pygments.css" />
+    <!-- <link rel="stylesheet" href="https://bytes.usc.edu/cs102/assets/css/styles.css"> -->
+	<link rel="shortcut icon" href="favicon.ico" />
+	
+	<meta name="viewport" content="width=device-width, initial-scale=0.9, user-scalable=no" />
+	<meta charset="UTF-8">
+	
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.9.0/jquery.min.js"></script>
+  <script type="text/javascript" src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+	<script src="https://bytes.usc.edu/cs102/js/jquery-scrolltofixed-min.js"></script>
+	<script type="text/javascript">
+		$(document).ready(function() {
+		    $('#sidebar').scrollToFixed( { 
+		    	marginTop: 70,
+		    	fixed: function() { $(this).css("box-sizing", "inherit"); },
+		    	unfixed: function() { $(this).css("box-sizing", "border-box"); }
+		    });
+		});
+	</script>
+	<title>CSCI 102 &ndash; HW 9</title>
+</head>
+<!--
+<body><p>Regex Trap for ITS Disclaimer</p></body>
+-->
+<body>
+	<div id="top_bar">
+		<div class="center">
+			<div id="logo_wrapper">
+				<a href="https://usc.edu"><div id="logo"></div></a>
+			</div>
+		</div>
+	</div>
+	<header>	
+		<div class="center">
+			<h1>
+				<span>CSCI 102 - Fall 2026</span>
+				Fundamentals of Computation
+			</h1>
+		</div>
+	</header>
+	<div id="content" class="center">
+
+	<div id="main">
+		<h2 id="hw-9">HW 9</h2>
+
+<p>You will write a program that utilizes <strong>arrays</strong>.</p>
+
+<h3 id="writing-your-code">Writing Your Code</h3>
+
+<p>There are <strong>2 parts</strong> to this assignment. Each will be submitted through <a href="http://www.vocareum.com">Vocareum</a>. We recommend you use the web-based editor and compiler available through Vocareum.</p>
+
+<h3 id="program-1---counting-occurrences-of-numbers--9-to-9">Program 1 - Counting Occurrences of numbers [-9 to +9]</h3>
+
+<h4 id="description--requirements">Description &amp; Requirements</h4>
+
+<p>In this program, the user will enter two digit positive and negative integers (i.e. -99 to +99) but your job is to only count the number of occurrences of each integer between [-9 and +9], inclusive. When the user types <code class="language-plaintext highlighter-rouge">100</code> or <code class="language-plaintext highlighter-rouge">-100</code> the program should exit and print out the statistics of how many times each integer between [-9 and +9] occurred as well as how many numbers outside the range of [-9 to +9] occurred.</p>
+
+<p>You may assume the user will never type in a number that has magnitude (absolute value) of 101 or more.</p>
+
+<p><strong>Hints</strong>: Arrays act like tables mapping an index to some desired value. Here we want to map the integer we receive -9 to +9 to the number of times we’ve entered that value. However, array indexing must be 0 to n-1 (indexes cannot be negative). Can you do some math to convert a value in the range <code class="language-plaintext highlighter-rouge">[-9 +9]</code> to <code class="language-plaintext highlighter-rouge">[0-18]</code>.</p>
+
+<h4 id="other-requirements">Other Requirements</h4>
+
+<ul>
+  <li>You must use an array to store the counts of the numbers between -9 and +9</li>
+  <li>There is no upper bound on how many values the user may enter before <code class="language-plaintext highlighter-rouge">100</code> or <code class="language-plaintext highlighter-rouge">-100</code> is input. It may seem like you need array to store the input values, but if you can process an input immediately and do not need it again, you don’t need an array to store the values. Just process them and move on. Consider what the needs are for this program.</li>
+  <li>Your output should list each number from -9 to +9 on a separate line followed by a colon and a space (<code class="language-plaintext highlighter-rouge">:</code>) and then the number of times that number was entered (i.e. number of occurrences). After printing out those 19 lines, you should output a final line that reads <code class="language-plaintext highlighter-rouge">Out Of Range: n</code> where <code class="language-plaintext highlighter-rouge">n</code> is the actual number of values that were entered but outside the range -9 to +9. <strong>You must follow this format or our auto checker will not work and you will lose points.</strong></li>
+</ul>
+
+<h4 id="example-1">Example 1</h4>
+
+<p>If the user entered:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>-10 -1 5 7 99 5 100
+</code></pre></div></div>
+
+<p>Your program should output <strong>exactly</strong> the lines:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>-9: 0
+-8: 0
+-7: 0
+-6: 0
+-5: 0
+-4: 0
+-3: 0
+-2: 0
+-1: 1
+0: 0
+1: 0
+2: 0
+3: 0
+4: 0
+5: 2
+6: 0
+7: 1
+8: 0
+9: 0
+Out Of Range: 2
+</code></pre></div></div>
+
+<p>This output results because the number <code class="language-plaintext highlighter-rouge">-1</code> is entered once, <code class="language-plaintext highlighter-rouge">5</code> is entered twice, <code class="language-plaintext highlighter-rouge">7</code> is entered once, and the other 2 numbers are outside the range of -9 to +9. <code class="language-plaintext highlighter-rouge">100</code> causes the program to exit and is <em>NOT</em> counted.</p>
+
+<h4 id="example-2">Example 2</h4>
+
+<p>If the user entered:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>-10 -1 9 -10 2 7 -5 5 -1 -7 -4 -3 -10 -7 -3 -12 -1 3 9 -11 -100
+</code></pre></div></div>
+
+<p>Your program should output <strong>exactly</strong> the lines:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>-9: 0
+-8: 0
+-7: 2
+-6: 0
+-5: 1
+-4: 1
+-3: 2
+-2: 0
+-1: 3
+0: 0
+1: 0
+2: 1
+3: 1
+4: 0
+5: 1
+6: 0
+7: 1
+8: 0
+9: 2
+Out Of Range: 5
+</code></pre></div></div>
+
+<h4 id="example-3">Example 3</h4>
+
+<p>If the user entered:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>-3 8 5 -9 9 -3 -6 10 -2 3 -11 -7 11 5 -6 0 8 0 -4 11 100
+</code></pre></div></div>
+
+<p>Your program should output <strong>exactly</strong> the lines:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>-9: 1
+-8: 0
+-7: 1
+-6: 2
+-5: 0
+-4: 1
+-3: 2
+-2: 1
+-1: 0
+0: 2
+1: 0
+2: 0
+3: 1
+4: 0
+5: 2
+6: 0
+7: 0
+8: 2
+9: 1
+Out Of Range: 4
+</code></pre></div></div>
+
+<p><strong>Be sure to indent your code correctly and add comments describing major chunks of your code.</strong></p>
+
+<h4 id="idioms-used">Idioms Used</h4>
+
+<p>Study and consider how to use some or all of the following idioms:</p>
+
+<ul>
+  <li><a href="http://bytes.usc.edu/cs102/idioms.html#map">Map</a></li>
+  <li><a href="http://bytes.usc.edu/cs102/idioms.html#selection">Selection</a></li>
+  <li><a href="http://bytes.usc.edu/cs102/idioms.html#lookup-table">Look-up Table</a></li>
+</ul>
+
+<h4 id="submitting-your-code">Submitting your code</h4>
+
+<p>*When you believe your program is finished** login to Vocareum, start the HW10 assignment (<strong>Count Part</strong>), and in the upper-left of the resulting window, click <code class="language-plaintext highlighter-rouge">New</code>..<code class="language-plaintext highlighter-rouge">File</code>. A textbox will appear where you can type in the filename (leave the <code class="language-plaintext highlighter-rouge">work/</code> portion there and) just type <code class="language-plaintext highlighter-rouge">count.cpp</code>. In the left window pane you should now see <code class="language-plaintext highlighter-rouge">count.cpp</code> appear (**it must be named <code class="language-plaintext highlighter-rouge">count.cpp</code>**) and you can click on it to open it. A blank window should appear on the right. You can write your program in that windows. You can click the <code class="language-plaintext highlighter-rouge">Run</code> or <code class="language-plaintext highlighter-rouge">Submit</code> buttons to test your program and submit it, respectively.</p>
+
+<p>If you’ve used some other editor, cut/paste your code from your other tab/window to this window. Alternatively, rather than clicking <code class="language-plaintext highlighter-rouge">New</code>..<code class="language-plaintext highlighter-rouge">File</code>, you can just use the <code class="language-plaintext highlighter-rouge">Upload</code> button to upload the file if you have it on your VM (but the file must be named <code class="language-plaintext highlighter-rouge">count.cpp</code>)..</p>
+
+<p>When you click <code class="language-plaintext highlighter-rouge">Submit</code> it should run a few automated tests to let you know if it compiled and passed some basic sanity checks. Look at the output to ensure things are working. If not, you’ll need to modify your code and resubmit.</p>
+
+<p><strong>Be sure you click submit</strong> otherwise your code will just be saved, but not submitted!!</p>
+
+<p>Please post any questions about using Vocareum on EdStem.</p>
+
+<h3 id="program-2---priority-selection">Program 2 - Priority Selection</h3>
+
+<h4 id="description--requirements-1">Description &amp; Requirements</h4>
+
+<p>This program models a system with <strong>n people (1 &lt;= n &lt;= 100) numbered 0 to n-1</strong> and implements a priority mechanism to select one of the <strong>n</strong> people as they request a single shared resource (e.g. a teaching assistant, a waiter/waitress, a printer, etc.). These <strong>n</strong> people may request access to the shared resource which can only serve 1 person at a time, but since many people may request the resource at the same time, a priority scheme must be used to select the 1 person who will be granted access to use the resource. The priority scheme should <strong>grant access to the requestor who has not used the resource in the longest time</strong> (i.e. if you were just granted use of the resource, you should have the lowest priority at the next time step). Since no one has used the resource when the system starts, we will simply use an initial priority order of the people based on their ID such that person 0 has the highest priority initially (i.e. person 0 is deemed to have not used the resource in the longest time), then person 1, 2, 3 and so on.</p>
+
+<p>Your task is to complete the program where each user inputs their desire to use the resource at each time unit (or <em>round</em>) with a Boolean input of <code class="language-plaintext highlighter-rouge">1</code> = Requesting or <code class="language-plaintext highlighter-rouge">0</code> = Not Requesting. For example, if <strong>n=4</strong> a sample input for one time step (or round) might be:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>0 1 0 1
+</code></pre></div></div>
+
+<p>Each entry is a Boolean where the first input (i.e. <code class="language-plaintext highlighter-rouge">0</code>) corresponds to person 0 (not requesting in this case), the second input (i.e. <code class="language-plaintext highlighter-rouge">1</code>) corresponds to person 1 (requesting in this case), etc. By repeatedly using <code class="language-plaintext highlighter-rouge">cin</code> to read a <code class="language-plaintext highlighter-rouge">bool</code>, you can scan these inputs.</p>
+
+<p>Once the inputs for a given time unit have been received, the program should output which user is granted access to the resource based on all those who are requestingI (person 1 in this case) by outputting the message:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Person 1 selected.
+</code></pre></div></div>
+
+<p>The program should then repeat this process for a new round of inputs (with updated priority based on who just received access to the resource) until an input of all <code class="language-plaintext highlighter-rouge">0</code> requests is received (i.e. quit when no one requests the resource).</p>
+
+<h4 id="example-inputoutput">Example Input/Output</h4>
+
+<p>To start the user enters how many requesters will enter input each round by entering a single integer (in this case, <code class="language-plaintext highlighter-rouge">4</code>).</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>4
+</code></pre></div></div>
+
+<p>Person 1 and 3 request:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>0 1 0 1
+</code></pre></div></div>
+
+<p>Expected output (since initially we prioritize 0, then 1, …, then person n-1):</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Person 1 selected.
+</code></pre></div></div>
+
+<p>In the next round person 1, 2, and 3 request:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>0 1 1 1
+</code></pre></div></div>
+
+<p>Expected output (since person 1 was selected last time, they now have the lowest priority and thus 2 should be chosen):</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Person 2 selected.
+</code></pre></div></div>
+
+<p>In the next round person 2 requests:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>0 0 1 0
+</code></pre></div></div>
+
+<p>Expected output (since person 2 is the only one that is requesting, it is given access even though it has the lowest priority):</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Person 2 selected.
+</code></pre></div></div>
+
+<p>In the next round all persons request:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>1 1 1 1
+</code></pre></div></div>
+
+<p>Expected output (Person 0 has not requested and was initially higher in priority than person 3):</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Person 0 selected.
+</code></pre></div></div>
+
+<p>Again, all persons request again:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>1 1 1 1
+</code></pre></div></div>
+
+<p>Expected output (Person 3 has not been chosen, so it has the highest priority at this time):</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Person 3 selected.
+</code></pre></div></div>
+
+<p>Finally, no one requests and thus we <strong>QUIT</strong>:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>0 0 0 0
+</code></pre></div></div>
+
+<p>The entire program run (with input and output) should look like:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>4
+0 1 0 1
+Person 1 selected.
+0 1 1 1
+Person 2 selected.
+0 0 1 0
+Person 2 selected.
+1 1 1 1
+Person 0 selected.
+1 1 1 1
+Person 3 selected.
+0 0 0 0
+</code></pre></div></div>
+
+<h4 id="approach">Approach</h4>
+
+<p>The key issue in this program is to track the priority of requesters based on who was granted access to the resource in the past. Two approaches can be used for this.</p>
+
+<p><strong>Option 1</strong>: Keep an array where the values are user IDs and they are ordered from highest to lowest so that the ID at location <code class="language-plaintext highlighter-rouge">0</code> has the highest priority and the ID at location <code class="language-plaintext highlighter-rouge">n-1</code> has the lowest priority (i.e. just received access to the resource on the previous round of requests). Thus, once the resource has been granted to a user, their ID is moved to the last entry of the array and all entries (indices) greater than the old location of the selected user’s are shifted up a spot. (This is a form of the rotation/shift idiom.)</p>
+
+<p>For example, initially the priority array might look like:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Value: |  0  |  1  |  2  |  3  |
+</code></pre></div></div>
+
+<p>When person 1 and person 3 requested it is clear that the value 1 comes first in the array (scanning in order) and so should be granted the resource. After giving the resource to person 1, the priority array could be updated to now give person 1 the lowest priority:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Value: |  0  |  2  |  3  |  1  |
+</code></pre></div></div>
+
+<p>Thus, on the next request when person 1, 2, and 3 all request at the same time, person 2 would be granted the resource.</p>
+
+<p>This approach is further illustrated in the following graphic.</p>
+
+<p><img src="https://bytes.usc.edu/cs102/assignments/img/priority-ex.png" alt="img" /></p>
+
+<p><strong>Option 2</strong>: Keep an array where the index corresponds to a user ID and the value corresponds to that user’s current priority where the highest priority ID (location) will have the value of <code class="language-plaintext highlighter-rouge">0</code> (highest priority) and the lowest priority user will have a value of <code class="language-plaintext highlighter-rouge">n-1</code>. Thus, once the resource has been granted to a user, the value at the user’s index is set to <code class="language-plaintext highlighter-rouge">n-1</code> and all users with a value greater than the selected user’s old priority are decremented by 1 (or some other alternate scheme you may deduce).</p>
+
+<p>For example, initially the priority array might look like:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Index: |  0  |  1  |  2  |  3  |
+--------------------------------
+Value: |  0  |  1  |  2  |  3  |
+</code></pre></div></div>
+
+<p>When person 1 and person 3 requested we find the index with the smallest value AND a boolean request of <code class="language-plaintext highlighter-rouge">1</code> (in this case person 1). We can then update person 1 to have the lowest priority by changing entry 1 to have the highest value while decrementing others.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Index: |  0  |  1  |  2  |  3  |
+--------------------------------
+Value: |  0  |  3  |  1  |  2  |
+</code></pre></div></div>
+
+<p>Thus, on the next request when person 1, 2, and 3 all request at the same time, person 2 would be granted the resource since they have the lowest priority value of any requestor. At that time the array would be updated to contain:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Index: |  0  |  1  |  2  |  3  |
+--------------------------------
+Value: |  0  |  2  |  3  |  1  |
+</code></pre></div></div>
+
+<p><strong>Note:</strong> Other approaches exist as well and any reasonable approach that works is acceptable.</p>
+
+<h4 id="requirements">Requirements</h4>
+
+<ol>
+  <li>The input <code class="language-plaintext highlighter-rouge">n</code> will come first (and is guaranteed to be between 1 and 100) and then rounds of inputs consisting of <code class="language-plaintext highlighter-rouge">n</code> <strong>1s or 0s</strong>, with whitespace separating all input values.</li>
+  <li>You do not need to give a message or prompt to receive the <strong>n</strong> Booleans each round, but you may.</li>
+  <li>Your output must be in the format <code class="language-plaintext highlighter-rouge">Person x selected.</code> where <code class="language-plaintext highlighter-rouge">x</code> is the integer ID (<code class="language-plaintext highlighter-rouge">0</code>-<code class="language-plaintext highlighter-rouge">n-1</code>) of the person chosen.</li>
+  <li>Your program must quit without any output when the user enters all <code class="language-plaintext highlighter-rouge">0</code> requests.</li>
+</ol>
+
+<p><strong>Be sure to indent your code correctly and add comments describing major chunks of your code.</strong></p>
+
+<h4 id="idioms-used-1">Idioms Used</h4>
+
+<p>Study and consider how to use some or all of the following idioms:</p>
+
+<ul>
+  <li><a href="http://bytes.usc.edu/cs102/idioms.html#selection">Selection</a></li>
+  <li><a href="http://bytes.usc.edu/cs102/idioms.html#swap">Rotate/Swap</a></li>
+</ul>
+
+<h4 id="submitting-your-code-1">Submitting your code</h4>
+
+<p><strong>When you believe your program is finished</strong> login to Vocareum, start the HW10 assignment (<strong>Priority Part</strong>), and in the upper-left of the resulting window, click <code class="language-plaintext highlighter-rouge">New</code>..<code class="language-plaintext highlighter-rouge">File</code>. A textbox will appear where you can type in the filename (leave the <code class="language-plaintext highlighter-rouge">work/</code> portion there and) just type <code class="language-plaintext highlighter-rouge">pri.cpp</code>. In the left window pane you should now see <code class="language-plaintext highlighter-rouge">pri.cpp</code> appear (**it must be named <code class="language-plaintext highlighter-rouge">pri.cpp</code>**) and you can click on it to open it. A blank window should appear on the right. You can write your program in that windows. You can click the <code class="language-plaintext highlighter-rouge">Run</code> or <code class="language-plaintext highlighter-rouge">Submit</code> buttons to test your program and submit it, respectively.</p>
+
+<p>If you’ve used some other editor, cut/paste your code from your other tab/window to this window. Alternatively, rather than clicking <code class="language-plaintext highlighter-rouge">New</code>..<code class="language-plaintext highlighter-rouge">File</code>, you can just use the <code class="language-plaintext highlighter-rouge">Upload</code> button to upload the file if you have it on your PC (but the file must be named <code class="language-plaintext highlighter-rouge">pri.cpp</code>)..</p>
+
+<p>When you click <code class="language-plaintext highlighter-rouge">Submit</code> it should run a few automated tests to let you know if it compiled and passed some basic sanity checks. Look at the output to ensure things are working. If not, you’ll need to modify your code and resubmit.</p>
+
+<p><strong>Be sure you click submit</strong> otherwise your code will just be saved, but not submitted!!</p>
+
+<p>Please post any questions on EdStem.</p>
+
+	</div>
+
+<div id="sidebar">
+		
+	<div id="quicklinks">
+			<ul>
+				
+					<li><a href="https://www.codio.com/" target="_blank"><img src="https://bytes.usc.edu/cs102/style/codio.png" /><br>Codio</a></li>
+				
+				
+					<li><a href="https://edstem.org/us/courses/100515/discussion" target="_blank"><img src="https://bytes.usc.edu/cs102/style/ed-app-icon1.svg" /><br>Ask on EdStem</a></li>
+				
+			</ul>
+			<div class="clear"></div>
+	</div>
+	
+	<nav><ul>
+		
+			
+				<a href="https://bytes.usc.edu/cs102/index.html"
+				>
+					<li>Home</li>
+				</a>
+			
+		
+			
+				<a href="https://bytes.usc.edu/cs102/people.html"
+				>
+					<li>People / OH Schedule</li>
+				</a>
+			
+		
+			
+				<a href="https://drive.google.com/drive/u/1/folders/1Zu9wiTgSIiMX6U1a985UoLGBATMBDFRB" target="_blank" ><li>Syllabus</li></a>
+			
+		
+			
+				<a href="https://bytes.usc.edu/cs102/schedule.html"
+				>
+					<li>Lecture Schedule</li>
+				</a>
+			
+		
+			
+				<a href="https://bytes.usc.edu/cs102/assignments/"
+				 class="active" >
+					<li>HW</li>
+				</a>
+			
+		
+			
+				<a href="https://bytes.usc.edu/cs102/labs"
+				>
+					<li>Labs</li>
+				</a>
+			
+		
+			
+				<a href="https://bytes.usc.edu/cs102/resources"
+				>
+					<li>Resources</li>
+				</a>
+			
+		
+			
+				<a href="https://bytes.usc.edu/cs102/resources/lecstat/lecstat.html" target="_blank" ><li>Status</li></a>
+			
+		
+	</ul></nav>
+</div>
+
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+  ga('create', 'UA-43261206-2', 'usc.edu');
+  ga('send', 'pageview');
+</script>
+		<div class="clear"></div>
+		<footer>
+			<div class="left">&nbsp;</div>
+			<div class="right">USC > UCLA Muahaha</div>
+			<div class="clear"></div>
+		</footer>
+
+	</div>
+</body>
+

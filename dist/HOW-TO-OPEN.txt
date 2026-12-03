@@ -1,0 +1,9 @@
+CSCI 102 final desk
+Personal study site. Do not publish it. The PDFs and homework are course materials.
+
+Open it
+1. Unzip this folder.
+2. From the folder that contains index.html, run:  python3 serve.py
+3. Open http://127.0.0.1:4721
+
+file:// will not load the slide viewer. PDF.js needs the small local server.

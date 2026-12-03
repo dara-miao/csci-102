@@ -1,0 +1,348 @@
+<!doctype html>
+<html>
+<head>
+	<link rel="stylesheet" href="https://bytes.usc.edu/cs102/style/style.css" />
+	<link rel="stylesheet" href="https://bytes.usc.edu/cs102/style/pygments.css" />
+    <!-- <link rel="stylesheet" href="https://bytes.usc.edu/cs102/assets/css/styles.css"> -->
+	<link rel="shortcut icon" href="favicon.ico" />
+	
+	<meta name="viewport" content="width=device-width, initial-scale=0.9, user-scalable=no" />
+	<meta charset="UTF-8">
+	
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.9.0/jquery.min.js"></script>
+  <script type="text/javascript" src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+	<script src="https://bytes.usc.edu/cs102/js/jquery-scrolltofixed-min.js"></script>
+	<script type="text/javascript">
+		$(document).ready(function() {
+		    $('#sidebar').scrollToFixed( { 
+		    	marginTop: 70,
+		    	fixed: function() { $(this).css("box-sizing", "inherit"); },
+		    	unfixed: function() { $(this).css("box-sizing", "border-box"); }
+		    });
+		});
+	</script>
+	<title>CSCI 102 &ndash; HW 03</title>
+</head>
+<!--
+<body><p>Regex Trap for ITS Disclaimer</p></body>
+-->
+<body>
+	<div id="top_bar">
+		<div class="center">
+			<div id="logo_wrapper">
+				<a href="https://usc.edu"><div id="logo"></div></a>
+			</div>
+		</div>
+	</div>
+	<header>	
+		<div class="center">
+			<h1>
+				<span>CSCI 102 - Fall 2026</span>
+				Fundamentals of Computation
+			</h1>
+		</div>
+	</header>
+	<div id="content" class="center">
+
+	<div id="main">
+		<!-- all of the requirements for an embedded websheet: -->
+<script type="text/x-mathjax-config">
+    MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]} });
+</script>
+
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+<script type="text/javascript" src="../../websheets/jquery.min.js"></script>
+
+<script type="text/javascript" src="../../websheets/CodeMirror/lib/codemirror.js"></script>
+
+<script type="text/javascript" src="../../websheets/CodeMirror/mode/clike/clike.js"></script>
+
+<script type="text/javascript" src="../../websheets/CodeMirror/addon/selection/mark-selection.js"></script>
+
+<script type="text/javascript" src="../../websheets/CodeMirror/addon/edit/matchbrackets.js"></script>
+
+<link rel="stylesheet" type="text/css" href="../../websheets/CodeMirror/lib/codemirror.css" />
+
+<link rel="stylesheet" type="text/css" href="../../websheets/CodeMirror/theme/neat.css" />
+
+<link rel="stylesheet" type="text/css" href="http://fonts.googleapis.com/css?family=Source+Code+Pro:400,700" />
+
+<link rel="stylesheet" type="text/css" href="../../websheets/websheets.css" />
+
+<script type="text/javascript" src="../../websheets/websheets.js"></script>
+
+<link rel="icon" type="image/png" href="../../websheets/favicon.png" />
+
+<!-- configuration options: -->
+<script type="text/javascript">
+  websheets.urlbase = '../../websheets';          // where do load.php, submit.php etc live?
+  websheets.header_toggling = true; // start closed and open/close by a click?
+  websheets.require_login = false;  // refuse to work with non-logged in users?
+  websheets.auth_by_embed = true;   // first load will check user login status
+</script>
+
+<div id="info" style="text-align:center"></div>
+
+<h2 id="hw-3">HW 3</h2>
+
+<p>Before describing your assignment, let us provide a few reminders.</p>
+
+<ol>
+  <li>
+    <p>Approximately 20% of your score is based on visual inspection of your code for style (indenting and comments). Be sure to follow the instructions <strong><a href="https://bytes.usc.edu/cs102/style-guide.html">on this style guide page</a></strong> to ensure you do not get points deducted.</p>
+  </li>
+  <li>
+    <p>The other 80% of your grade is based on the correctness as <strong>determined by mostly automated tests</strong>. These tests compare the output your program produces to <strong>expected output</strong> using a tool called: <strong><code class="language-plaintext highlighter-rouge">diff</code></strong>. It essentially does a character by character comparison of your output to the expected. That means that if you leave out a comma or capitalize a word you were not supposed to, our tests may fail and your score will be deducted. In each homework, <strong>we will be very clear as to the format of the output you should produce.</strong> But there should be no guess work, because recall that a rudimentary set of tests are run when you click <strong>Submit</strong>. Please review the output of the Submission Report to see if your program matched our expected outputs. If there are differences, the <code class="language-plaintext highlighter-rouge">diff</code> tool will produce output you can use to try to find the issue and resolve it. Let’s take a quick tour of the <code class="language-plaintext highlighter-rouge">diff</code> tool output.</p>
+  </li>
+</ol>
+
+<p>Suppose we have two files:</p>
+
+<p><strong>file1.txt</strong> (Imagine this is the text your program outputs)</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>I like the following on my sandwich
+ham
+cheese
+mustard
+mayo
+
+Thanks!
+
+</code></pre></div></div>
+
+<p><strong>file2.txt</strong> (And imagine this is the desired solution output)</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>I like the following on my sandwich
+ham,
+cheese
+and mayo
+
+Thanks!
+</code></pre></div></div>
+
+<p>If we ran the <code class="language-plaintext highlighter-rouge">diff</code> tool on <code class="language-plaintext highlighter-rouge">file1.txt</code> and <code class="language-plaintext highlighter-rouge">file2.txt</code> it would compare them and list the line numbers where a difference exists and they kind of change that is required to make them equivalent. Essentially, <code class="language-plaintext highlighter-rouge">diff</code> provides instructions for how to change the first file to match the second file. The output of <code class="language-plaintext highlighter-rouge">diff</code>ing the two files above is shown below:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>2c2
+&lt; ham
+---
+&gt; ham,
+4,5c4
+&lt; mustard
+&lt; mayo
+---
+&gt; and mayo
+8d6
+&lt;
+</code></pre></div></div>
+
+<p>Notice it only shows lines that differ. Things that are the same like the first line or the line with <code class="language-plaintext highlighter-rouge">cheese</code> are left out to focus on what is different. <code class="language-plaintext highlighter-rouge">diff</code> will show sections of text from each file. A line starting with <code class="language-plaintext highlighter-rouge">&lt;</code> is from the first file (<code class="language-plaintext highlighter-rouge">file1.txt</code>) while lines starting with <code class="language-plaintext highlighter-rouge">&gt;</code> are from the second file (<code class="language-plaintext highlighter-rouge">file2.txt)</code>. Before showing the differences a description like <code class="language-plaintext highlighter-rouge">2c2</code> will be listed. The numbers are the line numbers in the first and second file, and the letter is a code where <code class="language-plaintext highlighter-rouge">c</code> means changed, <code class="language-plaintext highlighter-rouge">d</code> means deleted, and <code class="language-plaintext highlighter-rouge">a</code> means added and describes what needs to be done to make the first file match the second.</p>
+
+<p>Let’s understand the output:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>2c2
+&lt; ham
+---
+&gt; ham,
+</code></pre></div></div>
+
+<p>This section indicates <code class="language-plaintext highlighter-rouge">ham</code> on line 2 of the first file would need to be changed to <code class="language-plaintext highlighter-rouge">ham,</code> to match line 2 of the second file.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>4,5c4
+&lt; mustard
+&lt; mayo
+---
+&gt; and mayo
+</code></pre></div></div>
+
+<p>This section indicates line 4 and 5 from the first file should be changed to just <code class="language-plaintext highlighter-rouge">and mayo</code> on line 4 to match the second file.</p>
+
+<p>Finally,</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>---
+&gt; and mayo
+8d6
+&lt;
+</code></pre></div></div>
+
+<p>This section indicates, that the blank line on line 8 of the first file should be <strong>deleted</strong> to match line 6 in the second file. This is a common mistake in CS 102 where students often add an extra newline (<code class="language-plaintext highlighter-rouge">endl</code>) character or miss a newline. So take care to look carefully at the <code class="language-plaintext highlighter-rouge">diff</code> output.</p>
+
+<p>A nice tutorial for understanding <code class="language-plaintext highlighter-rouge">diff</code> output can be found <a href="https://www.computerhope.com/unix/udiff.htm">at this webpage.</a></p>
+
+<p><strong>So please review the submission report and be sure you understand what the report is telling you. It will save you time and improve your scores. Good luck!</strong></p>
+
+<h3 id="part-1---inches-conversion">Part 1 - Inches Conversion</h3>
+
+<p>Write a program to converts a user-given number of inches to the equivalent total <strong>(i.e. sum)</strong> of yards, feet, and inches.</p>
+
+<p>Use these conversions:</p>
+
+<ul>
+  <li>1 yard = 3 ft</li>
+  <li>1 ft = 12 inches</li>
+</ul>
+
+<p>The user should be prompted to enter a number of inches (as an integer). You should then output the yards, feet, and inches which are all integers. These are not separate conversions but the sum of the yard, feet, and inches should match the original input: For example, if the user enters <code class="language-plaintext highlighter-rouge">50</code> inches, you should output:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Yards = 1
+Feet = 1
+Inches = 2
+</code></pre></div></div>
+
+<p>because 50 = 36 (1 yard) + 12 (1 foot) + 2 (2 inches).</p>
+
+<p>If the user enters <code class="language-plaintext highlighter-rouge">91</code> inches, you should output:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Yards = 2
+Feet = 1
+Inches = 7
+</code></pre></div></div>
+
+<p>because 50 = 72 (2 yard) + 12 (1 foot) + 7 (7 inches).</p>
+
+<p>Please post any questions about using Vocareum on EdStem.</p>
+
+<h4 id="writing-your-code-using-vocareum-recommended">Writing Your Code Using Vocareum (Recommended)</h4>
+
+<p>This assignment will be submitted through <a href="http://www.vocareum.com">Vocareum</a>.</p>
+
+<p>When you start the assignment in Vocareum you should see a file <code class="language-plaintext highlighter-rouge">inches.cpp</code> in the <code class="language-plaintext highlighter-rouge">work</code> area in the left hand window pane. Click <code class="language-plaintext highlighter-rouge">inches.cpp</code> to open the file in the editor. You should see some comments in the editor. Enter your name and email in the indicated lines. From there you can read the other comments and then either delete them or simply leave them and start your program code beneath the comments.</p>
+
+<p>Write your program (<strong>it will save automatically when you click outside of the editor window</strong>). When your ready to test it, you can:</p>
+
+<ul>
+  <li>Click the <code class="language-plaintext highlighter-rouge">Build</code> button to compile it. Any compile errors will appear in the command/output (aka “terminal”) window at the bottom. You can read the errors to try to understand what the error is and what line it appears on.</li>
+  <li>Click the <code class="language-plaintext highlighter-rouge">Run</code> button to execute your program. You’ll see any output generated by your program in the “terminal” window at the bottom and can also type in input in that same window to test your code.</li>
+</ul>
+
+<p>Repeat the build and run process until you believe your code works. Then click the <code class="language-plaintext highlighter-rouge">Submit</code> button. This will submit your code. You are allowed to submit as many times as you like. When you click <code class="language-plaintext highlighter-rouge">Submit</code>, our scripts will automatically run a few (not all) of our grading test cases through your program and report the results. Look at those results to ensure your code is passing these basic tests. If everything passes, you are done! Your code is submitted. If something fails, you can simply go back edit, build, run, and submit again (as much as you like).</p>
+
+<p><strong>If you have submitted on Vocareum at this point you are done!</strong> The instructions below are only if you want to use some other editor/compiler to write your code.</p>
+
+<h4 id="writing-your-code-using-other-non-vocareum-alternatives-not-recommended">Writing Your Code Using Other (Non-Vocareum) Alternatives (Not Recommended)</h4>
+
+<p>You can write your program using any editor and compiler (if you have one installed on your machine) but will eventually need to upload your code in a file named <code class="language-plaintext highlighter-rouge">inches.cpp</code> to Vocareum.</p>
+
+<p><strong>When you believe your program is finished</strong> leave that browser tab/window open and in a new tab/window, login to Vocareum, start the assignment (LeapYear Part), and in the upper-left of the resulting window, click <code class="language-plaintext highlighter-rouge">New</code>..<code class="language-plaintext highlighter-rouge">File</code>. A textbox will appear where you can type in the filename (leave the <code class="language-plaintext highlighter-rouge">work/</code> portion there and) just type <code class="language-plaintext highlighter-rouge">inches.cpp</code>. In the left window pane you should now see <code class="language-plaintext highlighter-rouge">inches.cpp</code> appear (<strong>it must be named <code class="language-plaintext highlighter-rouge">inches.cpp</code></strong>) and you can click on it to open it. A blank window should appear on the right. Cut/paste your code from your other tab/window to this window and you can click <code class="language-plaintext highlighter-rouge">Submit</code>. When you click submit it should run a few automated tests to let you know if it compiled and passed some basic sanity checks. Look at the output to ensure things are working. If not, you’ll need to modify your code in Vocareum or back in your other tab/window and then cut/paste back to Vocareum.</p>
+
+<p><strong>Be sure you click submit</strong> otherwise your code will just be saved, but not submitted!!</p>
+
+<h3 id="part-2---interest">Part 2 - Interest</h3>
+
+<p>The formula for computing interest on a loan is:</p>
+
+\[\Large Amount = P*({1+r})^t\]
+
+<p>where <code class="language-plaintext highlighter-rouge">P</code> = Initial Principal, <code class="language-plaintext highlighter-rouge">r</code> = intereset rate, and <code class="language-plaintext highlighter-rouge">t</code> is time (i.e. number of years).</p>
+
+<p>Assuming no payments are made and given the initial principal and interest rate, print out the amount the total owed on the loan after each of the first 4 years.</p>
+
+<p><strong>You must print the amount owed with only 2 decimal places.</strong> To aide you in printing <code class="language-plaintext highlighter-rouge">double</code>s with 2 decimal precision, please watch the lecture video on <a href="http://ee.usc.edu/~redekopp/Streaming/cs102/CS102-Unit4-IOManip/CS102-Unit4-IOManip.html"><strong>I/O Manipulators</strong></a>.</p>
+
+<p>For example, if the user enters: <code class="language-plaintext highlighter-rouge">15000.00 .05</code> as input, your ouput must be formatted as:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>After year 1 you owe 15750.00
+After year 2 you owe 16537.50
+After year 3 you owe 17364.38
+After year 4 you owe 18232.59
+</code></pre></div></div>
+
+<h4 id="writing-your-code-using-vocareum-recommended-1">Writing Your Code Using Vocareum (Recommended)</h4>
+
+<p>This assignment will be submitted through <a href="http://www.vocareum.com">Vocareum</a>.</p>
+
+<p>When you start the assignment in Vocareum you should see a file <code class="language-plaintext highlighter-rouge">interest.cpp</code> in the <code class="language-plaintext highlighter-rouge">work</code> area in the left hand window pane. Follow the similar procedure you used for the previous part of the assignment to edit, compile, run, and submit your code.</p>
+
+<h4 id="writing-your-code-using-other-non-vocareum-alternatives-not-recommended-1">Writing Your Code Using Other (Non-Vocareum) Alternatives (Not Recommended)</h4>
+
+<p>You can write your program using any editor and compiler (if you have one installed on your machine) but will eventually need to upload your code in a file named <code class="language-plaintext highlighter-rouge">interest.cpp</code> to Vocareum. Follow the procedure outline in the previous part of the assignment for naming/uploading your code and submitting it.</p>
+
+	</div>
+
+<div id="sidebar">
+		
+	<div id="quicklinks">
+			<ul>
+				
+					<li><a href="https://www.codio.com/" target="_blank"><img src="https://bytes.usc.edu/cs102/style/codio.png" /><br>Codio</a></li>
+				
+				
+					<li><a href="https://edstem.org/us/courses/100515/discussion" target="_blank"><img src="https://bytes.usc.edu/cs102/style/ed-app-icon1.svg" /><br>Ask on EdStem</a></li>
+				
+			</ul>
+			<div class="clear"></div>
+	</div>
+	
+	<nav><ul>
+		
+			
+				<a href="https://bytes.usc.edu/cs102/index.html"
+				>
+					<li>Home</li>
+				</a>
+			
+		
+			
+				<a href="https://bytes.usc.edu/cs102/people.html"
+				>
+					<li>People / OH Schedule</li>
+				</a>
+			
+		
+			
+				<a href="https://drive.google.com/drive/u/1/folders/1Zu9wiTgSIiMX6U1a985UoLGBATMBDFRB" target="_blank" ><li>Syllabus</li></a>
+			
+		
+			
+				<a href="https://bytes.usc.edu/cs102/schedule.html"
+				>
+					<li>Lecture Schedule</li>
+				</a>
+			
+		
+			
+				<a href="https://bytes.usc.edu/cs102/assignments/"
+				 class="active" >
+					<li>HW</li>
+				</a>
+			
+		
+			
+				<a href="https://bytes.usc.edu/cs102/labs"
+				>
+					<li>Labs</li>
+				</a>
+			
+		
+			
+				<a href="https://bytes.usc.edu/cs102/resources"
+				>
+					<li>Resources</li>
+				</a>
+			
+		
+			
+				<a href="https://bytes.usc.edu/cs102/resources/lecstat/lecstat.html" target="_blank" ><li>Status</li></a>
+			
+		
+	</ul></nav>
+</div>
+
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+  ga('create', 'UA-43261206-2', 'usc.edu');
+  ga('send', 'pageview');
+</script>
+		<div class="clear"></div>
+		<footer>
+			<div class="left">&nbsp;</div>
+			<div class="right">USC > UCLA Muahaha</div>
+			<div class="clear"></div>
+		</footer>
+
+	</div>
+</body>
+

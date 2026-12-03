@@ -1,0 +1,438 @@
+<!doctype html>
+<html>
+<head>
+	<link rel="stylesheet" href="https://bytes.usc.edu/cs102/style/style.css" />
+	<link rel="stylesheet" href="https://bytes.usc.edu/cs102/style/pygments.css" />
+    <!-- <link rel="stylesheet" href="https://bytes.usc.edu/cs102/assets/css/styles.css"> -->
+	<link rel="shortcut icon" href="favicon.ico" />
+	
+	<meta name="viewport" content="width=device-width, initial-scale=0.9, user-scalable=no" />
+	<meta charset="UTF-8">
+	
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.9.0/jquery.min.js"></script>
+  <script type="text/javascript" src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+	<script src="https://bytes.usc.edu/cs102/js/jquery-scrolltofixed-min.js"></script>
+	<script type="text/javascript">
+		$(document).ready(function() {
+		    $('#sidebar').scrollToFixed( { 
+		    	marginTop: 70,
+		    	fixed: function() { $(this).css("box-sizing", "inherit"); },
+		    	unfixed: function() { $(this).css("box-sizing", "border-box"); }
+		    });
+		});
+	</script>
+	<title>CSCI 102 &ndash; HW 10</title>
+</head>
+<!--
+<body><p>Regex Trap for ITS Disclaimer</p></body>
+-->
+<body>
+	<div id="top_bar">
+		<div class="center">
+			<div id="logo_wrapper">
+				<a href="https://usc.edu"><div id="logo"></div></a>
+			</div>
+		</div>
+	</div>
+	<header>	
+		<div class="center">
+			<h1>
+				<span>CSCI 102 - Fall 2026</span>
+				Fundamentals of Computation
+			</h1>
+		</div>
+	</header>
+	<div id="content" class="center">
+
+	<div id="main">
+		<h2 id="hw-10">HW 10</h2>
+
+<p>You will write a program that utilizes <strong>functions</strong>. However, this assignment is also a cumulative assignment that should push you to use all of what you have learned over the semester. It can be difficult so please start early and DO NOT succumb to any temptation to look for solutions or share code with others.</p>
+
+<h3 id="writing-your-code">Writing Your Code</h3>
+
+<p>This assignment will again be submitted through <a href="http://www.vocareum.com">Vocareum</a>. To develop your code you can use any text editor/compiler you like. We recommend you use the virtual machine and get used to using Linux and developing, compiling and testing code on it. However, you can use the web-based editors/compilers we have referenced in the past.</p>
+
+<h3 id="3x3-and-eventually-nxn-tic-tac-toe">3x3 (and eventually NxN) Tic-Tac-Toe</h3>
+
+<h4 id="description--requirements">Description &amp; Requirements</h4>
+
+<p>In this program, you will write a program to allow two players to play the classic game of Tic-Tac-Toe. The first player will be represented with Xs and the second player with Os. In this program we will provide you a correct and complete implementation of <code class="language-plaintext highlighter-rouge">main()</code>. As you study it you will see that <code class="language-plaintext highlighter-rouge">main</code> simply implements the high-level logic for the game but leaves the basic tasks to various functions (e.g. <code class="language-plaintext highlighter-rouge">printTTT()</code>, <code class="language-plaintext highlighter-rouge">checkForWinner()</code>, <code class="language-plaintext highlighter-rouge">getInputAndUpdateGrid()</code>, and <code class="language-plaintext highlighter-rouge">checkForDraw()</code>). Your <em>only</em> task in this assignment is to <strong>complete the 7 functions prototyped below</strong>. The <strong><code class="language-plaintext highlighter-rouge">main()</code></strong> function is complete and should NOT be changed.</p>
+
+<div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kt">void</span> <span class="nf">printTTT</span><span class="p">(</span><span class="kt">char</span> <span class="n">grid</span><span class="p">[],</span> <span class="kt">int</span> <span class="n">dim</span><span class="p">);</span>
+<span class="kt">int</span> <span class="nf">checkForWinner</span><span class="p">(</span><span class="kt">char</span> <span class="n">grid</span><span class="p">[],</span> <span class="kt">int</span> <span class="n">dim</span><span class="p">);</span>
+<span class="kt">bool</span> <span class="nf">getInputAndUpdateGrid</span><span class="p">(</span><span class="kt">char</span> <span class="n">grid</span><span class="p">[],</span> <span class="kt">int</span> <span class="n">dim</span><span class="p">,</span> <span class="kt">char</span> <span class="n">player</span><span class="p">);</span>
+<span class="kt">bool</span> <span class="nf">checkForDraw</span><span class="p">(</span><span class="kt">char</span> <span class="n">grid</span><span class="p">[],</span> <span class="kt">int</span> <span class="n">dim</span><span class="p">);</span>
+
+<span class="c1">// 3 small helper functions for converting 1D &lt;=&gt; 2D indices</span>
+<span class="kt">char</span> <span class="nf">getRCEntry</span><span class="p">(</span><span class="kt">char</span> <span class="n">grid</span><span class="p">[],</span> <span class="kt">int</span> <span class="n">dim</span><span class="p">,</span> <span class="kt">int</span> <span class="n">r</span><span class="p">,</span> <span class="kt">int</span> <span class="n">c</span><span class="p">);</span>
+<span class="kt">int</span> <span class="nf">idxToRow</span><span class="p">(</span><span class="kt">int</span> <span class="n">idx</span><span class="p">);</span>
+<span class="kt">int</span> <span class="nf">idxToCol</span><span class="p">(</span><span class="kt">int</span> <span class="n">idx</span><span class="p">);</span>
+</code></pre></div></div>
+
+<p>In all these functions, we pass the array (named <code class="language-plaintext highlighter-rouge">tttdata</code> in <code class="language-plaintext highlighter-rouge">main()</code> but named <code class="language-plaintext highlighter-rouge">grid</code> in all the input arguments) storing the Xs, Os, and blanks spots so that the functions can examine the game state and modify it if needed (e.g. <code class="language-plaintext highlighter-rouge">getInputAndUpdateGrid()</code> will actually change the contents of <code class="language-plaintext highlighter-rouge">grid</code>). Remember, you can modify the value of an array directly, unlike trying to modify a primitive like an int (which is passed by value). Refer to the class notes or your lab exercises for more details. We will use the character <code class="language-plaintext highlighter-rouge">?</code> to represent blank spots, so that the user sees they are available. <strong>You must follow the guidelines and produce the return values</strong> that are provided in the comments above each prototype in the skeleton code. Those comments act as requirements just as much as this webpage does.</p>
+
+<h4 id="getting-the-skeleton">Getting the skeleton</h4>
+
+<p><strong>We have provided a starter/skeleton code on Vocareum.</strong></p>
+
+<h4 id="winning">Winning</h4>
+
+<p>To <em>win</em>, a player must completely fill <strong>any</strong> row, column, or one of the two diagonals with their symbol (i.e. Xs or Os). As soon as this condition occurs for any player, the program should stop and print the correct message, either:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>X player wins!
+</code></pre></div></div>
+
+<p>or</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>O player wins!
+</code></pre></div></div>
+
+<p>The program should then immediately exit.</p>
+
+<h4 id="draws">Draws</h4>
+
+<p>We want to determine if the game will end in a draw and potentially end early, declaring a draw, without needing all squares to be filled in. We will define a <em>draw</em> as occurring when each row, column, <strong>and</strong> each of the two diagonals have at least one <code class="language-plaintext highlighter-rouge">X</code> and one <code class="language-plaintext highlighter-rouge">O</code>. This should be checked after each turn and, if satisfied, the game should stop and the following message should be printed:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Draw...game over!
+</code></pre></div></div>
+
+<p>The program should then immediately exit.</p>
+
+<p><strong>Importnat: While we could determine a draw even earlier (before one of each symbol exists in each row/column/diagonal), please just implement this algorithm as described above.</strong></p>
+
+<h3 id="parts-of-the-program--grid-size">Parts of the Program &amp; Grid Size</h3>
+
+<p>To start you can attempt to write the code for only a <strong>3x3</strong> tic-tac-toe grid. Get this working first. However, this part will only be worth 14 of 20 points. To be eligible for the full 20 points you must make your code work for a generic <strong>n x n</strong> tic-tac-toe grid (where n is an odd integer from the set <code class="language-plaintext highlighter-rouge">3</code>, <code class="language-plaintext highlighter-rouge">5</code>, <code class="language-plaintext highlighter-rouge">7</code>, <code class="language-plaintext highlighter-rouge">9</code>, or <code class="language-plaintext highlighter-rouge">11</code>). The largest grid will be 11x11 and thus we will need an array of at most 121 locations (this array of 121 locations is declared at the start of <code class="language-plaintext highlighter-rouge">main()</code>).</p>
+
+<h4 id="grid-size">Grid size</h4>
+
+<p>We want you to try the n x n version of the program to have you practice developing loops that generalize patterns. We will use the variable name <code class="language-plaintext highlighter-rouge">dim</code> to specify <code class="language-plaintext highlighter-rouge">n</code>, which stands for the <strong>dim</strong>ension of one side of the square grid. And all of your code should be generalized to work for a given value of <code class="language-plaintext highlighter-rouge">dim</code>. Thus, a majority of your code will use values that are some function of <code class="language-plaintext highlighter-rouge">dim</code>.</p>
+
+<p>While we allocate the <code class="language-plaintext highlighter-rouge">tttdata</code>/<code class="language-plaintext highlighter-rouge">grid</code> array for size 121 (i.e. 11x11), we will not use the entire array for smaller dimensions. The user will enter the <strong>dim</strong>ension via <code class="language-plaintext highlighter-rouge">cin</code> at the start of the program and then main will create the initial array contents for that size. For example, if the user enters a dimension of <code class="language-plaintext highlighter-rouge">3</code> then your could should only use entries 0 through 8 in the <code class="language-plaintext highlighter-rouge">tttdata</code>/<code class="language-plaintext highlighter-rouge">grid</code> array. <strong>When you test your code you will always need to enter that dimension value first before the game can truly start.</strong></p>
+
+<h4 id="output">Output</h4>
+
+<p>Your grid must be drawn according to the examples shown below:</p>
+
+<ul>
+  <li>Sample 3x3 Grid Output format:</li>
+</ul>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code> X | O | ?
+-----------
+ ? | O | X
+-----------
+ ? | ? | X
+</code></pre></div></div>
+
+<ul>
+  <li>Sample 5x5 Grid Output format:</li>
+</ul>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code> X | O | ? | ? | ?
+-------------------
+ ? | O | X | X | ?
+-------------------
+ ? | ? | X | O | ?
+-------------------
+ ? | X | O | O | ?
+-------------------
+ ? | ? | X | O | ?
+</code></pre></div></div>
+
+<h4 id="1d-to-2d-array-access">1D to 2D Array access</h4>
+
+<p>The <code class="language-plaintext highlighter-rouge">grid</code> argument to each function is a 1D array. However, we can <em>visualize</em> it as a 2D array if we let the first <code class="language-plaintext highlighter-rouge">dim</code> elements be the first row, the next <code class="language-plaintext highlighter-rouge">dim</code> elements be the 2nd row, and so on. For a 3x3 grid, the array contents:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: center">0</th>
+      <th style="text-align: center">1</th>
+      <th style="text-align: center">2</th>
+      <th style="text-align: center">3</th>
+      <th style="text-align: center">4</th>
+      <th style="text-align: center">5</th>
+      <th style="text-align: center">6</th>
+      <th style="text-align: center">7</th>
+      <th style="text-align: center">8</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: center">X</td>
+      <td style="text-align: center">O</td>
+      <td style="text-align: center">?</td>
+      <td style="text-align: center">?</td>
+      <td style="text-align: center">O</td>
+      <td style="text-align: center">X</td>
+      <td style="text-align: center">?</td>
+      <td style="text-align: center">?</td>
+      <td style="text-align: center">X</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>would correspond to a tic-tac-toe grid of:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code> X | O | ?
+-----------
+ ? | O | X
+-----------
+ ? | ? | X
+</code></pre></div></div>
+
+<p>Put more concretely, below we show the <strong>array index</strong> correspondence to the given locations in a 3x3 grid:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code> 0 | 1 | 2
+-----------
+ 3 | 4 | 5
+-----------
+ 6 | 7 | 8
+</code></pre></div></div>
+
+<p>A 5x5 grid would have this correspondence to the 1D-array of 25 elements:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>  0 |  1 |  2 |  3 |  4
+------------------------
+  5 |  6 |  7 |  8 |  9
+------------------------
+ 10 | 11 | 12 | 13 | 14
+------------------------
+ 15 | 16 | 17 | 18 | 19
+------------------------
+ 20 | 21 | 22 | 23 | 24
+</code></pre></div></div>
+
+<h3 id="getting-input">Getting Input</h3>
+
+<p>At each turn you should prompt the user to enter the square number that they want to choose for their location. Use the corresponding indices shown above (i.e. 0 is the upper-left corner, etc.).</p>
+
+<p><strong>Important</strong>: If they type in a value that is out of range (i.e. not between <code class="language-plaintext highlighter-rouge">0</code> to <code class="language-plaintext highlighter-rouge">dim</code>^2-1) then return <code class="language-plaintext highlighter-rouge">true</code> from the <code class="language-plaintext highlighter-rouge">getInputAndUpdateGrid</code> function (and <code class="language-plaintext highlighter-rouge">false</code> otherwise). Similarly, <strong>if they type in a square that is already occupied with an <code class="language-plaintext highlighter-rouge">X</code> or <code class="language-plaintext highlighter-rouge">O</code>, then ask the user to choose again (and continue doing so until they choose a blank square or given an invalid location)</strong>. Read the comments for <code class="language-plaintext highlighter-rouge">getInputAndUpdateGrid</code>.</p>
+
+<h3 id="using-math-to-determine-row-and-column-indexing">Using math to determine row and column indexing</h3>
+
+<ol>
+  <li>Consider the problem of iterating through row 0 of the grid. (Let us assume we count rows and columns starting at 0 like an array not 1).</li>
+</ol>
+
+<p>For a 3x3 grid:</p>
+
+<ul>
+  <li>the 0th row starts at <code class="language-plaintext highlighter-rouge">grid[0]</code></li>
+  <li>the 1st row starts at <code class="language-plaintext highlighter-rouge">grid[3]</code></li>
+  <li>the 2nd row starts at <code class="language-plaintext highlighter-rouge">grid[6]</code></li>
+</ul>
+
+<p>For a 5x5 grid:</p>
+
+<ul>
+  <li>the 0th row starts at <code class="language-plaintext highlighter-rouge">grid[0]</code></li>
+  <li>the 1st row starts at <code class="language-plaintext highlighter-rouge">grid[5]</code></li>
+  <li>the 2nd row starts at <code class="language-plaintext highlighter-rouge">grid[10]</code></li>
+  <li>the 3rd row starts at <code class="language-plaintext highlighter-rouge">grid[15]</code></li>
+  <li>the 4th row starts at <code class="language-plaintext highlighter-rouge">grid[20]</code></li>
+</ul>
+
+<ol>
+  <li>Can you generalize the pattern to enumerate the array indices that form the <strong>i-th</strong> row? The <strong>i-th</strong> row starts at what index in the <code class="language-plaintext highlighter-rouge">grid</code> array? Put your answer in terms of <code class="language-plaintext highlighter-rouge">i</code> and <code class="language-plaintext highlighter-rouge">dim</code>.</li>
+</ol>
+
+<p>Now consider the problem of iterating down a column of the grid.</p>
+
+<ul>
+  <li>For a 3x3 grid, iterating down column 0 would mean visiting indices: <code class="language-plaintext highlighter-rouge">0</code>, <code class="language-plaintext highlighter-rouge">3</code>, <code class="language-plaintext highlighter-rouge">6</code></li>
+  <li>For a 3x3 grid, iterating down column 1 would mean visiting indices: <code class="language-plaintext highlighter-rouge">1</code>, <code class="language-plaintext highlighter-rouge">4</code>, <code class="language-plaintext highlighter-rouge">7</code></li>
+  <li>
+    <p>For a 3x3 grid, iterating down column 2 would mean visiting indices: <code class="language-plaintext highlighter-rouge">2</code>, <code class="language-plaintext highlighter-rouge">5</code>, <code class="language-plaintext highlighter-rouge">8</code></p>
+  </li>
+  <li>For a 5x5 grid, iterating down column 0 would mean visiting indices: <code class="language-plaintext highlighter-rouge">0</code>, <code class="language-plaintext highlighter-rouge">5</code>, <code class="language-plaintext highlighter-rouge">10</code>, <code class="language-plaintext highlighter-rouge">15</code>, <code class="language-plaintext highlighter-rouge">20</code></li>
+  <li>For a 5x5 grid, iterating down column 1 would mean visiting indices: <code class="language-plaintext highlighter-rouge">1</code>, <code class="language-plaintext highlighter-rouge">6</code>, <code class="language-plaintext highlighter-rouge">11</code>, <code class="language-plaintext highlighter-rouge">16</code>, <code class="language-plaintext highlighter-rouge">21</code></li>
+  <li>For a 5x5 grid, iterating down column 2 would mean visiting indices: <code class="language-plaintext highlighter-rouge">2</code>, <code class="language-plaintext highlighter-rouge">7</code>, <code class="language-plaintext highlighter-rouge">12</code>, <code class="language-plaintext highlighter-rouge">17</code>, <code class="language-plaintext highlighter-rouge">22</code></li>
+  <li>and so on…</li>
+</ul>
+
+<p>Can you generalize the pattern? To iterate down column <strong>i</strong>, we should start at what index in the array? Then we should take steps of what size? Put your answer in terms of <code class="language-plaintext highlighter-rouge">i</code> and <code class="language-plaintext highlighter-rouge">dim</code>.</p>
+
+<ol>
+  <li>Finally, consider how, if you had a given row and column location (i.e. <strong>row</strong> and <strong>col</strong>) you might determine what index in the 1D-array corresponds to that location.</li>
+</ol>
+
+<ul>
+  <li>For a 3x3 grid, row=0, col=1 corresponds to index 1</li>
+  <li>For a 3x3 grid, row=1, col=0 corresponds to index 3</li>
+  <li>For a 3x3 grid, row=1, col=1 corresponds to index 4</li>
+  <li>For a 3x3 grid, row=1, col=2 corresponds to index 5</li>
+  <li>For a 3x3 grid, row=2, col=0 corresponds to index 6</li>
+  <li>For a 3x3 grid, row=2, col=1 corresponds to index 7</li>
+  <li>
+    <p>For a 3x3 grid, row=2, col=2 corresponds to index 8</p>
+  </li>
+  <li>For a 5x5 grid, row=0, col=1 corresponds to index 1</li>
+  <li>For a 5x5 grid, row=1, col=0 corresponds to index 5</li>
+  <li>For a 5x5 grid, row=1, col=1 corresponds to index 6</li>
+  <li>For a 5x5 grid, row=1, col=2 corresponds to index 7</li>
+  <li>For a 5x5 grid, row=1, col=3 corresponds to index 8</li>
+  <li>For a 5x5 grid, row=1, col=4 corresponds to index 9</li>
+  <li>For a 5x5 grid, row=4, col=0 corresponds to index 20</li>
+  <li>For a 5x5 grid, row=4, col=1 corresponds to index 21</li>
+  <li>For a 5x5 grid, row=4, col=2 corresponds to index 22</li>
+  <li>For a 5x5 grid, row=4, col=3 corresponds to index 23</li>
+  <li>For a 5x5 grid, row=4, col=4 corresponds to index 24</li>
+</ul>
+
+<p>Can you generalize the pattern? Given <code class="language-plaintext highlighter-rouge">row</code> and <code class="language-plaintext highlighter-rouge">col</code> numbers could you find a mathematical expression to convert to the 1D index of the square that corresponds to that row and column? Note that this relationship should help you visit the diagonals because it might be easier to consider generating two separate indices: <code class="language-plaintext highlighter-rouge">row</code> and <code class="language-plaintext highlighter-rouge">col</code> and then converting those two values to the corresponding 1D array index.</p>
+
+<ol>
+  <li>To summarize you should be able to complete the following conversions using simple mathematical expressions:</li>
+</ol>
+
+<ul>
+  <li>
+    <p>Given a 1D array index, call it <code class="language-plaintext highlighter-rouge">i</code>, (e.g. for a 5x5 grid suppose you are given an index between 0-24), the row and column corresponding to that location, <code class="language-plaintext highlighter-rouge">i</code>, can be found as:</p>
+
+    <ul>
+      <li><strong><code class="language-plaintext highlighter-rouge">row = __________________ (in terms of i and dim)</code></strong></li>
+      <li><strong><code class="language-plaintext highlighter-rouge">col = __________________ (in terms of i and dim)</code></strong></li>
+    </ul>
+  </li>
+</ul>
+
+<p>Use the answers you found above to complete the functions <code class="language-plaintext highlighter-rouge">idxToRow(int i, int dim);</code> and <code class="language-plaintext highlighter-rouge">idxToCol(int i, int dim);</code>. With those functions, you can call them anywhere in your code that you may want to conver a 1D index to a 2D row/column index, if it is helpful.</p>
+
+<ul>
+  <li>
+    <p>Given a <code class="language-plaintext highlighter-rouge">row</code> and <code class="language-plaintext highlighter-rouge">column</code> index and the dimension of the board <code class="language-plaintext highlighter-rouge">dim</code> we can convert to the 1D array index, call it <code class="language-plaintext highlighter-rouge">i</code>, by performing:</p>
+
+    <ul>
+      <li><strong><code class="language-plaintext highlighter-rouge">i = ____________________ (in terms of row, col, and dim)</code></strong></li>
+    </ul>
+  </li>
+</ul>
+
+<p>Use the answer you just found to complete the function <code class="language-plaintext highlighter-rouge">getRCEntry(char grid[], int dim, int r, int c);</code>. Call this function anywhere you might find it convenient to generate two separate indices (row, column) and then to access the corresponding character (<code class="language-plaintext highlighter-rouge">X</code>, <code class="language-plaintext highlighter-rouge">O</code>, etc.) from the grid at that row/column index.</p>
+
+<p><strong>Be sure to indent your code correctly and add comments describing major chunks of your code.</strong></p>
+
+<h3 id="hints">Hints</h3>
+
+<ul>
+  <li>
+    <p>For the <code class="language-plaintext highlighter-rouge">void printTTT(char grid[], int dim)</code> you can use past exercises or HWs that required you to print things in a 2D grid fashion. It will likely be useful to use nested loops (one loop generating a row index and the other a column index). Remember, if you correctly completed the <code class="language-plaintext highlighter-rouge">getRCEntry(char grid[], int dim, int r, int c)</code> function described above you can use your row, column indices to get the corresponding character from the grid array. Take care of spacing and printing the <code class="language-plaintext highlighter-rouge">|</code> and <code class="language-plaintext highlighter-rouge">-</code> (vertical and horizontal separators). You must match the spacing format shown in this document.</p>
+  </li>
+  <li>
+    <p>For <code class="language-plaintext highlighter-rouge">int checkForWinner(char grid[], int dim);</code> there are several possible approaches but the easiest is likely to write one set of loops to walk down each row and see if all the locations have the same <code class="language-plaintext highlighter-rouge">X</code> or <code class="language-plaintext highlighter-rouge">O</code> character. Again, nested for loops can help generate the row, column indices and the <code class="language-plaintext highlighter-rouge">getRCEntry</code> function can retrieve the corresponding character. It is probably easiest to just check all the rows for a winner first. Only then would you need to walk down each of the columns to see if any column has all the same player letters. Finally, you can use one loop to walk each diagonal (first the top-left to bottom-right diagonal, followed by the top-right to bottom-left diagonal). Don’t try to check everything at once but break the code into portions: first check rows, then columns, then diagonal 1, then diagonal 2. In some ways this is similar to the <strong>Distributed-OR (Succeed Early / Fail Late) Idiom</strong> in that if you find just one row, column OR diagonal with all Xs or all Os, we have a winner and can return our answer.</p>
+  </li>
+  <li>
+    <p>For <code class="language-plaintext highlighter-rouge">bool checkForDraw(char grid[], int dim)</code> you should likely use a similar strategy as <code class="language-plaintext highlighter-rouge">checkForWinner</code>. Remember, to be a draw each row, each column, and each diagonal must have 1 of each player letter: <code class="language-plaintext highlighter-rouge">X</code> and <code class="language-plaintext highlighter-rouge">O</code>. IN some ways this is similar to the <strong>Distributed-AND (Fail Early / Succeed Late) Idiom</strong> in that we have to prove ALL rows, columns and diagonals have at least 1 <code class="language-plaintext highlighter-rouge">X</code> and 1 <code class="language-plaintext highlighter-rouge">O</code>. If we find any row that doesn’t have any Os or any Xs we can stop early and it is NOT a draw yet. So you can iterate down each row looking for a row that proves it is not a draw. Then you can iterate down each column looking for a column that proves it is not a draw. Finally, you can iterate down the two diagonals separately.</p>
+  </li>
+</ul>
+
+<h3 id="build-and-run">Build and Run</h3>
+
+<p>Since we have taught you to compile your code using <code class="language-plaintext highlighter-rouge">g++</code> and run your code on the command line, we have removed the Build and Run Scripts. You will need to compile and test your code on your own in the Terminal window/area at the bottom of the Vocareum Editor window. <strong>The executable program must be named <code class="language-plaintext highlighter-rouge">tttn</code></strong>. The <code class="language-plaintext highlighter-rouge">Submit</code> button will also NOT compile your code but expect that it is already compiled successfully.</p>
+
+<h3 id="testing-for-5x5-and-beyond">Testing for 5x5 and Beyond</h3>
+
+<p>When you click Submit we will not run any tests for 5x5 or above when you submit, only when we grade. So that means you must test these larger (5x5 and greater) cases yourselves for the various options such as X winning, O winning, draws, etc.</p>
+
+<h4 id="submitting-your-code">Submitting your code</h4>
+
+<p><strong>When you believe your program is finished</strong> login to Vocareum, start the assignment, and in the upper-left of the resulting window, click <code class="language-plaintext highlighter-rouge">New</code>..<code class="language-plaintext highlighter-rouge">File</code>. A textbox will appear where you can type in the filename (leave the <code class="language-plaintext highlighter-rouge">work/</code> portion there and) just type <code class="language-plaintext highlighter-rouge">tttn.cpp</code>. In the left window pane you should now see <code class="language-plaintext highlighter-rouge">tttn.cpp</code> appear (<strong>it must be named <code class="language-plaintext highlighter-rouge">tttn.cpp</code></strong>) and you can click on it to open it. A blank window should appear on the right. Cut/paste your code from your other tab/window to this window and you can click <code class="language-plaintext highlighter-rouge">Submit</code>. Alternatively, rather than clicking <code class="language-plaintext highlighter-rouge">New</code>..<code class="language-plaintext highlighter-rouge">File</code>, you can just use the <code class="language-plaintext highlighter-rouge">Upload</code> button to upload the file if you have it on your VM (but the file must be named <code class="language-plaintext highlighter-rouge">tttn.cpp</code>).</p>
+
+<p>When you click submit it should run a few automated tests to let you know if it compiled and passed some basic sanity checks. Look at the output to ensure things are working. If not, you’ll need to modify your code in Vocareum or back in your VM/PC and then re-upload or update the code back in Vocareum.</p>
+
+<p><strong>Be sure you click submit</strong> otherwise your code will just be saved, but not submitted!!</p>
+
+<p>Please post any questions about using Vocareum on EdStem.</p>
+
+	</div>
+
+<div id="sidebar">
+		
+	<div id="quicklinks">
+			<ul>
+				
+					<li><a href="https://www.codio.com/" target="_blank"><img src="https://bytes.usc.edu/cs102/style/codio.png" /><br>Codio</a></li>
+				
+				
+					<li><a href="https://edstem.org/us/courses/100515/discussion" target="_blank"><img src="https://bytes.usc.edu/cs102/style/ed-app-icon1.svg" /><br>Ask on EdStem</a></li>
+				
+			</ul>
+			<div class="clear"></div>
+	</div>
+	
+	<nav><ul>
+		
+			
+				<a href="https://bytes.usc.edu/cs102/index.html"
+				>
+					<li>Home</li>
+				</a>
+			
+		
+			
+				<a href="https://bytes.usc.edu/cs102/people.html"
+				>
+					<li>People / OH Schedule</li>
+				</a>
+			
+		
+			
+				<a href="https://drive.google.com/drive/u/1/folders/1Zu9wiTgSIiMX6U1a985UoLGBATMBDFRB" target="_blank" ><li>Syllabus</li></a>
+			
+		
+			
+				<a href="https://bytes.usc.edu/cs102/schedule.html"
+				>
+					<li>Lecture Schedule</li>
+				</a>
+			
+		
+			
+				<a href="https://bytes.usc.edu/cs102/assignments/"
+				 class="active" >
+					<li>HW</li>
+				</a>
+			
+		
+			
+				<a href="https://bytes.usc.edu/cs102/labs"
+				>
+					<li>Labs</li>
+				</a>
+			
+		
+			
+				<a href="https://bytes.usc.edu/cs102/resources"
+				>
+					<li>Resources</li>
+				</a>
+			
+		
+			
+				<a href="https://bytes.usc.edu/cs102/resources/lecstat/lecstat.html" target="_blank" ><li>Status</li></a>
+			
+		
+	</ul></nav>
+</div>
+
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+  ga('create', 'UA-43261206-2', 'usc.edu');
+  ga('send', 'pageview');
+</script>
+		<div class="clear"></div>
+		<footer>
+			<div class="left">&nbsp;</div>
+			<div class="right">USC > UCLA Muahaha</div>
+			<div class="clear"></div>
+		</footer>
+
+	</div>
+</body>
+

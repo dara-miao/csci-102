@@ -1,0 +1,337 @@
+<!doctype html>
+<html>
+<head>
+	<link rel="stylesheet" href="https://bytes.usc.edu/cs102/style/style.css" />
+	<link rel="stylesheet" href="https://bytes.usc.edu/cs102/style/pygments.css" />
+    <!-- <link rel="stylesheet" href="https://bytes.usc.edu/cs102/assets/css/styles.css"> -->
+	<link rel="shortcut icon" href="favicon.ico" />
+	
+	<meta name="viewport" content="width=device-width, initial-scale=0.9, user-scalable=no" />
+	<meta charset="UTF-8">
+	
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.9.0/jquery.min.js"></script>
+  <script type="text/javascript" src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+	<script src="https://bytes.usc.edu/cs102/js/jquery-scrolltofixed-min.js"></script>
+	<script type="text/javascript">
+		$(document).ready(function() {
+		    $('#sidebar').scrollToFixed( { 
+		    	marginTop: 70,
+		    	fixed: function() { $(this).css("box-sizing", "inherit"); },
+		    	unfixed: function() { $(this).css("box-sizing", "border-box"); }
+		    });
+		});
+	</script>
+	<title>CSCI 102 &ndash; HW 07</title>
+</head>
+<!--
+<body><p>Regex Trap for ITS Disclaimer</p></body>
+-->
+<body>
+	<div id="top_bar">
+		<div class="center">
+			<div id="logo_wrapper">
+				<a href="https://usc.edu"><div id="logo"></div></a>
+			</div>
+		</div>
+	</div>
+	<header>	
+		<div class="center">
+			<h1>
+				<span>CSCI 102 - Fall 2026</span>
+				Fundamentals of Computation
+			</h1>
+		</div>
+	</header>
+	<div id="content" class="center">
+
+	<div id="main">
+		<h2 id="hw-7">HW 7</h2>
+
+<p>You will write a program that utilizes <code class="language-plaintext highlighter-rouge">for</code> loops.</p>
+
+<h3 id="writing-your-code">Writing Your Code</h3>
+
+<p>There are <strong>2 parts</strong> to this assignment. Each will be submitted through <a href="http://www.vocareum.com">Vocareum</a>. We recommend you use the web-based editor and compiler available through Vocareum.</p>
+
+<h3 id="program-1---minmax">Program 1 - MinMax</h3>
+
+<h4 id="description--requirements">Description &amp; Requirements</h4>
+
+<p>In this program, the user will enter an integer, <code class="language-plaintext highlighter-rouge">n</code>, (you may assume <code class="language-plaintext highlighter-rouge">n</code> will be at least 4 or more) and then proceed to enter <code class="language-plaintext highlighter-rouge">n</code> more integers between <code class="language-plaintext highlighter-rouge">00</code> and <code class="language-plaintext highlighter-rouge">99</code>, inclusive (and you may assume numbers outside this range will <strong>NOT</strong> be input). Your job is to find and track the minimum (smallest) 2 numbers and maximum (biggest) 2 numbers. After receiving all <code class="language-plaintext highlighter-rouge">n</code> integers you should output the smallest, 2nd smallest, 2nd biggest and biggest numbers (in that order) to the screen (1 per line).</p>
+
+<ul>
+  <li>You do not need to provide prompts asking the user to enter <code class="language-plaintext highlighter-rouge">n</code> or the next integer if you do not want. Just use <code class="language-plaintext highlighter-rouge">cin</code> to get the numbers.</li>
+  <li>You <strong>may NOT</strong> use arrays (since we haven’t fully covered them).</li>
+  <li>You must output the results to the screen in the right order on the last 4 lines of ouptut.</li>
+</ul>
+
+<h4 id="example-1">Example 1</h4>
+
+<p>If the user entered:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>4
+50 20 10 70
+</code></pre></div></div>
+
+<p>Your program should output 4 lines at the end of the program that reads:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>10
+20
+50
+70
+</code></pre></div></div>
+
+<h4 id="example-2">Example 2</h4>
+
+<p>If the user entered:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>10
+0 99 90 10 8 92 96 4 2 98
+</code></pre></div></div>
+
+<p>Your program should output 4 lines at the end of the program that reads:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>0
+2
+98
+99
+</code></pre></div></div>
+
+<h4 id="idioms-used">Idioms Used</h4>
+
+<p>Study and consider how to use some or all of the following idioms:</p>
+
+<ul>
+  <li><a href="http://bytes.usc.edu/cs102/idioms.html#selection">Selection</a></li>
+  <li><a href="http://bytes.usc.edu/cs102/idioms.html#moving-window">Shifting (Moving-Window)</a></li>
+</ul>
+
+<h4 id="approach">Approach</h4>
+
+<p>To start, consider writing the program for just finding the <em>min</em> and <em>2nd min</em> value and ignore the <em>max</em> portion of the program. If you can get the <em>min</em> part working, you can mimic that same approach to also get the <em>max</em> part working.</p>
+
+<p>We can start by considering what variables we need. Clearly we need a 1st min and 2nd min and likely a variable for receiving input.   Beyond that, it is not clear so we can wait until we code further and potentially discover the need for another variable.  Note that because the computer process 1 item at a time, these variables will store the 1st min and 2nd min <strong>thus far</strong> (i.e. of the values seen up to this point in time).  The idea is that we will replace their values as we encounter <em>better</em> input values.</p>
+
+<p>With a little thought you will see that you can decompose the task into an initialization portion of the code and then the regular iterative/steady-state (loop) portion.  Let’s focus on the iterative/looping part first.  Unless there is some good reason, you should generally process 1 input value per loop iteration.  So let’s assume we have initial values for min and 2nd min, and we get a new input value.  What are the cases we should check regarding the relationship between the min, 2nd min, and new input value.  In each case, how would we want to update our variables (consider the Shifting idiom linked above).  You can consider writing code (or pseudocode) for these cases and actions.</p>
+
+<p>To consider initialization, we can often take one of a few approaches:</p>
+
+<ul>
+  <li>Just use dummy values (not actual input data) as our intial values for our variables but these dummy values should be guarnatee their immediate replacement.</li>
+  <li>Get a few of the first input values and use them to initialize your variables appropriately, then use the loop to get the rest of the input values.</li>
+</ul>
+
+<p>Each of these approaches can work but may come with potential issues if you do not take care.</p>
+
+<h4 id="writing-your-code-with-vocareum">Writing Your Code with Vocareum</h4>
+
+<p>Write your program using the Vocareum editor (<strong>it will save automatically when you click outside of the editor window</strong>). <strong>Be sure to indent your code correctly and add comments describing major chunks of your code.</strong></p>
+
+<p>When you’re ready to test it, you can:</p>
+
+<ul>
+  <li>Click the <code class="language-plaintext highlighter-rouge">Build</code> button to compile it. Any compile errors will appear in the command/output (aka “terminal”) window at the bottom. You can read the errors to try to understand what the error is and what line it appears on.</li>
+  <li>Click the <code class="language-plaintext highlighter-rouge">Run</code> button to execute your program. You’ll see any output generated by your program in the “terminal” window at the bottom and can also type in input in that same window to test your code.</li>
+</ul>
+
+<p>Repeat the build and run process until you believe your code works. Then click the <code class="language-plaintext highlighter-rouge">Submit</code> button. This will submit your code. You are allowed to submit as many times as you like. When you click <code class="language-plaintext highlighter-rouge">Submit</code>, our scripts will automatically run a few (not all) of our grading test cases through your program and report the results. Look at those results to ensure your code is passing these basic tests. If everything passes, you are done! Your code is submitted. If something fails, you can simply go back edit, build, run, and submit again (as much as you like).</p>
+
+<p><strong>If you have submitted on Vocareum at this point you are done with Part 1!</strong></p>
+
+<h4 id="writing-your-code-with-another-website">Writing Your Code with Another Website</h4>
+
+<p>The instructions below are only if you want to use some other editor/compiler to write your code. To develop your code you can use any text editor/compiler you like or the web-based editors/compilers we have referenced in the past:</p>
+
+<ul>
+  <li><strong><a href="http://cpp.sh">cpp.sh</a> Website</strong></li>
+  <li><strong><a href="https://www.tutorialspoint.com/compile_cpp_online.php">CodingGround</a> Website</strong></li>
+</ul>
+
+<p><strong>Leave your browser window open with your code since it is not permanently saved anywhere.</strong></p>
+
+<p><strong>When you believe your program is finished</strong> leave that browser tab/window open and in a new tab/window, login to Vocareum, start the HW8 assignment (<strong>MinMax Part</strong>), and in the upper-left of the resulting window, click <code class="language-plaintext highlighter-rouge">New</code>..<code class="language-plaintext highlighter-rouge">File</code>. A textbox will appear where you can type in the filename (leave the <code class="language-plaintext highlighter-rouge">work/</code> portion there and) just type <code class="language-plaintext highlighter-rouge">minmax.cpp</code>. In the left window pane you should now see <code class="language-plaintext highlighter-rouge">minmax.cpp</code> appear (<strong>it must be named <code class="language-plaintext highlighter-rouge">minmax.cpp</code></strong>) and you can click on it to open it. A blank window should appear on the right. Cut/paste your code from your other tab/window to this window and you can click <code class="language-plaintext highlighter-rouge">Submit</code>. When you click submit it should run a few automated tests to let you know if it compiled and passed some basic sanity checks. Look at the output to ensure things are working. If not, you’ll need to modify your code in Vocareum or back in your other tab/window and then cut/paste back to Vocareum.</p>
+
+<p><strong>Be sure you click submit</strong> otherwise your code will just be saved, but not submitted!!</p>
+
+<p>Please post any questions about using Vocareum on EdStem.</p>
+
+<h3 id="program-2---vowels">Program 2 - Vowels</h3>
+
+<h4 id="description--requirements-1">Description &amp; Requirements</h4>
+
+<p>This program will utilize your knowledge of ASCII characters and loops. In this program, the user will enter an integer, <code class="language-plaintext highlighter-rouge">n</code>, (n will be 1 or more) and then proceed to enter <code class="language-plaintext highlighter-rouge">n</code> characters (no spaces). These characters may be a mix of uppercase, lowercase, digits, and punctuation. Your job is to track how many <strong>capital</strong> (upper-case) characters are entered and how many <strong>vowels</strong> (<code class="language-plaintext highlighter-rouge">a</code>, <code class="language-plaintext highlighter-rouge">e</code>, <code class="language-plaintext highlighter-rouge">i</code>, <code class="language-plaintext highlighter-rouge">o</code>, or <code class="language-plaintext highlighter-rouge">u</code> either lower- or upper-case) characters are entered. After receiving all <code class="language-plaintext highlighter-rouge">n</code> characters, you should output the number of capitals/upper-case characters that were entered on one line and then the number of vowels on the last line of your output. Just output these 2 numbers on the last two lines of your program output.</p>
+
+<p><strong>Note</strong>: Do not use <code class="language-plaintext highlighter-rouge">string</code> variables. Just use an <code class="language-plaintext highlighter-rouge">int</code> and a <code class="language-plaintext highlighter-rouge">char</code> variable and read in 1 character at a time from <code class="language-plaintext highlighter-rouge">cin</code>.</p>
+
+<h4 id="example-1-1">Example 1</h4>
+
+<p>If the user enters the following input:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>4
+Aa7U
+</code></pre></div></div>
+
+<p>Your program should produce the following output:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>2
+3
+</code></pre></div></div>
+
+<p>This is because there are 2 capitals/upper-case letters in <code class="language-plaintext highlighter-rouge">Aa7U</code> and 3 vowels.</p>
+
+<h4 id="example-2-1">Example 2</h4>
+
+<p>If the user enters the following input:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>10
+A%EeIiOobB
+</code></pre></div></div>
+
+<p>Your program should produce the following output:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>5
+7
+</code></pre></div></div>
+
+<p>This is because there are 5 capitals/upper-case letters in <code class="language-plaintext highlighter-rouge">A%EeIiOobB</code> and 7 vowels.</p>
+
+<h4 id="idioms-used-1">Idioms Used</h4>
+
+<p>Study and consider how to use some or all of the following idioms:</p>
+
+<ul>
+  <li><a href="http://bytes.usc.edu/cs102/idioms.html#selection">Selection</a></li>
+  <li><a href="http://bytes.usc.edu/cs102/idioms.html#reduction">Reduction</a></li>
+</ul>
+
+<h4 id="hints">Hints</h4>
+
+<p><strong>1.</strong> Remember ASCII character ranges are <strong>contiguous/sequential</strong>, meaning if <code class="language-plaintext highlighter-rouge">'A'</code> is ASCII <code class="language-plaintext highlighter-rouge">65</code> decimal then <code class="language-plaintext highlighter-rouge">'B'</code> woudl be <code class="language-plaintext highlighter-rouge">66</code> and <code class="language-plaintext highlighter-rouge">'C'</code> would be 67.</p>
+
+<p><strong>2.</strong> You never need to hard code ASCII numbers, instead if you want the ASCII code for <code class="language-plaintext highlighter-rouge">A</code> just write <code class="language-plaintext highlighter-rouge">'A'</code>.</p>
+
+<p><strong>3.</strong>: You can perform arithmetic or comparison on characters just as you can with integers.</p>
+
+<p><strong>4.</strong>: There are some helpful library functions you may use in the <code class="language-plaintext highlighter-rouge">cctype</code> header (i.e. <code class="language-plaintext highlighter-rouge">#include &lt;cctype&gt;</code> ). Perform an internet search to learn more but <code class="language-plaintext highlighter-rouge">tolower()</code> and <code class="language-plaintext highlighter-rouge">toupper()</code> could be useful.</p>
+
+<h4 id="writing-your-code-with-vocareum-1">Writing Your Code with Vocareum</h4>
+
+<p>Write your program using the Vocareum editor (<strong>it will save automatically when you click outside of the editor window</strong>). <strong>Be sure to indent your code correctly and add comments describing major chunks of your code.</strong></p>
+
+<p>When you’re ready to test it, you can:</p>
+
+<ul>
+  <li>Click the <code class="language-plaintext highlighter-rouge">Build</code> button to compile it. Any compile errors will appear in the command/output (aka “terminal”) window at the bottom. You can read the errors to try to understand what the error is and what line it appears on.</li>
+  <li>Click the <code class="language-plaintext highlighter-rouge">Run</code> button to execute your program. You’ll see any output generated by your program in the “terminal” window at the bottom and can also type in input in that same window to test your code.</li>
+</ul>
+
+<p>Repeat the build and run process until you believe your code works. Then click the <code class="language-plaintext highlighter-rouge">Submit</code> button. This will submit your code. You are allowed to submit as many times as you like. When you click <code class="language-plaintext highlighter-rouge">Submit</code>, our scripts will automatically run a few (not all) of our grading test cases through your program and report the results. Look at those results to ensure your code is passing these basic tests. If everything passes, you are done! Your code is submitted. If something fails, you can simply go back edit, build, run, and submit again (as much as you like).</p>
+
+<p><strong>If you have submitted on Vocareum at this point you are done with Part 1!</strong></p>
+
+<h4 id="writing-your-code-with-another-website-1">Writing Your Code with Another Website</h4>
+
+<p>The instructions below are only if you want to use some other editor/compiler to write your code. To develop your code you can use any text editor/compiler you like or the web-based editors/compilers we have referenced in the past:</p>
+
+<ul>
+  <li><strong><a href="http://cpp.sh">cpp.sh</a> Website</strong></li>
+  <li><strong><a href="https://www.tutorialspoint.com/compile_cpp_online.php">CodingGround</a> Website</strong></li>
+</ul>
+
+<p><strong>Leave your browser window open with your code since it is not permanently saved anywhere.</strong></p>
+
+<p><strong>When you believe your program is finished</strong> login to Vocareum, start the HW8 assignment (<strong>Vowels Part</strong>), and in the upper-left of the resulting window, click <code class="language-plaintext highlighter-rouge">New</code>..<code class="language-plaintext highlighter-rouge">File</code>. A textbox will appear where you can type in the filename (leave the <code class="language-plaintext highlighter-rouge">work/</code> portion there and) just type <code class="language-plaintext highlighter-rouge">vowels.cpp</code>. In the left window pane you should now see <code class="language-plaintext highlighter-rouge">vowels.cpp</code> appear (<strong>it must be named <code class="language-plaintext highlighter-rouge">vowels.cpp</code></strong>) and you can click on it to open it. A blank window should appear on the right. Cut/paste your code from your other tab/window to this window and you can click <code class="language-plaintext highlighter-rouge">Submit</code>. When you click submit it should run a few automated tests to let you know if it compiled and passed some basic sanity checks. Look at the output to ensure things are working. If not, you’ll need to modify your code in Vocareum or back in your other tab/window and then cut/paste back to Vocareum.</p>
+
+<p><strong>Be sure you click submit</strong> otherwise your code will just be saved, but not submitted!!</p>
+
+<p>Please post any questions about using Vocareum on EdStem.</p>
+
+	</div>
+
+<div id="sidebar">
+		
+	<div id="quicklinks">
+			<ul>
+				
+					<li><a href="https://www.codio.com/" target="_blank"><img src="https://bytes.usc.edu/cs102/style/codio.png" /><br>Codio</a></li>
+				
+				
+					<li><a href="https://edstem.org/us/courses/100515/discussion" target="_blank"><img src="https://bytes.usc.edu/cs102/style/ed-app-icon1.svg" /><br>Ask on EdStem</a></li>
+				
+			</ul>
+			<div class="clear"></div>
+	</div>
+	
+	<nav><ul>
+		
+			
+				<a href="https://bytes.usc.edu/cs102/index.html"
+				>
+					<li>Home</li>
+				</a>
+			
+		
+			
+				<a href="https://bytes.usc.edu/cs102/people.html"
+				>
+					<li>People / OH Schedule</li>
+				</a>
+			
+		
+			
+				<a href="https://drive.google.com/drive/u/1/folders/1Zu9wiTgSIiMX6U1a985UoLGBATMBDFRB" target="_blank" ><li>Syllabus</li></a>
+			
+		
+			
+				<a href="https://bytes.usc.edu/cs102/schedule.html"
+				>
+					<li>Lecture Schedule</li>
+				</a>
+			
+		
+			
+				<a href="https://bytes.usc.edu/cs102/assignments/"
+				 class="active" >
+					<li>HW</li>
+				</a>
+			
+		
+			
+				<a href="https://bytes.usc.edu/cs102/labs"
+				>
+					<li>Labs</li>
+				</a>
+			
+		
+			
+				<a href="https://bytes.usc.edu/cs102/resources"
+				>
+					<li>Resources</li>
+				</a>
+			
+		
+			
+				<a href="https://bytes.usc.edu/cs102/resources/lecstat/lecstat.html" target="_blank" ><li>Status</li></a>
+			
+		
+	</ul></nav>
+</div>
+
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+  ga('create', 'UA-43261206-2', 'usc.edu');
+  ga('send', 'pageview');
+</script>
+		<div class="clear"></div>
+		<footer>
+			<div class="left">&nbsp;</div>
+			<div class="right">USC > UCLA Muahaha</div>
+			<div class="clear"></div>
+		</footer>
+
+	</div>
+</body>
+

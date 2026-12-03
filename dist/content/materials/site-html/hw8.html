@@ -1,0 +1,329 @@
+<!doctype html>
+<html>
+<head>
+	<link rel="stylesheet" href="https://bytes.usc.edu/cs102/style/style.css" />
+	<link rel="stylesheet" href="https://bytes.usc.edu/cs102/style/pygments.css" />
+    <!-- <link rel="stylesheet" href="https://bytes.usc.edu/cs102/assets/css/styles.css"> -->
+	<link rel="shortcut icon" href="favicon.ico" />
+	
+	<meta name="viewport" content="width=device-width, initial-scale=0.9, user-scalable=no" />
+	<meta charset="UTF-8">
+	
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.9.0/jquery.min.js"></script>
+  <script type="text/javascript" src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+	<script src="https://bytes.usc.edu/cs102/js/jquery-scrolltofixed-min.js"></script>
+	<script type="text/javascript">
+		$(document).ready(function() {
+		    $('#sidebar').scrollToFixed( { 
+		    	marginTop: 70,
+		    	fixed: function() { $(this).css("box-sizing", "inherit"); },
+		    	unfixed: function() { $(this).css("box-sizing", "border-box"); }
+		    });
+		});
+	</script>
+	<title>CSCI 102 &ndash; HW 08</title>
+</head>
+<!--
+<body><p>Regex Trap for ITS Disclaimer</p></body>
+-->
+<body>
+	<div id="top_bar">
+		<div class="center">
+			<div id="logo_wrapper">
+				<a href="https://usc.edu"><div id="logo"></div></a>
+			</div>
+		</div>
+	</div>
+	<header>	
+		<div class="center">
+			<h1>
+				<span>CSCI 102 - Fall 2026</span>
+				Fundamentals of Computation
+			</h1>
+		</div>
+	</header>
+	<div id="content" class="center">
+
+	<div id="main">
+		<h2 id="hw-8">HW 8</h2>
+
+<p>You will write a program that utilizes <strong>nested loops</strong>.</p>
+
+<h3 id="writing-your-code">Writing Your Code</h3>
+
+<p>There are <strong>2 parts</strong> to this assignment. <strong>NOTE: No skeleton code is provided for this assignment</strong>. You will write your code from scratch. You should name your files <code class="language-plaintext highlighter-rouge">primes.cpp</code> (part 1) and <code class="language-plaintext highlighter-rouge">grid.cpp</code> (part 2). Each will be submitted through <a href="http://www.vocareum.com">Vocareum</a>. We recommend you use the web-based editor and compiler available through Vocareum.</p>
+
+<h3 id="program-1---prime-numbers-between-m-and-n">Program 1 - Prime numbers between m and n</h3>
+
+<h4 id="description--requirements">Description &amp; Requirements</h4>
+
+<p>In this program, the user will enter two positive integers, <code class="language-plaintext highlighter-rouge">m</code> and <code class="language-plaintext highlighter-rouge">n</code>, with value <code class="language-plaintext highlighter-rouge">2</code> or more. Your job is to find all <strong>prime</strong> numbers in the range [<code class="language-plaintext highlighter-rouge">m</code> to <code class="language-plaintext highlighter-rouge">n</code>] - (inclusive) and output each one, in order of smallest to largest on a separate line. You do not need to provide prompts asking the user to enter <code class="language-plaintext highlighter-rouge">m</code> or <code class="language-plaintext highlighter-rouge">n</code> if you do not want; just use <code class="language-plaintext highlighter-rouge">cin</code> to get the numbers. You must output the prime numbers in order (1 per line). If there are no prime numbers in the range, or the range is empty (i.e. the user entered an <code class="language-plaintext highlighter-rouge">m</code> value that is greater than <code class="language-plaintext highlighter-rouge">n</code>) you should output one line with the text <code class="language-plaintext highlighter-rouge">No primes in range</code> to the screen followed by a newline.</p>
+
+<p>Hints: To determine if a number is prime we must ensure it has no other factors other than <code class="language-plaintext highlighter-rouge">1</code> and itself. Try to answer these two questions to come up with your code:</p>
+
+<ol>
+  <li>How would I test if a number <code class="language-plaintext highlighter-rouge">i</code> is a factor of <code class="language-plaintext highlighter-rouge">x</code>?</li>
+  <li>Given a number, <code class="language-plaintext highlighter-rouge">x</code>, in what <strong>range</strong> of values must possible factors be?</li>
+</ol>
+
+<h4 id="example-1">Example 1</h4>
+
+<p>If the user entered:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>2 7
+</code></pre></div></div>
+
+<p>Your program should output <strong>exactly</strong> the lines:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>2
+3
+5
+7
+</code></pre></div></div>
+
+<h4 id="example-2">Example 2</h4>
+
+<p>If the user entered:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>2 30
+</code></pre></div></div>
+
+<p>Your program should output <strong>exactly</strong> the lines:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>2
+3
+5
+7
+11
+13
+17
+19
+23
+29
+</code></pre></div></div>
+
+<h4 id="example-3">Example 3</h4>
+
+<p>If the user entered:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>20 15
+</code></pre></div></div>
+
+<p>Your program should output <strong>exactly</strong> the lines:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>No primes in range
+</code></pre></div></div>
+
+<p><strong>Be sure to indent your code correctly and add comments describing major chunks of your code.</strong></p>
+
+<h4 id="idioms-used">Idioms Used</h4>
+
+<p>Study and consider how to use some or all of the following idioms:</p>
+
+<ul>
+  <li><a href="http://bytes.usc.edu/cs102/idioms.html#divisibility-factor">Divisibility/Factoring</a></li>
+  <li><a href="http://bytes.usc.edu/cs102/idioms.html#map">Map</a></li>
+  <li><a href="http://bytes.usc.edu/cs102/idioms.html#distributed-or">Distributed-OR</a></li>
+  <li><a href="http://bytes.usc.edu/cs102/idioms.html#distributed-and">Distributed-AND</a></li>
+</ul>
+
+<h4 id="submitting-your-code">Submitting your code</h4>
+
+<p><strong>When you believe your program is finished</strong> login to Vocareum, start the HW8 assignment (<strong>Primes Part</strong>), and in the upper-left of the resulting window, click <code class="language-plaintext highlighter-rouge">New</code>..<code class="language-plaintext highlighter-rouge">File</code>. A textbox will appear where you can type in the filename (leave the <code class="language-plaintext highlighter-rouge">work/</code> portion there and) just type <code class="language-plaintext highlighter-rouge">primes.cpp</code>. In the left window pane you should now see <code class="language-plaintext highlighter-rouge">primes.cpp</code> appear (<strong>it must be named <code class="language-plaintext highlighter-rouge">primes.cpp</code></strong>) and you can click on it to open it. A blank window should appear on the right. You can write your program in that windows. You can click the <code class="language-plaintext highlighter-rouge">Run</code> or <code class="language-plaintext highlighter-rouge">Submit</code> buttons to test your program and submit it, respectively.</p>
+
+<p>If you’ve used some other editor, cut/paste your code from your other tab/window to this window. Alternatively, rather than clicking <code class="language-plaintext highlighter-rouge">New</code>..<code class="language-plaintext highlighter-rouge">File</code>, you can just use the <code class="language-plaintext highlighter-rouge">Upload</code> button to upload the file if you have it on your VM (but the file must be named <code class="language-plaintext highlighter-rouge">primes.cpp</code>)..</p>
+
+<p>When you click <code class="language-plaintext highlighter-rouge">Submit</code> it should run a few automated tests to let you know if it compiled and passed some basic sanity checks. Look at the output to ensure things are working. If not, you’ll need to modify your code and resubmit.</p>
+
+<p><strong>Be sure you click submit</strong> otherwise your code will just be saved, but not submitted!!</p>
+
+<p>Please post any questions about using Vocareum on EdStem.</p>
+
+<h3 id="program-2---grid">Program 2 - Grid</h3>
+
+<h4 id="description--requirements-1">Description &amp; Requirements</h4>
+
+<p>In this program, the user will enter two positive integers (i.e. <code class="language-plaintext highlighter-rouge">0</code> or more), <code class="language-plaintext highlighter-rouge">m</code> and <code class="language-plaintext highlighter-rouge">n</code>. Your job is to print a grid pattern to the screen that has <code class="language-plaintext highlighter-rouge">m</code> rows and <code class="language-plaintext highlighter-rouge">n</code> columns of cells. (See below for an example to help the following requirements make sense.) A <strong>cell</strong> is defined to be <strong>two spaces</strong> (i.e. <code class="language-plaintext highlighter-rouge">" "</code> ). These cells should be separated with vertical and horizontal borders. The vertical borders should be made with <code class="language-plaintext highlighter-rouge">|</code> characters while the horizontal borders should be made with a dash character (<code class="language-plaintext highlighter-rouge">-</code>). At the intersection of a vertical and horizontal border, the vertical border (<code class="language-plaintext highlighter-rouge">|</code>) should be printed and not the horizontal. A grid with <code class="language-plaintext highlighter-rouge">0</code> rows or columns should produce no output.</p>
+
+<p><strong>Please do not prompt the user with a <code class="language-plaintext highlighter-rouge">cout</code> as that will confuse our checker script.</strong></p>
+
+<h4 id="example-1-1">Example 1</h4>
+
+<p>If the user entered:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>6 6
+</code></pre></div></div>
+
+<p>Your program should output <strong>exactly</strong> the lines:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>|--|--|--|--|--|--|
+|  |  |  |  |  |  |
+|--|--|--|--|--|--|
+|  |  |  |  |  |  |
+|--|--|--|--|--|--|
+|  |  |  |  |  |  |
+|--|--|--|--|--|--|
+|  |  |  |  |  |  |
+|--|--|--|--|--|--|
+|  |  |  |  |  |  |
+|--|--|--|--|--|--|
+|  |  |  |  |  |  |
+|--|--|--|--|--|--|
+</code></pre></div></div>
+
+<h4 id="example-2-1">Example 2</h4>
+
+<p>If the user entered:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>12 3
+</code></pre></div></div>
+
+<p>Your program should output <strong>exactly</strong> the lines:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>|--|--|--|
+|  |  |  |
+|--|--|--|
+|  |  |  |
+|--|--|--|
+|  |  |  |
+|--|--|--|
+|  |  |  |
+|--|--|--|
+|  |  |  |
+|--|--|--|
+|  |  |  |
+|--|--|--|
+|  |  |  |
+|--|--|--|
+|  |  |  |
+|--|--|--|
+|  |  |  |
+|--|--|--|
+|  |  |  |
+|--|--|--|
+|  |  |  |
+|--|--|--|
+|  |  |  |
+|--|--|--|
+</code></pre></div></div>
+
+<h4 id="example-3-1">Example 3</h4>
+
+<p>If the user entered:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>1 0
+</code></pre></div></div>
+
+<p>Your program should output <strong>nothing</strong>.</p>
+
+<p><strong>Be sure to indent your code correctly and add comments describing major chunks of your code.</strong></p>
+
+<h4 id="idioms-used-1">Idioms Used</h4>
+
+<p>Study and consider how to use some or all of the following idioms:</p>
+
+<ul>
+  <li><a href="http://bytes.usc.edu/cs102/idioms.html#map">Map</a></li>
+</ul>
+
+<h4 id="submitting-your-code-1">Submitting your code</h4>
+
+<p><strong>When you believe your program is finished</strong> login to Vocareum, start the HW8 assignment (<strong>Grid Part</strong>), and in the upper-left of the resulting window, click <code class="language-plaintext highlighter-rouge">New</code>..<code class="language-plaintext highlighter-rouge">File</code>. A textbox will appear where you can type in the filename (leave the <code class="language-plaintext highlighter-rouge">work/</code> portion there and) just type <code class="language-plaintext highlighter-rouge">grid.cpp</code>. In the left window pane you should now see <code class="language-plaintext highlighter-rouge">grid.cpp</code> appear (<strong>it must be named <code class="language-plaintext highlighter-rouge">grid.cpp</code></strong>) and you can click on it to open it. A blank window should appear on the right. You can write your program in that windows. You can click the <code class="language-plaintext highlighter-rouge">Run</code> or <code class="language-plaintext highlighter-rouge">Submit</code> buttons to test your program and submit it, respectively.</p>
+
+<p>If you’ve used some other editor, cut/paste your code from your other tab/window to this window. Alternatively, rather than clicking <code class="language-plaintext highlighter-rouge">New</code>..<code class="language-plaintext highlighter-rouge">File</code>, you can just use the <code class="language-plaintext highlighter-rouge">Upload</code> button to upload the file if you have it on your VM (but the file must be named <code class="language-plaintext highlighter-rouge">grid.cpp</code>)..</p>
+
+<p>When you click <code class="language-plaintext highlighter-rouge">Submit</code> it should run a few automated tests to let you know if it compiled and passed some basic sanity checks. Look at the output to ensure things are working. If not, you’ll need to modify your code and resubmit.</p>
+
+<p><strong>Be sure you click submit</strong> otherwise your code will just be saved, but not submitted!!</p>
+
+<p>Please post any questions about using Vocareum on EdStem.</p>
+
+	</div>
+
+<div id="sidebar">
+		
+	<div id="quicklinks">
+			<ul>
+				
+					<li><a href="https://www.codio.com/" target="_blank"><img src="https://bytes.usc.edu/cs102/style/codio.png" /><br>Codio</a></li>
+				
+				
+					<li><a href="https://edstem.org/us/courses/100515/discussion" target="_blank"><img src="https://bytes.usc.edu/cs102/style/ed-app-icon1.svg" /><br>Ask on EdStem</a></li>
+				
+			</ul>
+			<div class="clear"></div>
+	</div>
+	
+	<nav><ul>
+		
+			
+				<a href="https://bytes.usc.edu/cs102/index.html"
+				>
+					<li>Home</li>
+				</a>
+			
+		
+			
+				<a href="https://bytes.usc.edu/cs102/people.html"
+				>
+					<li>People / OH Schedule</li>
+				</a>
+			
+		
+			
+				<a href="https://drive.google.com/drive/u/1/folders/1Zu9wiTgSIiMX6U1a985UoLGBATMBDFRB" target="_blank" ><li>Syllabus</li></a>
+			
+		
+			
+				<a href="https://bytes.usc.edu/cs102/schedule.html"
+				>
+					<li>Lecture Schedule</li>
+				</a>
+			
+		
+			
+				<a href="https://bytes.usc.edu/cs102/assignments/"
+				 class="active" >
+					<li>HW</li>
+				</a>
+			
+		
+			
+				<a href="https://bytes.usc.edu/cs102/labs"
+				>
+					<li>Labs</li>
+				</a>
+			
+		
+			
+				<a href="https://bytes.usc.edu/cs102/resources"
+				>
+					<li>Resources</li>
+				</a>
+			
+		
+			
+				<a href="https://bytes.usc.edu/cs102/resources/lecstat/lecstat.html" target="_blank" ><li>Status</li></a>
+			
+		
+	</ul></nav>
+</div>
+
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+  ga('create', 'UA-43261206-2', 'usc.edu');
+  ga('send', 'pageview');
+</script>
+		<div class="clear"></div>
+		<footer>
+			<div class="left">&nbsp;</div>
+			<div class="right">USC > UCLA Muahaha</div>
+			<div class="clear"></div>
+		</footer>
+
+	</div>
+</body>
+

@@ -1,0 +1,332 @@
+<!doctype html>
+<html>
+<head>
+	<link rel="stylesheet" href="https://bytes.usc.edu/cs102/style/style.css" />
+	<link rel="stylesheet" href="https://bytes.usc.edu/cs102/style/pygments.css" />
+    <!-- <link rel="stylesheet" href="https://bytes.usc.edu/cs102/assets/css/styles.css"> -->
+	<link rel="shortcut icon" href="favicon.ico" />
+	
+	<meta name="viewport" content="width=device-width, initial-scale=0.9, user-scalable=no" />
+	<meta charset="UTF-8">
+	
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.9.0/jquery.min.js"></script>
+  <script type="text/javascript" src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+	<script src="https://bytes.usc.edu/cs102/js/jquery-scrolltofixed-min.js"></script>
+	<script type="text/javascript">
+		$(document).ready(function() {
+		    $('#sidebar').scrollToFixed( { 
+		    	marginTop: 70,
+		    	fixed: function() { $(this).css("box-sizing", "inherit"); },
+		    	unfixed: function() { $(this).css("box-sizing", "border-box"); }
+		    });
+		});
+	</script>
+	<title>CSCI 102 &ndash; Style Guide</title>
+</head>
+<!--
+<body><p>Regex Trap for ITS Disclaimer</p></body>
+-->
+<body>
+	<div id="top_bar">
+		<div class="center">
+			<div id="logo_wrapper">
+				<a href="https://usc.edu"><div id="logo"></div></a>
+			</div>
+		</div>
+	</div>
+	<header>	
+		<div class="center">
+			<h1>
+				<span>CSCI 102 - Fall 2026</span>
+				Fundamentals of Computation
+			</h1>
+		</div>
+	</header>
+	<div id="content" class="center">
+
+	<div id="main">
+		<h2 id="style-guide">Style Guide</h2>
+
+<p>When you write code, it is critical to ensure that code is readable and understandable to other humans. (Remember, when developing software correctness is your first goal, but a close second is making your code readable.)  To that end you should always <strong>indent</strong> your code and <strong>comment</strong> your code.</p>
+
+<p><strong>Important note</strong>:  When a homework has a visual grading component, some points may be based on your coding style and formatting.  Please ensure you follow this guide for each homework you submit.</p>
+
+<h3 id="indenting-your-code">Indenting Your Code</h3>
+
+<p>Indenting your code not only helps others to be able to read and understand it, but often helps you catch errors yourself.  There is not just one way to indent your code but several conventions exist that programmers may adopt. The important thing is to pick a convention and apply it uniformly.  Checkout <a href="https://en.wikipedia.org/wiki/Indentation_style">Wikipedia’s Indentation Style page</a> to see some conventions.</p>
+
+<p>The key idea is that each time you start a nested set of curly braces (<code class="language-plaintext highlighter-rouge">{...}</code>) you should add one more tab stop.  Initially, all your program code will go inside the <code class="language-plaintext highlighter-rouge">main()</code> function’s braces and thus all your code need only be indented (tab’d) one level.  Below is a good example followed by a bad example:</p>
+
+<ul>
+  <li><strong>Good Example</strong></li>
+</ul>
+
+<div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code>  <span class="cp">#include</span> <span class="cpf">&lt;iostream&gt;</span><span class="cp">
+</span>  <span class="k">using</span> <span class="k">namespace</span> <span class="n">std</span><span class="p">;</span>
+
+  <span class="kt">int</span> <span class="nf">main</span><span class="p">()</span>
+  <span class="p">{</span>
+     <span class="kt">int</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">5</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="mi">3</span><span class="p">;</span>
+     <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">"Hello world"</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+     <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">"1 + 1 = "</span> <span class="o">&lt;&lt;</span> <span class="mi">1</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+     <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">"Integer division means 5 / 3 = "</span> <span class="o">&lt;&lt;</span> <span class="n">x</span><span class="o">/</span><span class="n">y</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+     <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
+  <span class="p">}</span>
+</code></pre></div></div>
+
+<ul>
+  <li><strong>Bad Example (No Indentation)</strong></li>
+</ul>
+
+<div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code>  <span class="cp">#include</span> <span class="cpf">&lt;iostream&gt;</span><span class="cp">
+</span>  <span class="k">using</span> <span class="k">namespace</span> <span class="n">std</span><span class="p">;</span>
+
+  <span class="kt">int</span> <span class="nf">main</span><span class="p">()</span>
+  <span class="p">{</span>
+  <span class="kt">int</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">5</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="mi">3</span><span class="p">;</span>
+  <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">"Hello world"</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+  <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">"1 + 1 = "</span> <span class="o">&lt;&lt;</span> <span class="mi">1</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+  <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">"Integer division means 5 / 3 = "</span> <span class="o">&lt;&lt;</span> <span class="n">x</span><span class="o">/</span><span class="n">y</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+  <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
+  <span class="p">}</span>
+</code></pre></div></div>
+
+<ul>
+  <li><strong>Bad Example (Uneven Indentation)</strong></li>
+</ul>
+
+<div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code>  <span class="cp">#include</span> <span class="cpf">&lt;iostream&gt;</span><span class="cp">
+</span>  <span class="k">using</span> <span class="k">namespace</span> <span class="n">std</span><span class="p">;</span>
+
+  <span class="kt">int</span> <span class="nf">main</span><span class="p">()</span>
+  <span class="p">{</span>
+     <span class="kt">int</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">5</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="mi">3</span><span class="p">;</span>
+    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">"Hello world"</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+       <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">"1 + 1 = "</span> <span class="o">&lt;&lt;</span> <span class="mi">1</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+     <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">"Integer division means 5 / 3 = "</span> <span class="o">&lt;&lt;</span> <span class="n">x</span><span class="o">/</span><span class="n">y</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+   <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
+  <span class="p">}</span>
+</code></pre></div></div>
+
+<p>Note: All of these examples compile and run just fine.  The compiler could care less about whitespace.  In fact, there is an <a href="https://www.ioccc.org/">annual contest</a> to see who can write the most obfuscated, but correct code.</p>
+
+<p>As we learn more C/C++ language constructs such as <code class="language-plaintext highlighter-rouge">if..else</code>, <code class="language-plaintext highlighter-rouge">while</code>, and <code class="language-plaintext highlighter-rouge">for</code> statements also use curly braces <code class="language-plaintext highlighter-rouge">{..}</code>.  Each time you start a new block with the open curly <code class="language-plaintext highlighter-rouge">{</code>, you should tab/indent the code one additional level.  When you complete a block with <code class="language-plaintext highlighter-rouge">}</code>, you should dedent your code one level.  Here are some examples:</p>
+
+<ul>
+  <li><strong>Good Example</strong></li>
+</ul>
+
+<div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code>  <span class="cp">#include</span> <span class="cpf">&lt;iostream&gt;</span><span class="cp">
+</span>  <span class="k">using</span> <span class="k">namespace</span> <span class="n">std</span><span class="p">;</span>
+
+  <span class="kt">int</span> <span class="nf">main</span><span class="p">()</span>
+  <span class="p">{</span>
+     <span class="kt">int</span> <span class="n">secret</span><span class="p">;</span>
+     <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">"Enter an integer: "</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+     <span class="n">cin</span> <span class="o">&gt;&gt;</span> <span class="n">secret</span><span class="p">;</span>
+     <span class="kt">int</span> <span class="n">guess</span><span class="p">;</span>
+     <span class="kt">int</span> <span class="n">low</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">high</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+     <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">"Enter a guess: "</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+     <span class="n">cin</span> <span class="o">&gt;&gt;</span> <span class="n">guess</span><span class="p">;</span>
+     <span class="k">while</span><span class="p">(</span> <span class="n">guess</span> <span class="o">!=</span> <span class="n">secret</span> <span class="p">)</span> <span class="p">{</span>
+        <span class="k">if</span><span class="p">(</span><span class="n">guess</span> <span class="o">&lt;</span> <span class="n">secret</span><span class="p">){</span>
+           <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">"Too low!"</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+           <span class="n">low</span><span class="o">++</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="k">else</span> <span class="p">{</span>
+           <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">"Too high!"</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+           <span class="n">high</span><span class="o">++</span><span class="p">;</span>
+        <span class="p">}</span>
+     <span class="p">}</span>
+     <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">"Correct"</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+     <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
+  <span class="p">}</span>
+</code></pre></div></div>
+
+<ul>
+  <li><strong>Bad Example (No Indentation)</strong></li>
+</ul>
+
+<div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code>  <span class="kt">int</span> <span class="nf">main</span><span class="p">()</span>
+  <span class="p">{</span>
+     <span class="kt">int</span> <span class="n">secret</span><span class="p">;</span>
+     <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">"Enter an integer: "</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+     <span class="n">cin</span> <span class="o">&gt;&gt;</span> <span class="n">secret</span><span class="p">;</span>
+     <span class="kt">int</span> <span class="n">guess</span><span class="p">;</span>
+     <span class="kt">int</span> <span class="n">low</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">high</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+     <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">"Enter a guess: "</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+     <span class="n">cin</span> <span class="o">&gt;&gt;</span> <span class="n">guess</span><span class="p">;</span>
+     <span class="k">while</span><span class="p">(</span> <span class="n">guess</span> <span class="o">!=</span> <span class="n">secret</span> <span class="p">)</span> <span class="p">{</span>
+      <span class="k">if</span><span class="p">(</span><span class="n">guess</span> <span class="o">&lt;</span> <span class="n">secret</span><span class="p">){</span>
+      <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">"Too low!"</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+       <span class="n">low</span><span class="o">++</span><span class="p">;</span>
+     <span class="p">}</span>
+     <span class="k">else</span> <span class="p">{</span>
+       <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">"Too high!"</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+        <span class="n">high</span><span class="o">++</span>
+     <span class="p">}</span>
+     <span class="p">}</span>
+     <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">"Correct"</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+     <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
+  <span class="p">}</span>
+</code></pre></div></div>
+
+<h2 id="naming-variables">Naming Variables</h2>
+
+<p>It is important to use good variable names.  This often takes the place of having to write a comment (see below). Please use descriptive variable names:</p>
+
+<p>Examples:</p>
+
+<div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kt">int</span> <span class="n">numMonths</span><span class="p">;</span> <span class="c1">// Good!</span>
+<span class="kt">int</span> <span class="n">n</span><span class="p">;</span>         <span class="c1">// Bad!</span>
+
+<span class="kt">double</span> <span class="n">monthlyPayment</span><span class="p">;</span> <span class="c1">// Good!</span>
+<span class="kt">double</span> <span class="n">p</span><span class="p">;</span>              <span class="c1">// Bad!</span>
+</code></pre></div></div>
+
+<h2 id="commenting">Commenting</h2>
+
+<p>Commenting is also a critical part of writing software.  While many developers wait until AFTER writing the code to comment it, it can be very helpful to <strong>comment AS you make decisions and to document your thought process</strong>.</p>
+
+<p>You need not comment obvious things such as:</p>
+
+<div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code>  <span class="kt">int</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span>  <span class="c1">// Assign 5 to x</span>
+</code></pre></div></div>
+
+<p>Instead, focus on:</p>
+
+<ul>
+  <li>What does a loop (each iteration) represent from the more abstract problem.</li>
+</ul>
+
+<div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code>  <span class="c1">// keep guessing until the user is correct</span>
+  <span class="k">while</span><span class="p">(</span> <span class="n">guess</span> <span class="o">!=</span> <span class="n">secret</span> <span class="p">)</span> <span class="p">{</span>
+
+  <span class="p">}</span>
+</code></pre></div></div>
+
+<ul>
+  <li>Explaining the abstract meaning of an <code class="language-plaintext highlighter-rouge">if</code> statement or <code class="language-plaintext highlighter-rouge">else if</code>.</li>
+</ul>
+
+<div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code>  <span class="c1">// if random_value represents heads</span>
+  <span class="k">if</span><span class="p">(</span> <span class="n">random_value</span> <span class="o">&lt;=</span> <span class="mf">0.5</span> <span class="p">)</span> <span class="p">{</span>
+
+  <span class="p">}</span>
+  <span class="c1">// else tails</span>
+  <span class="k">else</span> <span class="p">{</span>
+    
+  <span class="p">}</span>
+</code></pre></div></div>
+
+<ul>
+  <li>Design decisions, alternative implementations, or assumptions.</li>
+</ul>
+
+<div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code>  <span class="c1">// Chose to repeat the calculation since it is faster than</span>
+  <span class="c1">//  detecting duplication</span>
+  <span class="n">data</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">a</span><span class="o">+</span><span class="n">b</span><span class="p">)</span><span class="o">/</span><span class="mf">2.0</span><span class="p">;</span>
+
+</code></pre></div></div>
+
+<ul>
+  <li>A brief description of what the function or program does and any assumptions you make.</li>
+</ul>
+
+<div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code>  <span class="c1">// Validates all the numbers in the array are within</span>
+  <span class="c1">//  the range [0 10) and returns the bool result.</span>
+  <span class="kt">bool</span> <span class="nf">validateAllInputs</span><span class="p">(</span><span class="kt">int</span> <span class="n">data</span><span class="p">[],</span> <span class="kt">int</span> <span class="n">len</span><span class="p">)</span>
+  <span class="p">{</span>
+
+  <span class="p">}</span>
+</code></pre></div></div>
+
+	</div>
+
+<div id="sidebar">
+		
+	<div id="quicklinks">
+			<ul>
+				
+					<li><a href="https://www.codio.com/" target="_blank"><img src="https://bytes.usc.edu/cs102/style/codio.png" /><br>Codio</a></li>
+				
+				
+					<li><a href="https://edstem.org/us/courses/100515/discussion" target="_blank"><img src="https://bytes.usc.edu/cs102/style/ed-app-icon1.svg" /><br>Ask on EdStem</a></li>
+				
+			</ul>
+			<div class="clear"></div>
+	</div>
+	
+	<nav><ul>
+		
+			
+				<a href="https://bytes.usc.edu/cs102/index.html"
+				>
+					<li>Home</li>
+				</a>
+			
+		
+			
+				<a href="https://bytes.usc.edu/cs102/people.html"
+				>
+					<li>People / OH Schedule</li>
+				</a>
+			
+		
+			
+				<a href="https://drive.google.com/drive/u/1/folders/1Zu9wiTgSIiMX6U1a985UoLGBATMBDFRB" target="_blank" ><li>Syllabus</li></a>
+			
+		
+			
+				<a href="https://bytes.usc.edu/cs102/schedule.html"
+				>
+					<li>Lecture Schedule</li>
+				</a>
+			
+		
+			
+				<a href="https://bytes.usc.edu/cs102/assignments/"
+				>
+					<li>HW</li>
+				</a>
+			
+		
+			
+				<a href="https://bytes.usc.edu/cs102/labs"
+				>
+					<li>Labs</li>
+				</a>
+			
+		
+			
+				<a href="https://bytes.usc.edu/cs102/resources"
+				>
+					<li>Resources</li>
+				</a>
+			
+		
+			
+				<a href="https://bytes.usc.edu/cs102/resources/lecstat/lecstat.html" target="_blank" ><li>Status</li></a>
+			
+		
+	</ul></nav>
+</div>
+
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+  ga('create', 'UA-43261206-2', 'usc.edu');
+  ga('send', 'pageview');
+</script>
+		<div class="clear"></div>
+		<footer>
+			<div class="left">&nbsp;</div>
+			<div class="right">USC > UCLA Muahaha</div>
+			<div class="clear"></div>
+		</footer>
+
+	</div>
+</body>
+

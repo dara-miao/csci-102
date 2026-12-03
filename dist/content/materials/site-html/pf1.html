@@ -1,0 +1,218 @@
+<!doctype html>
+<html>
+<head>
+	<link rel="stylesheet" href="https://bytes.usc.edu/cs102/style/style.css" />
+	<link rel="stylesheet" href="https://bytes.usc.edu/cs102/style/pygments.css" />
+    <!-- <link rel="stylesheet" href="https://bytes.usc.edu/cs102/assets/css/styles.css"> -->
+	<link rel="shortcut icon" href="favicon.ico" />
+	
+	<meta name="viewport" content="width=device-width, initial-scale=0.9, user-scalable=no" />
+	<meta charset="UTF-8">
+	
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.9.0/jquery.min.js"></script>
+  <script type="text/javascript" src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+	<script src="https://bytes.usc.edu/cs102/js/jquery-scrolltofixed-min.js"></script>
+	<script type="text/javascript">
+		$(document).ready(function() {
+		    $('#sidebar').scrollToFixed( { 
+		    	marginTop: 70,
+		    	fixed: function() { $(this).css("box-sizing", "inherit"); },
+		    	unfixed: function() { $(this).css("box-sizing", "border-box"); }
+		    });
+		});
+	</script>
+	<title>CSCI 102 &ndash; Portfolio 1</title>
+</head>
+<!--
+<body><p>Regex Trap for ITS Disclaimer</p></body>
+-->
+<body>
+	<div id="top_bar">
+		<div class="center">
+			<div id="logo_wrapper">
+				<a href="https://usc.edu"><div id="logo"></div></a>
+			</div>
+		</div>
+	</div>
+	<header>	
+		<div class="center">
+			<h1>
+				<span>CSCI 102 - Fall 2026</span>
+				Fundamentals of Computation
+			</h1>
+		</div>
+	</header>
+	<div id="content" class="center">
+
+	<div id="main">
+		<h3 id="program-goal">Program Goal</h3>
+
+<p>The goal of this assignment is to have you think about and then implement a program that utilizes <code class="language-plaintext highlighter-rouge">if</code> statements.  While you may write any program that meets the requirements below, a notional approach to this assignment might have a user secretly choose an item or property of some items from a set of possible items. Your program would then ask questions and receive input that allows it to determine the chosen item or property by using <code class="language-plaintext highlighter-rouge">if</code> statements.</p>
+
+<p>Examples might include:</p>
+<ul>
+  <li>Some kind of <strong>decision tree</strong> to identify a certain class of animals, people, numbers, USC majors, musicians/bands, etc. from a limited set (consider or look-up the “Guess Who” children’s game or “Codewords” game)</li>
+  <li>A “choose your own adventure” or “escape room” experience where the user’s selections determine what happens next.  General properties of this type of program would:
+    <ul>
+      <li>Describe the choices</li>
+      <li>Get the user’s selection</li>
+      <li>Result in positive or negative consequences (possibly accruing a “score”)</li>
+      <li>Leads to the next decision (or ends at appropriate points)</li>
+    </ul>
+  </li>
+  <li>Simulating some kind of Pokemon battle</li>
+  <li>Any other kind of experience you’d like to program that involves decisions that affect future questions/decisions/results.</li>
+</ul>
+
+<h2 id="requirements">Requirements</h2>
+
+<p>Your program will be graded on a 3-item scale: <code class="language-plaintext highlighter-rouge">100</code>, <code class="language-plaintext highlighter-rouge">50</code>, <code class="language-plaintext highlighter-rouge">0</code> where <code class="language-plaintext highlighter-rouge">0</code> is your starting score and you must earn the remaining points by meeting the given requirements:</p>
+
+<p>To receive at least a score of ==<strong>50</strong>==, your program must:</p>
+
+<ol>
+  <li>Ask multiple input questions of the user receiving input as integers, chars, doubles, or strings.  You can ask them all at once or (most likely) one a time after processing the previous question.</li>
+  <li>Use at least one <code class="language-plaintext highlighter-rouge">if</code> statement that has <strong>3 or more</strong> (we’d prefer 4 or more but will settle for 3) branches (i.e. <code class="language-plaintext highlighter-rouge">if</code>..<code class="language-plaintext highlighter-rouge">else if</code>..<code class="language-plaintext highlighter-rouge">else</code> rather than just <code class="language-plaintext highlighter-rouge">if</code>..<code class="language-plaintext highlighter-rouge">else</code>). See example below:</li>
+</ol>
+
+<div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code>  <span class="k">if</span><span class="p">(...)</span>       <span class="c1">// Branch 1</span>
+    <span class="p">{</span> <span class="p">...</span> <span class="p">}</span>
+  <span class="k">else</span> <span class="nf">if</span> <span class="p">(...)</span> <span class="c1">// Branch 2</span>
+    <span class="p">{</span> <span class="p">...</span> <span class="p">}</span>
+  <span class="k">else</span> <span class="nf">if</span> <span class="p">(...)</span> <span class="c1">// Branch 3</span>
+    <span class="p">{</span> <span class="p">...</span> <span class="p">}</span>
+  <span class="k">else</span>          <span class="c1">// Branch 4</span>
+    <span class="p">{</span> <span class="p">...</span> <span class="p">}</span>
+</code></pre></div></div>
+<ol>
+  <li>Have one occurrence of a nested <code class="language-plaintext highlighter-rouge">if</code> statement. We’ll accept 2 nested levels (i.e. an <code class="language-plaintext highlighter-rouge">if</code> inside another <code class="language-plaintext highlighter-rouge">if</code>/<code class="language-plaintext highlighter-rouge">else if</code>/<code class="language-plaintext highlighter-rouge">else</code>) but would prefer 3 levels, if possible (see example below).</li>
+</ol>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>  if(){
+    if(){  // nested if   
+        if(){  // nested nested if
+          // these nested if's can be under
+          // an else if or else, if desired
+        }
+    }
+  }
+</code></pre></div></div>
+
+<ol>
+  <li>Compile successfully when “Compile and Run” is clicked.</li>
+  <li><strong>[Suggested but optional]</strong> Uses <code class="language-plaintext highlighter-rouge">&amp;&amp;</code> or <code class="language-plaintext highlighter-rouge">||</code> to create compound conditions (see slides for how these can be artificially introduced by converting <code class="language-plaintext highlighter-rouge">else if</code> statements to <code class="language-plaintext highlighter-rouge">||</code> in some cases or nested <code class="language-plaintext highlighter-rouge">if</code> statements to <code class="language-plaintext highlighter-rouge">&amp;&amp;</code>).</li>
+</ol>
+
+<p>To receive a score of ==<strong>100</strong>==, your program must:</p>
+<ol>
+  <li>Meet <strong>ALL</strong> the requirements needed to achieve a score of <strong>50</strong> (listed above).</li>
+  <li>Specify at least 4 test cases with corresponding input that will exercise different <code class="language-plaintext highlighter-rouge">if</code> statements in your program and what output we should expect from your program.  <strong>You MUST fill these in to the corresponding comment section at the top of the <code class="language-plaintext highlighter-rouge">pf1.cpp</code> source code file we provided.</strong></li>
+  <li>Ensure that for <strong>EACH</strong> test case you defined your program does, in fact, produce the expected output for the given input that you listed when the program is run by clicking “Compile and Run”.</li>
+</ol>
+
+<h2 id="developing-your-code">Developing your code</h2>
+
+<ol>
+  <li>Use the <code class="language-plaintext highlighter-rouge">pf1.cpp</code> skeleton file provided to the left.</li>
+  <li>Use good style (indentation, variable names, etc.)</li>
+  <li>Test your program by clicking “Compile and Run”.  Note: If you ever need to “kill” the application because you want to exit early or it appears stuck, simply type in <code class="language-plaintext highlighter-rouge">Ctrl-c</code>.</li>
+  <li>If your program doesn’t behave as you wish, try to trace on paper or in your head how your code would behave for the given input.  <strong>NEXT</strong>, add <code class="language-plaintext highlighter-rouge">cout</code> statements at intermediate points.  It is usually a <strong>GOOD</strong> strategy to place one <code class="language-plaintext highlighter-rouge">cout</code> in each branch of each <code class="language-plaintext highlighter-rouge">if</code>..<code class="language-plaintext highlighter-rouge">else if</code>..<code class="language-plaintext highlighter-rouge">else</code> statement or after any important computation (to print out the updated variable).  Run the program and compare the output to what you expected or desired to happen and see WHERE it diverged from that expectation.</li>
+  <li>Fill in the test cases to the comments area at the top to be eligible for a score of 100.</li>
+</ol>
+
+<p>Please post any questions on our Q&amp;A website.</p>
+
+<p>|||important</p>
+<h2 id="important">Important:</h2>
+<p><strong>Be sure to mark your assignment complete to get credit!</strong>.  Failure to do so will lead to 0 points on the assignment.
+|||</p>
+
+	</div>
+
+<div id="sidebar">
+		
+	<div id="quicklinks">
+			<ul>
+				
+					<li><a href="https://www.codio.com/" target="_blank"><img src="https://bytes.usc.edu/cs102/style/codio.png" /><br>Codio</a></li>
+				
+				
+					<li><a href="https://edstem.org/us/courses/100515/discussion" target="_blank"><img src="https://bytes.usc.edu/cs102/style/ed-app-icon1.svg" /><br>Ask on EdStem</a></li>
+				
+			</ul>
+			<div class="clear"></div>
+	</div>
+	
+	<nav><ul>
+		
+			
+				<a href="https://bytes.usc.edu/cs102/index.html"
+				>
+					<li>Home</li>
+				</a>
+			
+		
+			
+				<a href="https://bytes.usc.edu/cs102/people.html"
+				>
+					<li>People / OH Schedule</li>
+				</a>
+			
+		
+			
+				<a href="https://drive.google.com/drive/u/1/folders/1Zu9wiTgSIiMX6U1a985UoLGBATMBDFRB" target="_blank" ><li>Syllabus</li></a>
+			
+		
+			
+				<a href="https://bytes.usc.edu/cs102/schedule.html"
+				>
+					<li>Lecture Schedule</li>
+				</a>
+			
+		
+			
+				<a href="https://bytes.usc.edu/cs102/assignments/"
+				 class="active" >
+					<li>HW</li>
+				</a>
+			
+		
+			
+				<a href="https://bytes.usc.edu/cs102/labs"
+				>
+					<li>Labs</li>
+				</a>
+			
+		
+			
+				<a href="https://bytes.usc.edu/cs102/resources"
+				>
+					<li>Resources</li>
+				</a>
+			
+		
+			
+				<a href="https://bytes.usc.edu/cs102/resources/lecstat/lecstat.html" target="_blank" ><li>Status</li></a>
+			
+		
+	</ul></nav>
+</div>
+
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+  ga('create', 'UA-43261206-2', 'usc.edu');
+  ga('send', 'pageview');
+</script>
+		<div class="clear"></div>
+		<footer>
+			<div class="left">&nbsp;</div>
+			<div class="right">USC > UCLA Muahaha</div>
+			<div class="clear"></div>
+		</footer>
+
+	</div>
+</body>
+

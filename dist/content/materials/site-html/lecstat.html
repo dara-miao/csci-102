@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Classroom Feedback (Traffic Light)</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { font-family: sans-serif; margin: 2rem; text-align: center; }
+    .traffic-light { display: flex; justify-content: center; margin: 1.5rem; }
+    .light {
+      width: 80px; height: 80px; border-radius: 50%; margin: 0.5rem; cursor: pointer;
+      opacity: 0.6; border: 3px solid #333; transition: transform 0.2s, opacity 0.2s;
+    }
+    .light:hover { opacity: 0.9; transform: scale(1.05); }
+    .green { background: #4caf50; } 
+    .yellow { background: #ffeb3b; } 
+    .red { background: #f44336; }
+    .selected { box-shadow: 0 0 20px 5px rgba(0,0,0,0.4); opacity: 1 !important; transform: scale(1.1); }
+    #chart-container { width: 400px; margin: 2rem auto; }
+    button { margin-top: 1rem; padding: 0.5rem 1rem; }
+
+    /* Modal */
+    .modal {
+      display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5); justify-content: center; align-items: center;
+    }
+    .modal-content { background: white; padding: 1.5rem; border-radius: 10px; text-align: center; min-width: 280px; }
+    .modal input { padding: 0.5rem; width: 100%; margin-bottom: 1rem; }
+    #resetMessage { margin-top: 0.5rem; font-weight: bold; }
+    .success { color: green; } .error { color: red; }
+  </style>
+</head>
+<body>
+  <h2>Keep Going, Slow Down, or Stop?</h2>
+
+  <div class="traffic-light">
+    <div id="light-with" class="light green" onclick="sendVote('with')" title="I'm with you"></div>
+    <div id="light-confused" class="light yellow" onclick="sendVote('confused')" title="Slow down, not sure"></div>
+    <div id="light-lost" class="light red" onclick="sendVote('lost')" title="I'm lost"></div>
+  </div>
+
+  <div id="chart-container">
+    <canvas id="feedbackChart"></canvas>
+  </div>
+
+  <button onclick="openModal()">Reset Counts (Instructor)</button>
+
+  <!-- Password modal -->
+  <div id="passwordModal" class="modal">
+    <div class="modal-content">
+      <h3>Enter Instructor Password</h3>
+      <input type="password" id="resetPassword" placeholder="Password" onkeydown="if(event.key==='Enter'){submitPassword()}">
+      <br>
+      <button onclick="submitPassword()">Submit</button>
+      <button onclick="closeModal()">Cancel</button>
+      <div id="resetMessage"></div>
+    </div>
+  </div>
+
+<script>
+let chart;
+const ctx = document.getElementById('feedbackChart').getContext('2d');
+
+// --- Session-only ID ---
+const studentId = 'sid-' + crypto.getRandomValues(new Uint32Array(1))[0].toString(36);
+let currentChoice = null; // only remembered in memory
+
+// --- UI highlight ---
+function highlightChoice(choice) {
+  document.querySelectorAll('.light').forEach(el => el.classList.remove('selected'));
+  if (choice) {
+    const el = document.getElementById('light-' + choice);
+    if (el) el.classList.add('selected');
+  }
+}
+
+// --- Chart functions ---
+function initChart(data) {
+  chart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ["I'm with you!", "Slow down", "I'm lost"],
+      datasets: [{
+        label: '# of Students',
+        data: [data.with, data.confused, data.lost],
+        backgroundColor: ['#4caf50','#ffeb3b','#f44336']
+      }]
+    },
+    options: { scales: { y: { beginAtZero: true, precision:0 } } }
+  });
+}
+function updateChart(data) {
+  chart.data.datasets[0].data = [data.with, data.confused, data.lost];
+  chart.update();
+}
+function fetchData() {
+  fetch('data.php')
+    .then(r => r.json())
+    .then(data => {
+      if (!chart) initChart(data);
+      else updateChart(data);
+    });
+}
+
+// --- Voting ---
+function sendVote(choice) {
+  currentChoice = choice;
+  highlightChoice(choice);
+  fetch('vote.php?id=' + encodeURIComponent(studentId) + '&choice=' + encodeURIComponent(choice))
+    .then(() => fetchData());
+}
+
+// --- Reset modal ---
+function openModal() {
+  document.getElementById("passwordModal").style.display = "flex";
+  document.getElementById("resetPassword").value = "";
+  document.getElementById("resetMessage").innerHTML = "";
+}
+function closeModal() {
+  document.getElementById("passwordModal").style.display = "none";
+}
+function submitPassword() {
+  const pwd = document.getElementById("resetPassword").value;
+  if (!pwd) return;
+  fetch('reset.php?key=' + encodeURIComponent(pwd))
+    .then(async r => {
+      const text = await r.text();
+      const msgEl = document.getElementById("resetMessage");
+      if (r.ok) {
+        msgEl.textContent = "✔ " + text;
+        msgEl.className = "success";
+        fetchData();
+        setTimeout(closeModal, 1200);
+      } else {
+        msgEl.textContent = "✖ " + text;
+        msgEl.className = "error";
+      }
+    });
+}
+
+// --- Polling for chart ---
+setInterval(fetchData, 2000);
+fetchData();
+</script>
+</body>
+</html>

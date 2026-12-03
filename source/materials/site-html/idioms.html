@@ -1,0 +1,1013 @@
+<!doctype html>
+<html>
+<head>
+	<link rel="stylesheet" href="https://bytes.usc.edu/cs102/style/style.css" />
+	<link rel="stylesheet" href="https://bytes.usc.edu/cs102/style/pygments.css" />
+    <!-- <link rel="stylesheet" href="https://bytes.usc.edu/cs102/assets/css/styles.css"> -->
+	<link rel="shortcut icon" href="favicon.ico" />
+	
+	<meta name="viewport" content="width=device-width, initial-scale=0.9, user-scalable=no" />
+	<meta charset="UTF-8">
+	
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.9.0/jquery.min.js"></script>
+  <script type="text/javascript" src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+	<script src="https://bytes.usc.edu/cs102/js/jquery-scrolltofixed-min.js"></script>
+	<script type="text/javascript">
+		$(document).ready(function() {
+		    $('#sidebar').scrollToFixed( { 
+		    	marginTop: 70,
+		    	fixed: function() { $(this).css("box-sizing", "inherit"); },
+		    	unfixed: function() { $(this).css("box-sizing", "border-box"); }
+		    });
+		});
+	</script>
+	<title>CSCI 102 &ndash; CS Idioms</title>
+</head>
+<!--
+<body><p>Regex Trap for ITS Disclaimer</p></body>
+-->
+<body>
+	<div id="top_bar">
+		<div class="center">
+			<div id="logo_wrapper">
+				<a href="https://usc.edu"><div id="logo"></div></a>
+			</div>
+		</div>
+	</div>
+	<header>	
+		<div class="center">
+			<h1>
+				<span>CSCI 102 - Fall 2026</span>
+				Fundamentals of Computation
+			</h1>
+		</div>
+	</header>
+	<div id="content" class="center">
+
+	<div id="main">
+		<h2 id="quick-links">Quick Links</h2>
+
+<ul>
+  <li>Integer Division &amp; Modulo Idioms
+    <ul>
+      <li><a href="#unit-conversion">Unit Conversion</a></li>
+      <li><a href="#isolating-digits">Isolating Digits</a></li>
+      <li><a href="#divisibility-factor">Divisibility/Factor</a></li>
+    </ul>
+  </li>
+  <li>Assignment Idioms
+    <ul>
+      <li><a href="#swap">Swap / Rotation</a></li>
+      <li><a href="#moving-window">Moving Window / Shifting</a></li>
+    </ul>
+  </li>
+  <li>Conditional Idioms
+    <ul>
+      <li><a href="#lookup-table">Lookup Table Idiom</a></li>
+      <li><a href="#decision-tree">Decision Tree Idiom</a></li>
+      <li><a href="#rule-exception">Rule/Exception Idiom</a></li>
+    </ul>
+  </li>
+  <li>Loop Idioms
+    <ul>
+      <li><a href="#map">Map Idiom</a></li>
+      <li><a href="#reduction">Reduction Idiom</a></li>
+      <li>Search Idioms
+        <ul>
+          <li><a href="#selection">Selection Idiom</a></li>
+          <li><a href="#distributed-or">Distributed-OR Idiom</a></li>
+          <li><a href="#distributed-and">Distributed-AND Idiom</a></li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<h2 id="integer-division--modulo">Integer Division / Modulo</h2>
+
+<h3 id="-unit-conversion-idiom"><a name="unit-conversion"></a> Unit Conversion Idiom</h3>
+
+<ul>
+  <li><strong>Name</strong> : Unit conversion</li>
+  <li><strong>Motivating Example(s):</strong>
+    <ul>
+      <li>Cents to change (e.g. quarters, dimes, …)</li>
+      <li>Ounces to pounds, Items to Dozens, Feet to miles, etc.</li>
+    </ul>
+  </li>
+  <li><strong>Description</strong> : Convert a single value into larger units.</li>
+  <li>
+    <p><strong>Structure</strong>: To convert a number <code class="language-plaintext highlighter-rouge">n</code> in units-A to units-B (where the conversion factor is <code class="language-plaintext highlighter-rouge">k</code> <strong>units-A per unit-B</strong>): use the integer division, <code class="language-plaintext highlighter-rouge">n / k</code>, to determine the integral (whole) number of units-B and <code class="language-plaintext highlighter-rouge">n % k</code> to determine the remaining (leftover) units-A.</p>
+  </li>
+  <li>
+    <p><strong>Example(s)</strong>: - Convert the given number of ounces to pounds (lbs.) and pounds. There are 16 ounces per pound.</p>
+
+    <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kt">int</span> <span class="n">oz</span><span class="p">,</span> <span class="n">lbs</span><span class="p">;</span>
+    <span class="n">cin</span> <span class="o">&gt;&gt;</span> <span class="n">oz</span><span class="p">;</span> <span class="c1">// get the number of ounces</span>
+    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">oz</span> <span class="o">&lt;&lt;</span> <span class="s">" ounces =&gt; "</span><span class="p">;</span>
+
+    <span class="n">lbs</span> <span class="o">=</span> <span class="n">oz</span> <span class="o">/</span> <span class="mi">16</span><span class="p">;</span>  <span class="c1">// Convert to the number of pounds</span>
+    <span class="n">oz</span> <span class="o">=</span> <span class="n">oz</span> <span class="o">%</span> <span class="mi">16</span><span class="p">;</span>   <span class="c1">// Update remaining ounces</span>
+    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">lbs</span> <span class="o">&lt;&lt;</span> <span class="s">" pounds, "</span> <span class="o">&lt;&lt;</span>  <span class="n">oz</span> <span class="o">&lt;&lt;</span> <span class="s">" ounces."</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+</code></pre></div>    </div>
+
+    <h3 id="-isolating-digits-idiom"><a name="isolating-digits"></a> Isolating Digits Idiom</h3>
+  </li>
+  <li><strong>Name</strong> : Isolating Digits</li>
+  <li><strong>Description</strong> : Extract the <code class="language-plaintext highlighter-rouge">k</code> least-significant digit(s) of a number <code class="language-plaintext highlighter-rouge">n</code> (e.g. given <code class="language-plaintext highlighter-rouge">n=1234</code>, extract the 1’s digit, <code class="language-plaintext highlighter-rouge">4</code> or the last 2 digits, <code class="language-plaintext highlighter-rouge">34</code>, etc.). You can also extract the more-significant digits (i.e. the digits above the <code class="language-plaintext highlighter-rouge">k</code> least-significant digits).</li>
+  <li>
+    <p><strong>Structure</strong>: The <em>least</em> significant digits can be accomplished with the <strong>modulo</strong> (<code class="language-plaintext highlighter-rouge">%</code>) operator by taking the <strong>remainder</strong> of <code class="language-plaintext highlighter-rouge">n % 10^k</code> (i.e. divide <code class="language-plaintext highlighter-rouge">n</code> by 10 to the power of <code class="language-plaintext highlighter-rouge">k</code> and take the remainder). Finding the <em>more</em> significant digits beyond the lower <code class="language-plaintext highlighter-rouge">k</code> digits can be found by simply using integer division of the same two values: <code class="language-plaintext highlighter-rouge">n / 10^k</code>.</p>
+  </li>
+  <li>
+    <p><strong>Example(s)</strong>:</p>
+
+    <ul>
+      <li>Find the 1’s digit of a number</li>
+    </ul>
+
+    <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kt">int</span> <span class="n">n</span><span class="p">;</span>
+    <span class="n">cin</span> <span class="o">&gt;&gt;</span> <span class="n">n</span><span class="p">;</span> <span class="c1">// get an integer from the user</span>
+
+    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">"The 1s digit of "</span> <span class="o">&lt;&lt;</span> <span class="n">n</span> <span class="o">&lt;&lt;</span> <span class="s">" is "</span> <span class="o">&lt;&lt;</span> <span class="n">n</span> <span class="o">%</span> <span class="mi">10</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+</code></pre></div>    </div>
+
+    <ul>
+      <li>To determine the level of a USC class number (1xx, 2xx, 3xx, 4xx, 5xx, etc.)</li>
+    </ul>
+
+    <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kt">int</span> <span class="n">n</span><span class="p">;</span>
+    <span class="n">cin</span> <span class="o">&gt;&gt;</span> <span class="n">n</span><span class="p">;</span> <span class="c1">// get an integer like 102, 155, etc.</span>
+
+    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">"Your class' level is "</span> <span class="o">&lt;&lt;</span> <span class="n">n</span><span class="o">/</span><span class="mi">100</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+</code></pre></div>    </div>
+  </li>
+</ul>
+
+<h3 id="divisibilityfactor-idiom">Divisibility/Factor Idiom</h3>
+
+<ul>
+  <li><strong>Name</strong> : Divisibility/Factor Check</li>
+  <li><strong>Description</strong> : Check whether a number, <code class="language-plaintext highlighter-rouge">n</code>, is divisible by some other number, <code class="language-plaintext highlighter-rouge">k</code>, (i.e. <code class="language-plaintext highlighter-rouge">k</code> is a factor of <code class="language-plaintext highlighter-rouge">n</code>) by checking if the <strong>remainder</strong> of <code class="language-plaintext highlighter-rouge">n</code> divided by <code class="language-plaintext highlighter-rouge">k</code> is 0.</li>
+  <li><strong>Structure</strong>: This check can be accomplished with the <strong>modulo</strong> (<code class="language-plaintext highlighter-rouge">%</code>) operator and checking if <code class="language-plaintext highlighter-rouge">n % k</code> yields 0.</li>
+  <li>
+    <p><strong>Example(s)</strong>:</p>
+
+    <ul>
+      <li>Check if a user provided number, <code class="language-plaintext highlighter-rouge">n</code>, is divisible by 3</li>
+    </ul>
+
+    <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kt">int</span> <span class="n">n</span><span class="p">;</span>
+    <span class="n">cin</span> <span class="o">&gt;&gt;</span> <span class="n">n</span><span class="p">;</span> <span class="c1">// get an integer from the user</span>
+
+    <span class="k">if</span><span class="p">(</span><span class="n">n</span> <span class="o">%</span> <span class="mi">3</span> <span class="o">==</span> <span class="mi">0</span><span class="p">){</span>
+        <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">n</span> <span class="o">&lt;&lt;</span> <span class="s">" is divisible by 3."</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+    <span class="p">}</span>
+</code></pre></div>    </div>
+
+    <ul>
+      <li>To check if a number is even or odd, simply check if a number is divisible by 2.</li>
+    </ul>
+
+    <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kt">int</span> <span class="n">n</span><span class="p">;</span>
+    <span class="n">cin</span> <span class="o">&gt;&gt;</span> <span class="n">n</span><span class="p">;</span> <span class="c1">// get an integer from the user</span>
+
+    <span class="k">if</span><span class="p">(</span><span class="n">n</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">){</span>
+        <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">n</span> <span class="o">&lt;&lt;</span> <span class="s">" is even"</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+    <span class="p">}</span>
+    <span class="k">else</span> <span class="p">{</span>
+        <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">n</span> <span class="o">&lt;&lt;</span> <span class="s">" is odd"</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+    <span class="p">}</span>
+</code></pre></div>    </div>
+  </li>
+</ul>
+
+<h2 id="-assignment-idioms"><a name="assignment"></a> Assignment Idioms</h2>
+
+<h3 id="-swap-rotation"><a name="swap"></a> Swap (Rotation)</h3>
+
+<ul>
+  <li><strong>Name:</strong> Swap</li>
+  <li><strong>Motivating Example(s):</strong> Swap or exchange the value of two (or potentially more) variables</li>
+  <li><strong>Description:</strong> Use a temporary variable (to hold a copy of one of the variables) and three assignment statements.</li>
+  <li><strong>Related to:</strong> <a href="#moving-window">Moving Window Idiom</a></li>
+  <li>
+    <p><strong>Structure:</strong> Use a temporary variable (to hold a copy of one of the variables) and three assignment statements. Start by making a copy of the one of the variables and then each successive assignment should overwrite the variable that was just copied.</p>
+
+    <p><img src="https://bytes.usc.edu/cs102/img/rotate-idiom.png" alt="Rotate Idiom" title="Rotate-Idiom" />
+<img src="https://bytes.usc.edu/cs102/img/swap-idiom.png" alt="Swap Idiom" title="Swap-Idiom" /></p>
+
+    <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code>      <span class="c1">// variables to be swapped</span>
+      <span class="kt">int</span> <span class="n">x1</span><span class="p">,</span> <span class="n">x2</span><span class="p">;</span>
+
+      <span class="kt">int</span> <span class="n">temp</span><span class="p">;</span>
+
+      <span class="c1">// Shift each item in reverse order</span>
+      <span class="c1">// overwriting the value to be dropped first</span>
+      <span class="n">temp</span> <span class="o">=</span> <span class="n">x1</span><span class="p">;</span>      <span class="c1">// Make a copy of the first variable</span>
+      <span class="n">x1</span> <span class="o">=</span> <span class="n">x2</span><span class="p">;</span>        <span class="c1">// Now overwrite the first with the second</span>
+      <span class="n">x2</span> <span class="o">=</span> <span class="n">temp</span><span class="p">;</span>      <span class="c1">// Replace the second with the copy of the first</span>
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p><strong>Example(s)</strong>:</p>
+
+    <ul>
+      <li>
+        <p>Given two integers, <code class="language-plaintext highlighter-rouge">a</code> and <code class="language-plaintext highlighter-rouge">b</code>, put the greater number into <code class="language-plaintext highlighter-rouge">a</code> and the smaller in <code class="language-plaintext highlighter-rouge">b</code></p>
+
+        <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kt">int</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">;</span>
+    <span class="n">cin</span> <span class="o">&gt;&gt;</span> <span class="n">a</span> <span class="o">&gt;&gt;</span> <span class="n">b</span><span class="p">;</span>  <span class="c1">// Get two numbers</span>
+
+    <span class="c1">// Check if b is greater than a</span>
+    <span class="k">if</span><span class="p">(</span><span class="n">b</span> <span class="o">&gt;</span> <span class="n">a</span><span class="p">)</span> <span class="p">{</span>
+        <span class="c1">// Swap the value so the greater values is in a</span>
+        <span class="kt">int</span> <span class="n">temp</span> <span class="o">=</span> <span class="n">a</span><span class="p">;</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="n">b</span><span class="p">;</span>
+        <span class="n">b</span> <span class="o">=</span> <span class="n">temp</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="c1">// Otherwise the larger number is already in a</span>
+</code></pre></div>        </div>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="-moving-window-shifting-values"><a name="moving-window"></a> Moving-Window (Shifting Values)</h3>
+
+<ul>
+  <li><strong>Name:</strong> Moving-window</li>
+  <li><strong>Motivating Example(s):</strong> Track the best or newest n values,</li>
+  <li><strong>Description:</strong> Use k variables to store values such that when one is added, other values shift variable locations and one value is dropped. In it’s simplest form (k=1) we only need to store 1 variable and overwrite it each time we get a new value, but it becomes more error-prone when k &gt; 1.</li>
+  <li><strong>Related to:</strong> <a href="#swap">Swap Idiom</a></li>
+  <li>
+    <p><strong>Structure:</strong> Carefully order assignment statements such that you overwrite (assign) the variable to be dropped (oldest) first and then move each value in “reverse” order until you reach the variable that should get the newest value, at which point you assign the new value to that variable. Be careful not to go in the wrong order (newest to oldest) or you will lose all your values.</p>
+
+    <p><img src="https://bytes.usc.edu/cs102/img/shift-idiom.png" alt="Shift Idiom" /></p>
+
+    <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="c1">// k variables</span>
+    <span class="c1">//  assume x1 holds the best/newest value while</span>
+    <span class="c1">//         xk holds the worst/oldest value</span>
+    <span class="kt">int</span> <span class="n">x1</span><span class="p">,</span> <span class="n">x2</span><span class="p">,</span> <span class="p">...,</span>  <span class="n">xkm1</span><span class="p">,</span> <span class="n">xk</span><span class="p">;</span>
+
+    <span class="kt">int</span> <span class="n">new_value</span><span class="p">;</span>
+    <span class="n">cin</span> <span class="o">&gt;&gt;</span> <span class="n">new_value</span><span class="p">;</span> <span class="c1">// get a new value</span>
+
+    <span class="c1">// Shift each item in reverse order</span>
+    <span class="c1">// overwriting the value to be dropped first</span>
+    <span class="n">xk</span> <span class="o">=</span> <span class="n">xkm1</span><span class="p">;</span>      <span class="c1">// Replace the oldest</span>
+    <span class="p">...</span>             <span class="c1">// with 2nd oldest</span>
+    <span class="n">x3</span> <span class="o">=</span> <span class="n">x2</span><span class="p">;</span>
+    <span class="n">x2</span> <span class="o">=</span> <span class="n">x1</span><span class="p">;</span>        <span class="c1">// The prior newest becomes second newest</span>
+    <span class="n">x1</span> <span class="o">=</span> <span class="n">new_value</span><span class="p">;</span> <span class="c1">// The newest is now update with the latest value</span>
+
+    <span class="c1">// We can repeat and do it again</span>
+    <span class="n">cin</span> <span class="o">&gt;&gt;</span> <span class="n">new_value</span><span class="p">;</span> <span class="c1">// get another new value</span>
+
+    <span class="c1">// Repeat the same assignments as above</span>
+    <span class="n">xk</span> <span class="o">=</span> <span class="n">xkm1</span><span class="p">;</span>
+    <span class="p">...</span>
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p><strong>Example(s)</strong>:</p>
+
+    <ul>
+      <li>
+        <p>Produce the sum of the last two numbers entered by the user (e.g. if the
+user enters: <code class="language-plaintext highlighter-rouge">4 6 2 7 5</code> produce the output: <code class="language-plaintext highlighter-rouge">10 8 9 12</code>).</p>
+
+        <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code>     <span class="kt">int</span> <span class="n">last</span><span class="p">,</span> <span class="n">current</span><span class="p">;</span>
+     <span class="n">cin</span> <span class="o">&gt;&gt;</span> <span class="n">last</span> <span class="o">&gt;&gt;</span> <span class="n">current</span><span class="p">;</span>  <span class="c1">// Get the first two numbers to get started</span>
+     <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">"Last 2 numbers sum to: "</span> <span class="o">&lt;&lt;</span> <span class="n">last</span> <span class="o">+</span> <span class="n">current</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+
+     <span class="c1">// Now we'll get one new number at a time, but before we overwrite</span>
+     <span class="c1">// current we shift it to become the last value.</span>
+     <span class="n">last</span> <span class="o">=</span> <span class="n">current</span><span class="p">;</span>
+     <span class="n">cin</span> <span class="o">&gt;&gt;</span> <span class="n">current</span><span class="p">;</span>
+     <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">"Last 2 numbers sum to: "</span> <span class="o">&lt;&lt;</span> <span class="n">last</span> <span class="o">+</span> <span class="n">current</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+
+     <span class="n">last</span> <span class="o">=</span> <span class="n">current</span><span class="p">;</span>
+     <span class="n">cin</span> <span class="o">&gt;&gt;</span> <span class="n">current</span><span class="p">;</span>
+     <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">"Last 2 numbers sum to: "</span> <span class="o">&lt;&lt;</span> <span class="n">last</span> <span class="o">+</span> <span class="n">current</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+
+     <span class="n">last</span> <span class="o">=</span> <span class="n">current</span><span class="p">;</span>
+     <span class="n">cin</span> <span class="o">&gt;&gt;</span> <span class="n">current</span><span class="p">;</span>
+     <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">"Last 2 numbers sum to: "</span> <span class="o">&lt;&lt;</span> <span class="n">last</span> <span class="o">+</span> <span class="n">current</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+</code></pre></div>        </div>
+      </li>
+      <li>
+        <p>A certain wealthy businesswoman has a 3 car garage. Because there is only room for 3 cars, each time she purchases a new car she has to sell the car she’s had the longest. The program below tracks which cars are in her garage at each point in time</p>
+
+        <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="n">string</span> <span class="n">c1</span><span class="p">,</span> <span class="n">c2</span><span class="p">,</span> <span class="n">c3</span><span class="p">;</span> <span class="c1">// c1 is the newest car and c3 the oldest</span>
+    <span class="n">cin</span> <span class="o">&gt;&gt;</span> <span class="n">c3</span> <span class="o">&gt;&gt;</span> <span class="n">c2</span> <span class="o">&gt;&gt;</span> <span class="n">c1</span><span class="p">;</span>  <span class="c1">// She can store her first 3 cars</span>
+        <span class="c1">// Assume user types in make/model (e.g. "Tesla Model 3")</span>
+
+    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">"Owned cars: "</span> <span class="o">&lt;&lt;</span> <span class="n">c1</span> <span class="o">&lt;&lt;</span> <span class="s">" "</span> <span class="o">&lt;&lt;</span> <span class="n">c2</span> <span class="o">&lt;&lt;</span> <span class="s">" "</span> <span class="o">&lt;&lt;</span> <span class="n">c3</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+
+    <span class="c1">// Now she'll get a new car but needs to sell her oldest</span>
+    <span class="n">c3</span> <span class="o">=</span> <span class="n">c2</span><span class="p">;</span>    <span class="c1">// 2nd oldest becomes the oldest (oldest is dropped)</span>
+    <span class="n">c2</span> <span class="o">=</span> <span class="n">c1</span><span class="p">;</span>    <span class="c1">// Previous newest becomes second newest</span>
+    <span class="n">cin</span> <span class="o">&gt;&gt;</span> <span class="n">c1</span><span class="p">;</span>  <span class="c1">// Input the make/model of the new car</span>
+    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">"Owned cars: "</span> <span class="o">&lt;&lt;</span> <span class="n">c1</span> <span class="o">&lt;&lt;</span> <span class="s">" "</span> <span class="o">&lt;&lt;</span> <span class="n">c2</span> <span class="o">&lt;&lt;</span> <span class="s">" "</span> <span class="o">&lt;&lt;</span> <span class="n">c3</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+
+    <span class="c1">// She buys another</span>
+    <span class="n">c3</span> <span class="o">=</span> <span class="n">c2</span><span class="p">;</span>    <span class="c1">// 2nd oldest becomes the oldest (oldest is dropped)</span>
+    <span class="n">c2</span> <span class="o">=</span> <span class="n">c1</span><span class="p">;</span>    <span class="c1">// Previous newest becomes second newest</span>
+    <span class="n">cin</span> <span class="o">&gt;&gt;</span> <span class="n">c1</span><span class="p">;</span>  <span class="c1">// Input the make/model of the new car</span>
+    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">"Owned cars: "</span> <span class="o">&lt;&lt;</span> <span class="n">c1</span> <span class="o">&lt;&lt;</span> <span class="s">" "</span> <span class="o">&lt;&lt;</span> <span class="n">c2</span> <span class="o">&lt;&lt;</span> <span class="s">" "</span> <span class="o">&lt;&lt;</span> <span class="n">c3</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+
+</code></pre></div>        </div>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p><strong>Common Mistakes</strong>:</p>
+
+    <ul>
+      <li>
+        <p>Because statements execute sequentially (one after the next) and what we assign to a variable in one step is the value that will be used by the next statement to reference that variable, if we assign in the wrong order we will overwrite all our data as in the example below.</p>
+
+        <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="n">string</span> <span class="n">c1</span><span class="p">,</span> <span class="n">c2</span><span class="p">,</span> <span class="n">c3</span><span class="p">;</span> <span class="c1">// c1 is the newest car and c3 the oldest</span>
+    <span class="n">cin</span> <span class="o">&gt;&gt;</span> <span class="n">c3</span> <span class="o">&gt;&gt;</span> <span class="n">c2</span> <span class="o">&gt;&gt;</span> <span class="n">c1</span><span class="p">;</span>  <span class="c1">// She can store her first 3 cars</span>
+        <span class="c1">// Assume user types in make/model (e.g. "Tesla Model 3")</span>
+
+    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">"Owned cars: "</span> <span class="o">&lt;&lt;</span> <span class="n">c1</span> <span class="o">&lt;&lt;</span> <span class="s">" "</span> <span class="o">&lt;&lt;</span> <span class="n">c2</span> <span class="o">&lt;&lt;</span> <span class="s">" "</span> <span class="o">&lt;&lt;</span> <span class="n">c3</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+
+    <span class="c1">//*************************************************************</span>
+    <span class="c1">// Do NOT use this code - it is an example of what *NOT* to do.</span>
+    <span class="c1">//*************************************************************</span>
+
+    <span class="c1">// Assigning in the wrong order will overwrite all our data</span>
+    <span class="c1">// Suppose c1 was "Tesla", c2 was "BMW" and c3 was "Audi"</span>
+    <span class="n">cin</span> <span class="o">&gt;&gt;</span> <span class="n">c1</span><span class="p">;</span>  <span class="c1">// We now input "Lexus" overwriting "Tesla"</span>
+    <span class="n">c2</span> <span class="o">=</span> <span class="n">c1</span><span class="p">;</span>    <span class="c1">// We then take "Lexus" (new val of c1) and overwrite "BMW"</span>
+    <span class="n">c3</span> <span class="o">=</span> <span class="n">c2</span><span class="p">;</span>    <span class="c1">// And then take "Lexus" from c2 and overwrite "Audi"</span>
+    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">"Owned cars: "</span> <span class="o">&lt;&lt;</span> <span class="n">c1</span> <span class="o">&lt;&lt;</span> <span class="s">" "</span> <span class="o">&lt;&lt;</span> <span class="n">c2</span> <span class="o">&lt;&lt;</span> <span class="s">" "</span> <span class="o">&lt;&lt;</span> <span class="n">c3</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+
+    <span class="c1">// This would print: "Owned cars: Lexus Lexus Lexus"</span>
+</code></pre></div>        </div>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p><strong>Exercise(s)</strong>:</p>
+  </li>
+  <li>Understand the code above for outputting the sum of the last two numbers the user enters and consider how you can extend it if we want to produce the sum of the last 3 numbers entered, rather than last 2.</li>
+</ul>
+
+<h2 id="-conditional-idioms"><a name="conditionals"></a> Conditional Idioms</h2>
+
+<h3 id="-lookup-table"><a name="lookup-table"></a> Lookup Table</h3>
+
+<ul>
+  <li><strong>Name</strong>: Look-up table (Parallel cases)</li>
+  <li><strong>Motivating Example(s):</strong>
+    <ul>
+      <li>Determine win, lose, or draw based on score</li>
+      <li>Determine your tax bracket</li>
+      <li>Applying different rules based on age, year in school, or some other characteristic</li>
+    </ul>
+  </li>
+  <li><strong>Description</strong>: Break input options into mutually exclusive cases (or ranges) and convert (aka map) each input option to another output option</li>
+  <li>
+    <p><strong>Structure</strong>: Use a single level (not nested) <code class="language-plaintext highlighter-rouge">if</code>…<code class="language-plaintext highlighter-rouge">else if</code>…<code class="language-plaintext highlighter-rouge">else</code> structure to check for each input case and convert to the desired output value.</p>
+
+    <p><img src="https://bytes.usc.edu/cs102/img/lookup-table.png" alt="Lookup-Table Idiom" title="Look-up Table" /></p>
+
+    <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// check each case</span>
+<span class="k">if</span><span class="p">(</span> <span class="cm">/* Case 1 condition */</span> <span class="p">)</span> <span class="p">{</span>
+    <span class="c1">// Produce output 1</span>
+<span class="p">}</span>
+<span class="k">else</span> <span class="nf">if</span><span class="p">(</span> <span class="cm">/* Case 2 condition */</span> <span class="p">)</span> <span class="p">{</span>
+    <span class="c1">// Produce output 2</span>
+<span class="p">}</span>
+<span class="k">else</span> <span class="nf">if</span><span class="p">(</span> <span class="cm">/* Case 3 condition */</span> <span class="p">)</span> <span class="p">{</span>
+    <span class="c1">// Produce output 3</span>
+<span class="p">}</span>
+<span class="k">else</span> <span class="p">{</span>
+    <span class="c1">// Produce default output</span>
+<span class="p">}</span>
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p><strong>Example(s)</strong>:</p>
+
+    <ul>
+      <li>
+        <p>Determine letter grades</p>
+
+        <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kt">int</span> <span class="n">pct</span><span class="p">;</span>
+<span class="n">cin</span> <span class="o">&gt;&gt;</span> <span class="n">pct</span><span class="p">;</span>  <span class="c1">// Get user input</span>
+
+<span class="c1">// Output all the odd numbers</span>
+<span class="k">if</span><span class="p">(</span><span class="n">pct</span> <span class="o">&gt;=</span> <span class="mi">90</span><span class="p">){</span>
+    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">"A"</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="k">else</span> <span class="nf">if</span><span class="p">(</span><span class="n">pct</span> <span class="o">&gt;=</span> <span class="mi">80</span><span class="p">){</span>
+    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">"B"</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="k">else</span> <span class="nf">if</span><span class="p">(</span><span class="n">pct</span> <span class="o">&gt;=</span> <span class="mi">70</span><span class="p">){</span>
+    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">"C"</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="k">else</span> <span class="nf">if</span><span class="p">(</span><span class="n">pct</span> <span class="o">&gt;=</span> <span class="mi">60</span><span class="p">){</span>
+    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">"D"</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="k">else</span> <span class="p">{</span>
+    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">"F"</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>        </div>
+      </li>
+      <li>
+        <p>Determine if a number if positive, negative, or 0</p>
+
+        <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kt">int</span> <span class="n">n</span><span class="p">;</span>
+<span class="n">cin</span> <span class="o">&gt;&gt;</span> <span class="n">n</span><span class="p">;</span>  <span class="c1">// Get user input</span>
+
+<span class="c1">// Output all the odd numbers</span>
+<span class="k">if</span><span class="p">(</span><span class="n">n</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">){</span>
+    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">"Positive"</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="k">else</span> <span class="nf">if</span><span class="p">(</span><span class="n">n</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">){</span>
+    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">"Negative"</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="k">else</span> <span class="p">{</span>
+    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">"Zero"</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>        </div>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="-decision-tree"><a name="decision-tree"></a> Decision Tree</h3>
+
+<ul>
+  <li><strong>Name</strong>: Decision Tree (Sequential cases)</li>
+  <li><strong>Motivating Example(s):</strong>
+    <ul>
+      <li>Help systems such as medical diagnosis, computer or automotive repair, etc.</li>
+      <li>Multi-level menus (customer service or hierarchical organization)</li>
+    </ul>
+  </li>
+  <li><strong>Description</strong>: Use a sequence of checks or process of elimination to identify a particular case and perform an appropriate action.</li>
+  <li>
+    <p><strong>Structure</strong>: Use <em>nested</em> <code class="language-plaintext highlighter-rouge">if..else if...else</code> statements. The outer <code class="language-plaintext highlighter-rouge">if..else if</code> statements check the most general cases (or the first level criteria) while the inner <code class="language-plaintext highlighter-rouge">if</code>…<code class="language-plaintext highlighter-rouge">else if</code>…<code class="language-plaintext highlighter-rouge">else</code> structure checks more specific values (or the next level criteria).</p>
+
+    <p><img src="https://bytes.usc.edu/cs102/img/decision-tree.png" alt="Decision Tree Idiom" title="Decision Tree" /></p>
+
+    <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// check each case</span>
+<span class="k">if</span><span class="p">(</span> <span class="cm">/* Top-level condition 1 */</span> <span class="p">)</span> <span class="p">{</span>
+
+    <span class="c1">// Nested if statement for Next-level condition</span>
+    <span class="k">if</span><span class="p">(</span> <span class="cm">/* Next-level condition A */</span> <span class="p">)</span> <span class="p">{</span>
+
+    <span class="p">}</span>
+    <span class="k">else</span> <span class="nf">if</span> <span class="p">(</span> <span class="cm">/* Next-level condition B */</span> <span class="p">)</span> <span class="p">{</span>
+
+    <span class="p">}</span>
+    <span class="k">else</span> <span class="p">{</span> <span class="cm">/* Next-level condition C */</span>
+
+    <span class="p">}</span>
+<span class="p">}</span>
+<span class="k">else</span> <span class="nf">if</span><span class="p">(</span> <span class="cm">/* Top-level condition 2 */</span> <span class="p">)</span> <span class="p">{</span>
+    <span class="c1">// Nested if statement for Next-level condition</span>
+
+
+  <span class="p">}</span>
+  <span class="k">else</span> <span class="p">{</span>  <span class="cm">/* Top-level condition 3 */</span>
+      <span class="c1">// Nested if statement for Next-level condition</span>
+
+
+  <span class="p">}</span>
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p><strong>Example(s)</strong>:</p>
+
+    <ul>
+      <li>Automated customer service</li>
+    </ul>
+
+    <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">if</span><span class="p">(</span> <span class="n">option1</span> <span class="o">==</span> <span class="s">"accounts"</span> <span class="p">)</span>  <span class="p">{</span>
+    <span class="c1">// account related services</span>
+    <span class="k">if</span><span class="p">(</span> <span class="n">option2</span> <span class="o">==</span> <span class="s">"balance"</span> <span class="p">)</span> <span class="p">{</span>
+        <span class="c1">// Code to retrieve balance</span>
+    <span class="p">}</span>
+    <span class="k">else</span> <span class="nf">if</span><span class="p">(</span><span class="n">option2</span> <span class="o">==</span> <span class="s">"cancel"</span> <span class="p">)</span> <span class="p">{</span>
+        <span class="c1">// Code to cancel account</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+<span class="k">else</span> <span class="nf">if</span> <span class="p">(</span><span class="n">option1</span> <span class="o">==</span> <span class="s">"hours"</span><span class="p">)</span>
+<span class="p">{</span>
+    <span class="c1">// code to list hours</span>
+<span class="p">}</span>
+<span class="k">else</span>
+<span class="p">{</span>
+    <span class="c1">// repeat options</span>
+<span class="p">}</span>
+
+</code></pre></div>    </div>
+
+    <ul>
+      <li>Choosing a major based on personal interest</li>
+    </ul>
+
+    <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code>      <span class="n">string</span> <span class="n">general_interest</span><span class="p">,</span> <span class="n">specific_interest</span><span class="p">;</span>
+      <span class="n">cin</span> <span class="o">&gt;&gt;</span> <span class="n">general_interest</span> <span class="o">&gt;&gt;</span> <span class="n">specific_interest</span><span class="p">;</span>
+
+      <span class="n">string</span> <span class="n">suggested_major</span><span class="p">;</span>
+      <span class="k">if</span><span class="p">(</span><span class="n">general_interest</span> <span class="o">==</span> <span class="s">"engineering"</span><span class="p">){</span>
+          <span class="k">if</span><span class="p">(</span><span class="n">specific_interest</span> <span class="o">==</span> <span class="s">"software"</span><span class="p">){</span>
+              <span class="n">suggested_major</span> <span class="o">=</span> <span class="s">"CSCI"</span><span class="p">;</span>
+          <span class="p">}</span>
+          <span class="k">else</span> <span class="nf">if</span><span class="p">(</span><span class="n">specific_interest</span> <span class="o">==</span> <span class="s">"cars"</span><span class="p">){</span>
+              <span class="n">suggested_major</span> <span class="o">=</span> <span class="s">"ME"</span><span class="p">;</span>
+          <span class="p">}</span>
+          <span class="k">else</span> <span class="p">{</span>
+              <span class="n">suggested_major</span> <span class="o">=</span> <span class="s">"EE"</span><span class="p">;</span>
+          <span class="p">}</span>
+      <span class="p">}</span>
+      <span class="k">else</span> <span class="nf">if</span><span class="p">(</span><span class="n">general_interest</span> <span class="o">==</span> <span class="s">"sciences"</span><span class="p">){</span>
+          <span class="k">if</span><span class="p">(</span><span class="n">specific_interest</span> <span class="o">==</span> <span class="s">"medicine"</span><span class="p">){</span>
+              <span class="n">suggested_major</span> <span class="o">=</span> <span class="s">"BIO"</span><span class="p">;</span>
+          <span class="p">}</span>
+          <span class="k">else</span> <span class="nf">if</span><span class="p">(</span><span class="n">specific_interest</span> <span class="o">==</span> <span class="s">"astronomy"</span><span class="p">){</span>
+              <span class="n">suggested_major</span> <span class="o">=</span> <span class="s">"PHYS"</span><span class="p">;</span>
+          <span class="p">}</span>
+          <span class="k">else</span> <span class="p">{</span>
+              <span class="n">suggested_major</span> <span class="o">=</span> <span class="s">"CHEM"</span><span class="p">;</span>
+          <span class="p">}</span>
+
+      <span class="p">}</span>
+      <span class="k">else</span> <span class="nf">if</span><span class="p">(</span><span class="n">general_interest</span> <span class="o">==</span> <span class="s">"humanities"</span><span class="p">){</span>
+          <span class="k">if</span><span class="p">(</span><span class="n">specific_interest</span> <span class="o">==</span> <span class="s">"literature"</span><span class="p">){</span>
+              <span class="n">suggested_major</span> <span class="o">=</span> <span class="s">"ENGL"</span><span class="p">;</span>
+          <span class="p">}</span>
+          <span class="k">else</span> <span class="p">{</span>
+              <span class="n">suggested_major</span> <span class="o">=</span> <span class="s">"PSYC"</span><span class="p">;</span>
+          <span class="p">}</span>
+      <span class="p">}</span>
+      <span class="k">else</span> <span class="p">{</span>
+          <span class="n">suggested_major</span> <span class="o">=</span> <span class="s">"BUAD"</span><span class="p">;</span>
+      <span class="p">}</span>
+</code></pre></div>    </div>
+  </li>
+  <li><strong>Notes</strong>: This can be implemented with one level of <code class="language-plaintext highlighter-rouge">if/else</code> statements using logical-AND operators (<code class="language-plaintext highlighter-rouge">&amp;&amp;</code>) where general conditions are repeated with each specific condition (e.g. <code class="language-plaintext highlighter-rouge">if(general_interest == "engineering" &amp;&amp; specific_interest == "software")</code> and <code class="language-plaintext highlighter-rouge">else if("general_interest == "engineering" &amp;&amp; specific_interest == "cars")</code>).</li>
+</ul>
+
+<h3 id="-rule--exception-idiom"><a name="rule-exception"></a> Rule / Exception Idiom</h3>
+
+<ul>
+  <li><strong>Name</strong> : Rule/Exception</li>
+  <li><strong>Description</strong> : Perform a default action and then us an <code class="language-plaintext highlighter-rouge">if</code> to correct for exceptional cases</li>
+  <li>
+    <p><strong>Structure</strong>: Code for some default action (i.e. the rule) is followed by if statement with code to correct the exceptional case</p>
+
+    <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// Default action</span>
+
+<span class="k">if</span><span class="p">(</span> <span class="cm">/* Exceptional Case */</span> <span class="p">)</span>
+<span class="p">{</span>
+    <span class="c1">// Code for exceptional case</span>
+<span class="p">}</span>
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p><strong>Example(s)</strong>:</p>
+
+    <ul>
+      <li>Base pay plus bonus for certain exceptional employees</li>
+    </ul>
+
+    <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kt">bool</span> <span class="n">earnedBonus</span> <span class="o">=</span> <span class="cm">/* set somehow */</span><span class="p">;</span>
+    <span class="kt">int</span> <span class="n">bonus</span> <span class="o">=</span> <span class="cm">/* set somehow */</span><span class="p">;</span>
+
+    <span class="kt">int</span> <span class="n">basePay</span> <span class="o">=</span> <span class="mi">100</span><span class="p">;</span>
+    <span class="k">if</span><span class="p">(</span> <span class="n">earnedBonus</span> <span class="o">==</span> <span class="nb">true</span> <span class="p">)</span>
+    <span class="p">{</span>
+        <span class="n">basePay</span> <span class="o">+=</span> <span class="n">bonus</span><span class="p">;</span>
+    <span class="p">}</span>
+</code></pre></div>    </div>
+  </li>
+  <li><strong>Notes</strong>: This can be implemented with an <code class="language-plaintext highlighter-rouge">if/else</code> where an <code class="language-plaintext highlighter-rouge">if</code> implements the rule (or exception) and the else implements the other.</li>
+</ul>
+
+<h2 id="loop-idioms">Loop Idioms</h2>
+
+<h3 id="-map"><a name="map"></a> Map</h3>
+
+<ul>
+  <li><strong>Name</strong>: Map</li>
+  <li>
+    <p><strong>Motivating Example(s):</strong></p>
+
+    <ul>
+      <li>Map numeric scores to letter grades</li>
+      <li>For each <em>x</em> compute <em>f(x)</em> (e.g. output the first <code class="language-plaintext highlighter-rouge">n</code> odd integers, <code class="language-plaintext highlighter-rouge">n : 2*n+1</code>)</li>
+    </ul>
+  </li>
+  <li><strong>Description</strong>: Convert (map) each value in a collection to another value</li>
+  <li><strong>Related to:</strong> Often combined with the <code class="language-plaintext highlighter-rouge">Selection</code> idiom (if reducing only values that meet some criteria)</li>
+  <li>
+    <p><strong>Structure</strong>: Loop through each element and apply the desired operation.</p>
+
+    <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// loop through each instance</span>
+<span class="k">for</span><span class="p">(</span> <span class="cm">/* each instance, i */</span> <span class="p">)</span> <span class="p">{</span>
+    <span class="c1">// Map each value based on i</span>
+<span class="p">}</span>
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p><strong>Example(s)</strong>:</p>
+
+    <ul>
+      <li>
+        <p>Output the first <em>n</em> positive, odd numbers</p>
+
+        <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kt">int</span> <span class="n">n</span><span class="p">;</span>
+<span class="n">cin</span> <span class="o">&gt;&gt;</span> <span class="n">n</span><span class="p">;</span>  <span class="c1">// Get user input</span>
+
+<span class="c1">// Output all the odd numbers</span>
+<span class="k">for</span><span class="p">(</span> <span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">n</span><span class="p">;</span> <span class="n">i</span><span class="o">++</span> <span class="p">)</span> <span class="p">{</span>
+    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="mi">2</span><span class="o">*</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>        </div>
+      </li>
+      <li>
+        <p>Output the value of f(x) = ax^2 + bx + c for x in the range [-10,+10] with a stepsize of 0.2</p>
+
+        <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kt">double</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">x</span><span class="p">;</span>
+<span class="n">cin</span> <span class="o">&gt;&gt;</span> <span class="n">a</span> <span class="o">&gt;&gt;</span> <span class="n">b</span> <span class="o">&gt;&gt;</span> <span class="n">c</span><span class="p">;</span>  <span class="c1">// Get the coefficients: a, b, c</span>
+
+<span class="c1">// Generate each value of x</span>
+<span class="k">for</span><span class="p">(</span> <span class="n">x</span> <span class="o">=</span> <span class="o">-</span><span class="mi">10</span><span class="p">;</span> <span class="n">x</span> <span class="o">&lt;=</span> <span class="mi">10</span><span class="p">;</span> <span class="n">x</span> <span class="o">+=</span> <span class="mf">0.2</span> <span class="p">)</span> <span class="p">{</span>
+    <span class="c1">// Now map x to f(x)</span>
+    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">a</span><span class="o">*</span><span class="n">x</span><span class="o">*</span><span class="n">x</span> <span class="o">+</span> <span class="n">b</span><span class="o">*</span><span class="n">x</span> <span class="o">+</span> <span class="n">c</span> <span class="o">&lt;&lt;</span> <span class="s">" "</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+</code></pre></div>        </div>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="-reduce"><a name="reduction"></a> Reduce</h3>
+
+<ul>
+  <li><strong>Name</strong>: Reduce / Combine / Aggregate</li>
+  <li><strong>Motivating Example(s):</strong>
+    <ul>
+      <li>Compute the average of a collection of numbers</li>
+      <li>Perform numerical integration of a function over a range</li>
+    </ul>
+  </li>
+  <li><strong>Description</strong>: Combine/reduce all elements of a collection to a single (or constant number of) value(s)</li>
+  <li><strong>Related to:</strong> Often combined with the <code class="language-plaintext highlighter-rouge">Selection</code> idiom (if reducing only values that meet some criteria)</li>
+  <li>
+    <p><strong>Structure</strong>: Declare and initialize a “reduction” variable to store the combined/aggregated value (usually initalizing it to the identity function for the given operation such as 0 for addition, 1 for multiplication, etc.). Then loop through each element and combine the element with the “reduction” variable using the desired operation.</p>
+
+    <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// reduction variable</span>
+<span class="kt">int</span> <span class="n">reduction_variable</span> <span class="o">=</span> <span class="n">identity_value</span><span class="p">;</span> <span class="c1">// (e.g. 0)</span>
+<span class="c1">// loop through each instance</span>
+<span class="k">for</span><span class="p">(</span> <span class="cm">/* each instance, i */</span> <span class="p">)</span> <span class="p">{</span>
+    <span class="n">reduction_variable</span> <span class="o">=</span> <span class="n">reduction_vaiable</span> <span class="n">op</span> <span class="n">i</span>
+<span class="p">}</span>
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p><strong>Example(s)</strong>:</p>
+
+    <ul>
+      <li>
+        <p>Average the first n integers input by the user</p>
+
+        <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kt">int</span> <span class="n">n</span><span class="p">,</span> <span class="n">val</span><span class="p">;</span>
+<span class="n">cin</span> <span class="o">&gt;&gt;</span> <span class="n">n</span><span class="p">;</span>  <span class="c1">// The user first enters the number, n</span>
+           <span class="c1">// Then the user will enter n integers</span>
+
+<span class="kt">int</span> <span class="n">sum</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="c1">// Reduction variable</span>
+<span class="k">for</span><span class="p">(</span> <span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">n</span><span class="p">;</span> <span class="n">i</span><span class="o">++</span> <span class="p">)</span> <span class="p">{</span>
+    <span class="n">cin</span> <span class="o">&gt;&gt;</span> <span class="n">val</span><span class="p">;</span>
+    <span class="n">sum</span> <span class="o">+=</span> <span class="n">val</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">"Average: "</span> <span class="o">&lt;&lt;</span> <span class="p">(</span><span class="kt">double</span><span class="p">)</span> <span class="n">sum</span> <span class="o">/</span> <span class="n">n</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+</code></pre></div>        </div>
+      </li>
+      <li>
+        <p>Integrate the value of f(x) = ax^2 + bx + c for x in the range [-10,+10] using dx=0.01</p>
+
+        <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kt">double</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">x</span><span class="p">;</span>
+<span class="n">cin</span> <span class="o">&gt;&gt;</span> <span class="n">a</span> <span class="o">&gt;&gt;</span> <span class="n">b</span> <span class="o">&gt;&gt;</span> <span class="n">c</span><span class="p">;</span>  <span class="c1">// Get the coefficients: a, b, c</span>
+
+<span class="c1">// Compute f(x) and integrate each small f(x)*dx area</span>
+<span class="kt">double</span> <span class="n">sum</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">dx</span> <span class="o">=</span> <span class="mf">0.01</span><span class="p">;</span>
+<span class="k">for</span><span class="p">(</span> <span class="n">x</span> <span class="o">=</span> <span class="o">-</span><span class="mi">10</span><span class="p">;</span> <span class="n">x</span> <span class="o">&lt;=</span> <span class="mi">10</span><span class="p">;</span> <span class="n">x</span> <span class="o">+=</span> <span class="n">dx</span> <span class="p">)</span> <span class="p">{</span>
+    <span class="c1">// Now map x to f(x)</span>
+    <span class="n">sum</span> <span class="o">+=</span> <span class="p">(</span><span class="n">a</span><span class="o">*</span><span class="n">x</span><span class="o">*</span><span class="n">x</span> <span class="o">+</span> <span class="n">b</span><span class="o">*</span><span class="n">x</span> <span class="o">+</span> <span class="n">c</span><span class="p">)</span> <span class="o">*</span> <span class="n">dx</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+</code></pre></div>        </div>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="search-idioms">Search Idioms</h3>
+
+<h3 id="-selection"><a name="selection"></a> Selection</h3>
+
+<ul>
+  <li><strong>Name</strong>: Selection</li>
+  <li><strong>Motivating Example(s):</strong>
+    <ul>
+      <li>Find the minimum or maximum element from a collection</li>
+      <li>Count how many students scored an A on the exam</li>
+    </ul>
+  </li>
+  <li><strong>Description</strong> : Select a subset (possibly one or none) of elements from a collection based on a particular property</li>
+  <li><strong>Related to:</strong> <a href="#distributed-and">Distributed-AND Idiom</a> and <a href="#distributed-or">Distributed-OR Idiom</a></li>
+  <li>
+    <p><strong>Structure</strong>: Loop through each element and check whether it meets the desired property. If so, perform a map, reduce, or other other update operation.</p>
+
+    <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// declare/initialize any state variables needed</span>
+<span class="c1">//  to track the desired result</span>
+
+<span class="c1">// loop through each instance</span>
+<span class="k">for</span><span class="p">(</span> <span class="cm">/* each instance, i */</span> <span class="p">)</span> <span class="p">{</span>
+    <span class="c1">// Check if this instance meets the property</span>
+    <span class="k">if</span><span class="p">(</span><span class="n">condition</span><span class="p">)</span> <span class="p">{</span>
+        <span class="c1">// Update state (variables) appropriately</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+<span class="c1">// The state variables now have the desired answer</span>
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p><strong>Example(s)</strong>:</p>
+
+    <ul>
+      <li>Count how many students scored an A on the exam.</li>
+    </ul>
+
+    <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kt">int</span> <span class="n">n</span><span class="p">,</span> <span class="n">score</span><span class="p">;</span>
+    <span class="n">cin</span> <span class="o">&gt;&gt;</span> <span class="n">n</span><span class="p">;</span>  <span class="c1">// User will enter how many scores they will enter</span>
+
+    <span class="c1">// declare/initialize any state variables needed</span>
+    <span class="c1">//  to track the desired result</span>
+    <span class="kt">int</span> <span class="n">count</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+    <span class="c1">// loop through each instance</span>
+    <span class="k">for</span><span class="p">(</span> <span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">n</span><span class="p">;</span> <span class="n">i</span><span class="o">++</span> <span class="p">)</span> <span class="p">{</span>
+        <span class="n">cin</span> <span class="o">&gt;&gt;</span> <span class="n">score</span><span class="p">;</span>
+        <span class="c1">// Check if this instance meets the property</span>
+        <span class="k">if</span><span class="p">(</span><span class="n">score</span> <span class="o">&gt;=</span> <span class="mi">90</span><span class="p">)</span> <span class="p">{</span>
+            <span class="c1">// Update state (variables) appropriately</span>
+            <span class="n">count</span><span class="o">++</span><span class="p">;</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+    <span class="c1">// The state variables now have the desired answer</span>
+    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">count</span> <span class="o">&lt;&lt;</span> <span class="s">" people got an A"</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+</code></pre></div>    </div>
+  </li>
+</ul>
+
+<h3 id="-succeed-early--fail-at-the-end-distributed-or"><a name="distributed-or"></a> Succeed Early / Fail At The End (Distributed-OR)</h3>
+
+<ul>
+  <li><strong>Name</strong> : Distributed-OR</li>
+  <li><strong>Problem Characteristic:</strong> Succeed Early / Fail at the End</li>
+  <li><strong>Motivating Example(s):</strong>
+    <ul>
+      <li>Check if anyone got a perfect score on an exam</li>
+      <li>Search for a number in a collection</li>
+    </ul>
+  </li>
+  <li><strong>Description</strong> : Determines if a property is true for <em>SOME</em> instance of a collection.</li>
+  <li><strong>Related to:</strong> <a href="#distributed-and">Distributed-AND Idiom</a></li>
+  <li>
+    <p><strong>Structure</strong>: Loop through each instances and check whether an instance meets the desired property. If so, set a variable and stop the search. Only if we loop through all the instances can we prove no instance met the property, but if even just one case did meet the property we can stop.</p>
+
+    <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="c1">// default to false, then prove some instance meets</span>
+    <span class="c1">// the desired property</span>
+    <span class="kt">bool</span> <span class="n">result</span> <span class="o">=</span> <span class="nb">false</span><span class="p">;</span>
+    <span class="c1">// loop through each instance</span>
+    <span class="k">for</span><span class="p">(</span> <span class="cm">/* each instance, i */</span> <span class="p">)</span> <span class="p">{</span>
+        <span class="c1">// Check if this instance meets the property</span>
+        <span class="k">if</span><span class="p">(</span><span class="n">condition</span><span class="p">)</span> <span class="p">{</span>
+            <span class="c1">// Set the result and stop</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="nb">true</span><span class="p">;</span>
+            <span class="k">break</span><span class="p">;</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+    <span class="c1">// if we made it through all iterations of the loop</span>
+    <span class="c1">// the property is false</span>
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p><strong>Example(s)</strong>:</p>
+
+    <ul>
+      <li>Determine if any one got a perfect scores (i.e. 100) on an exam.</li>
+    </ul>
+
+    <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kt">int</span> <span class="n">n</span><span class="p">,</span> <span class="n">val</span><span class="p">;</span>
+<span class="n">cin</span> <span class="o">&gt;&gt;</span> <span class="n">n</span><span class="p">;</span>  <span class="c1">// User will enter how many scores they will enter</span>
+
+ <span class="c1">// start with an assumption of false</span>
+<span class="kt">bool</span> <span class="n">result</span> <span class="o">=</span> <span class="nb">false</span><span class="p">;</span>
+<span class="c1">// loop through each case</span>
+<span class="k">for</span><span class="p">(</span> <span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">n</span><span class="p">;</span> <span class="n">i</span><span class="o">++</span> <span class="p">)</span> <span class="p">{</span>
+    <span class="n">cin</span> <span class="o">&gt;&gt;</span> <span class="n">val</span><span class="p">;</span>
+    <span class="c1">// Check if this is a perfect score</span>
+    <span class="k">if</span><span class="p">(</span><span class="n">val</span> <span class="o">==</span> <span class="mi">100</span><span class="p">)</span> <span class="p">{</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="nb">true</span><span class="p">;</span>
+        <span class="k">break</span><span class="p">;</span>  <span class="c1">// Stop the search</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+<span class="c1">// if we made it through all iterations of the loop</span>
+<span class="c1">// the property is false</span>
+<span class="k">if</span><span class="p">(</span><span class="n">result</span> <span class="o">==</span> <span class="nb">true</span><span class="p">)</span> <span class="p">{</span>
+    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">"There is a perfect score"</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="k">else</span> <span class="p">{</span>
+    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">"No perfect scores exist."</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Find the index in an array of a specific target value, or -1 if the target number does not exist. (<strong>Note:</strong> This example uses arrays which may or may not have been covered in your lecture.)</p>
+
+    <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kt">int</span> <span class="n">data</span><span class="p">[</span><span class="mi">100</span><span class="p">],</span> <span class="n">target</span><span class="p">;</span>
+<span class="n">cin</span> <span class="o">&gt;&gt;</span> <span class="n">target</span><span class="p">;</span>  <span class="c1">// The user will enter the desired target</span>
+                <span class="c1">// to search for</span>
+
+ <span class="c1">// start with an assumption that it is NOT present</span>
+<span class="kt">int</span> <span class="n">idx</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">;</span>
+<span class="c1">// loop through each case</span>
+<span class="k">for</span><span class="p">(</span> <span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">n</span><span class="p">;</span> <span class="n">i</span><span class="o">++</span> <span class="p">)</span> <span class="p">{</span>
+    <span class="k">if</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="n">target</span><span class="p">)</span> <span class="p">{</span>
+        <span class="n">idx</span> <span class="o">=</span> <span class="n">i</span><span class="p">;</span> <span class="c1">// save the index where the target is located</span>
+        <span class="k">break</span><span class="p">;</span>   <span class="c1">// Stop the search</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+<span class="c1">// if we made it through all iterations of the loop</span>
+<span class="c1">// the property is false</span>
+<span class="k">if</span><span class="p">(</span><span class="n">idx</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="p">{</span>
+    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">target</span> <span class="o">&lt;&lt;</span> <span class="s">" does NOT exist in the array"</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="k">else</span> <span class="p">{</span>
+    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">target</span> <span class="o">&lt;&lt;</span> <span class="s">" exists at index "</span> <span class="o">&lt;&lt;</span> <span class="n">idx</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>    </div>
+  </li>
+</ul>
+
+<h3 id="-fail-early--succeed-at-the-end-distributed-and"><a name="distributed-and"></a> Fail Early / Succeed At The End (Distributed-AND)</h3>
+
+<ul>
+  <li><strong>Name</strong> : Distributed-AND</li>
+  <li><strong>Problem Characteristic:</strong> Fail Early / Succeed at the End</li>
+  <li><strong>Motivating Example(s):</strong>
+    <ul>
+      <li>Check if everyone passed the exam</li>
+      <li>Determine if a number is prime</li>
+    </ul>
+  </li>
+  <li><strong>Description</strong> : Determines if a property is true for <em>ALL</em> instances of a collection.</li>
+  <li><strong>Related to:</strong> <a href="#distributed-or">Distributed-OR Idiom</a></li>
+  <li>
+    <p><strong>Structure</strong>: Loop through each case or condition. If it is false, we have proven the property doesn’t hold for all instances and we quit the loop early (before checking the remaining instances. If it is true, move on to the next case. Not until we loop through all the instances can we prove the property is true, but if just one case is false we have proven the property is false and can stop.</p>
+
+    <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// default to true, then prove it false</span>
+<span class="kt">bool</span> <span class="n">result</span> <span class="o">=</span> <span class="nb">true</span><span class="p">;</span>
+<span class="c1">// loop through each case</span>
+<span class="k">for</span><span class="p">(</span> <span class="cm">/* each instance, i */</span> <span class="p">)</span> <span class="p">{</span>
+    <span class="k">if</span><span class="p">(</span><span class="n">condition</span><span class="p">)</span> <span class="p">{</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="nb">false</span><span class="p">;</span>
+        <span class="k">break</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+<span class="c1">// check the result variable with an if statement</span>
+
+<span class="c1">// if we made it through all iterations of the loop</span>
+<span class="c1">// the property is true</span>
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p><strong>Example(s)</strong>:</p>
+
+    <p>Check if <em>all</em> <code class="language-plaintext highlighter-rouge">n</code> numbers entered are 70 or more</p>
+
+    <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kt">int</span> <span class="n">n</span><span class="p">,</span> <span class="n">val</span><span class="p">;</span>
+<span class="n">cin</span> <span class="o">&gt;&gt;</span> <span class="n">n</span><span class="p">;</span>  <span class="c1">// User will enter how many values they will enter</span>
+
+ <span class="c1">// set a variable to true</span>
+<span class="kt">bool</span> <span class="n">result</span> <span class="o">=</span> <span class="nb">true</span><span class="p">;</span>
+<span class="c1">// loop through each case</span>
+<span class="k">for</span><span class="p">(</span> <span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">n</span><span class="p">;</span> <span class="n">i</span><span class="o">++</span> <span class="p">)</span> <span class="p">{</span>
+    <span class="n">cin</span> <span class="o">&gt;&gt;</span> <span class="n">val</span><span class="p">;</span>
+    <span class="k">if</span><span class="p">(</span><span class="n">val</span> <span class="o">&lt;</span> <span class="mi">70</span><span class="p">)</span> <span class="p">{</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="nb">false</span><span class="p">;</span>
+        <span class="k">break</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+<span class="c1">// if we made it through all iterations of the loop</span>
+<span class="c1">// the property is true</span>
+<span class="k">if</span><span class="p">(</span><span class="n">result</span> <span class="o">==</span> <span class="nb">true</span><span class="p">)</span> <span class="p">{</span>
+    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">"All numbers are 70 or more"</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="k">else</span> <span class="p">{</span>
+    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s">"At least one number less than 70"</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>    </div>
+  </li>
+</ul>
+
+	</div>
+
+<div id="sidebar">
+		
+	<div id="quicklinks">
+			<ul>
+				
+					<li><a href="https://www.codio.com/" target="_blank"><img src="https://bytes.usc.edu/cs102/style/codio.png" /><br>Codio</a></li>
+				
+				
+					<li><a href="https://edstem.org/us/courses/100515/discussion" target="_blank"><img src="https://bytes.usc.edu/cs102/style/ed-app-icon1.svg" /><br>Ask on EdStem</a></li>
+				
+			</ul>
+			<div class="clear"></div>
+	</div>
+	
+	<nav><ul>
+		
+			
+				<a href="https://bytes.usc.edu/cs102/index.html"
+				>
+					<li>Home</li>
+				</a>
+			
+		
+			
+				<a href="https://bytes.usc.edu/cs102/people.html"
+				>
+					<li>People / OH Schedule</li>
+				</a>
+			
+		
+			
+				<a href="https://drive.google.com/drive/u/1/folders/1Zu9wiTgSIiMX6U1a985UoLGBATMBDFRB" target="_blank" ><li>Syllabus</li></a>
+			
+		
+			
+				<a href="https://bytes.usc.edu/cs102/schedule.html"
+				>
+					<li>Lecture Schedule</li>
+				</a>
+			
+		
+			
+				<a href="https://bytes.usc.edu/cs102/assignments/"
+				>
+					<li>HW</li>
+				</a>
+			
+		
+			
+				<a href="https://bytes.usc.edu/cs102/labs"
+				>
+					<li>Labs</li>
+				</a>
+			
+		
+			
+				<a href="https://bytes.usc.edu/cs102/resources"
+				>
+					<li>Resources</li>
+				</a>
+			
+		
+			
+				<a href="https://bytes.usc.edu/cs102/resources/lecstat/lecstat.html" target="_blank" ><li>Status</li></a>
+			
+		
+	</ul></nav>
+</div>
+
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+  ga('create', 'UA-43261206-2', 'usc.edu');
+  ga('send', 'pageview');
+</script>
+		<div class="clear"></div>
+		<footer>
+			<div class="left">&nbsp;</div>
+			<div class="right">USC > UCLA Muahaha</div>
+			<div class="clear"></div>
+		</footer>
+
+	</div>
+</body>
+
