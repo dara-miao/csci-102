@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Locked</title>
+    <style>
+      :root { color-scheme: light; }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; min-height: 100%; }
+      body {
+        background: #f3efe6;
+        color: #1c1915;
+        font-family: Georgia, "Times New Roman", serif;
+      }
+      main {
+        max-width: 28rem;
+        margin: 12vh auto;
+        padding: 1.5rem;
+        background: #fffdf8;
+        border: 1px solid #e3d9c6;
+        border-radius: 12px;
+      }
+      h1 { font-size: 2rem; font-weight: 500; margin: 0 0 0.5rem; }
+      p { font-family: "Segoe UI", sans-serif; line-height: 1.45; }
+      form { display: grid; gap: 0.75rem; margin-top: 1.25rem; }
+      label { font-family: "Segoe UI", sans-serif; font-size: 0.9rem; font-weight: 600; }
+      input {
+        font: inherit;
+        font-family: "Segoe UI", sans-serif;
+        padding: 0.65rem 0.75rem;
+        border: 1px solid #e3d9c6;
+        border-radius: 8px;
+        background: white;
+      }
+      button {
+        font: inherit;
+        font-family: "Segoe UI", sans-serif;
+        font-weight: 700;
+        color: white;
+        background: #8d1d1d;
+        border: 0;
+        border-radius: 8px;
+        padding: 0.7rem 1rem;
+        cursor: pointer;
+      }
+      button:disabled { opacity: 0.6; cursor: progress; }
+      #status { min-height: 1.4em; color: #8d1d1d; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>This site is locked</h1>
+      <p>Enter the password to open it in this tab. The key stays in this tab until you close it.</p>
+      <form id="unlock">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="off" spellcheck="false" required />
+        <button id="submit" type="submit">Unlock</button>
+        <p id="status" role="status"></p>
+      </form>
+    </main>
+    <script>
+      const STORAGE_KEY = "cs102.key";
+
+      function bytesFromBase64(value) {
+        const binary = atob(value);
+        const out = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i += 1) out[i] = binary.charCodeAt(i);
+        return out;
+      }
+
+      function bytesToBase64(bytes) {
+        let binary = "";
+        const size = 0x8000;
+        for (let i = 0; i < bytes.length; i += size) {
+          binary += String.fromCharCode(...bytes.subarray(i, i + size));
+        }
+        return btoa(binary);
+      }
+
+      async function deriveKey(password, salt, iterations) {
+        const material = await crypto.subtle.importKey(
+          "raw",
+          new TextEncoder().encode(password),
+          "PBKDF2",
+          false,
+          ["deriveBits"],
+        );
+        const bits = await crypto.subtle.deriveBits(
+          { name: "PBKDF2", hash: "SHA-256", salt, iterations },
+          material,
+          256,
+        );
+        return new Uint8Array(bits);
+      }
+
+      async function checkVerify(keyBytes, payload) {
+        const bytes = bytesFromBase64(payload);
+        const key = await crypto.subtle.importKey("raw", keyBytes, "AES-GCM", false, ["decrypt"]);
+        const plain = await crypto.subtle.decrypt(
+          { name: "AES-GCM", iv: bytes.slice(0, 12) },
+          key,
+          bytes.slice(12),
+        );
+        if (new TextDecoder().decode(plain) !== "ok") throw new Error("verify");
+      }
+
+      async function loadParams() {
+        const response = await fetch(new URL("params.json", document.baseURI), { cache: "no-store" });
+        if (!response.ok) throw new Error("params");
+        const params = await response.json();
+        if (params.kdf !== "PBKDF2" || params.hash !== "SHA-256" || !(params.iterations >= 600000)) {
+          throw new Error("params");
+        }
+        return params;
+      }
+
+      function waitForController() {
+        if (navigator.serviceWorker.controller) return Promise.resolve();
+        return new Promise((resolve) => {
+          const timer = setInterval(() => {
+            if (navigator.serviceWorker.controller) {
+              clearInterval(timer);
+              resolve();
+            }
+          }, 40);
+          navigator.serviceWorker.addEventListener(
+            "controllerchange",
+            () => {
+              clearInterval(timer);
+              resolve();
+            },
+            { once: true },
+          );
+        });
+      }
+
+      async function armWorker(keyB64) {
+        const script = new URL("sw.js", document.baseURI);
+        const reg = await navigator.serviceWorker.register(script, { scope: "./" });
+        await navigator.serviceWorker.ready;
+        await waitForController();
+        const worker = navigator.serviceWorker.controller || reg.active;
+        if (!worker) throw new Error("worker");
+        await new Promise((resolve, reject) => {
+          const channel = new MessageChannel();
+          channel.port1.onmessage = (event) => (event.data && event.data.ok ? resolve() : reject(new Error("worker")));
+          worker.postMessage({ type: "key", key: keyB64 }, [channel.port2]);
+        });
+      }
+
+      async function openSite(keyBytes) {
+        const keyB64 = bytesToBase64(keyBytes);
+        sessionStorage.setItem(STORAGE_KEY, keyB64);
+        await armWorker(keyB64);
+        location.assign(new URL("app/index.html", document.baseURI).href);
+      }
+
+      const form = document.querySelector("#unlock");
+      const passwordInput = document.querySelector("#password");
+      const status = document.querySelector("#status");
+      const submit = document.querySelector("#submit");
+
+      async function unlock(password) {
+        const params = await loadParams();
+        const keyBytes = await deriveKey(password, bytesFromBase64(params.salt), params.iterations);
+        await checkVerify(keyBytes, params.verify);
+        passwordInput.value = "";
+        await openSite(keyBytes);
+      }
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        submit.disabled = true;
+        status.textContent = "Checking the password…";
+        try {
+          await unlock(passwordInput.value);
+        } catch {
+          status.textContent = "That password did not unlock the site.";
+          submit.disabled = false;
+        }
+      });
+
+      const saved = sessionStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        submit.disabled = true;
+        status.textContent = "Opening…";
+        loadParams()
+          .then((params) => checkVerify(bytesFromBase64(saved), params.verify))
+          .then(() => openSite(bytesFromBase64(saved)))
+          .catch(() => {
+            sessionStorage.removeItem(STORAGE_KEY);
+            submit.disabled = false;
+            status.textContent = "";
+          });
+      }
+    </script>
+  </body>
+</html>
