@@ -29,6 +29,7 @@ export type Unit = {
   blurb: string;
   slideIds: string[];
   hwIds: string[];
+  labIds: string[];
   legacyHwIds: string[];
   noteIds: string[];
   questionIds: string[];
@@ -46,6 +47,17 @@ export type Homework = {
   codeIds: string[];
   altCodeIds: string[];
   altGuideId: string | null;
+};
+
+export type Lab = {
+  id: string;
+  title: string;
+  blurb: string;
+  skills: string[];
+  units: string[];
+  examPrep: boolean;
+  guideId: string;
+  codeIds: string[];
 };
 
 export type Question = {
@@ -69,8 +81,10 @@ export type Exam = {
   title: string;
   docId: string;
   solution: boolean;
+  priority: boolean;
   note: string;
   questionIds: string[];
+  relatedDocIds: string[];
 };
 
 export type Recording = {
@@ -93,6 +107,8 @@ export type Catalog = {
   gradingExcerpt: string;
   units: Unit[];
   homework: Homework[];
+  labs: Lab[];
+  examPrepLabIds: string[];
   docs: Doc[];
   questions: Question[];
   drills: string[];

@@ -22,6 +22,7 @@ function progressIds(unit: Unit) {
     `unit:${unit.id}`,
     ...unit.slideIds.map((id) => `doc:${id}`),
     ...unit.hwIds.map((id) => `hw:${id}`),
+    ...unit.labIds.map((id) => `lab:${id}`),
     ...unit.noteIds.map((id) => `doc:${id}`),
     ...unit.questionIds.map((id) => `q:${id}`),
   ];
@@ -45,6 +46,16 @@ export function Roadmap() {
         <div className="grid gap-3 md:grid-cols-2">
           {focus.map((unit) => (
             <UnitCard key={unit.id} unit={unit} done={progress.count(progressIds(unit))} total={progressIds(unit).length} />
+          ))}
+        </div>
+      </Section>
+      <Section title="Exam prep">
+        <p className="mb-3 max-w-3xl text-sm text-ink/70">
+          Midterm review and the final review lab. These are not tied to one topic unit.
+        </p>
+        <div className="space-y-3">
+          {catalog.examPrepLabIds.map((id) => (
+            <LabCard key={id} id={id} />
           ))}
         </div>
       </Section>
@@ -79,13 +90,60 @@ function UnitCard({ unit, done, total }: { unit: Unit; done: number; total: numb
       <p className="mt-1 text-sm text-ink/60">{unit.lectures}</p>
       <p className="mt-2 text-sm text-ink/80">{unit.blurb}</p>
       <p className="mt-3 text-xs text-ink/50">
-        {unit.slideIds.length} slide decks · {unit.hwIds.length} Codio set{unit.hwIds.length === 1 ? "" : "s"} · {unit.questionIds.length} exam pages · {unit.noteIds.length} notes
+        {unit.slideIds.length} slide decks · {unit.hwIds.length} homework · {unit.labIds.length} lab{unit.labIds.length === 1 ? "" : "s"} · {unit.questionIds.length} exam pages · {unit.noteIds.length} notes
       </p>
       <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-line">
         <div className="h-full bg-cardinal" style={{ width: `${pct}%` }} />
       </div>
       <p className="mt-1 text-xs text-ink/50">{done} of {total} checked</p>
     </Link>
+  );
+}
+
+function LabCard({ id }: { id: string }) {
+  const { lab, doc } = useCatalog();
+  const item = lab(id);
+  if (!item) return null;
+  const files = item.codeIds.map((codeId) => doc(codeId)).filter((code): code is Doc => Boolean(code));
+  const exercises = files.filter((code) => !code.solution);
+  const solutions = files.filter((code) => code.solution);
+  return (
+    <article className="rounded-lg border border-line bg-card p-4">
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <div>
+          <h3 className="font-serif text-xl">{item.title}</h3>
+          <p className="mt-1 text-sm text-ink/70">{item.blurb}</p>
+        </div>
+        <Check id={`lab:${id}`}>Reviewed</Check>
+      </div>
+      <ul className="mt-3 list-disc space-y-1 pl-5 text-sm">
+        {item.skills.map((skill) => (
+          <li key={skill}>{skill}</li>
+        ))}
+      </ul>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <Link to={docHref(item.guideId)} className="text-sm font-semibold text-cardinal">
+          Guide
+        </Link>
+        {exercises.map((code) => (
+          <Link key={code.id} to={docHref(code.id)} className="text-sm text-cardinal">
+            {code.title}
+          </Link>
+        ))}
+      </div>
+      {solutions.length ? (
+        <details className="mt-3">
+          <summary className="cursor-pointer text-sm text-ink/60">Solution files</summary>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {solutions.map((code) => (
+              <Link key={code.id} to={docHref(code.id)} className="text-sm text-ink/60">
+                {code.title}
+              </Link>
+            ))}
+          </div>
+        </details>
+      ) : null}
+    </article>
   );
 }
 
@@ -172,6 +230,16 @@ export function UnitPage() {
           })}
         </div>
       </Section>
+
+      {found.labIds.length ? (
+        <Section title="Codio labs">
+          <div className="space-y-3">
+            {found.labIds.map((labId) => (
+              <LabCard key={labId} id={labId} />
+            ))}
+          </div>
+        </Section>
+      ) : null}
 
       <Section title="Past-exam pages">
         {questions.length === 0 ? (
@@ -281,7 +349,7 @@ export function DocPage() {
         if (!response.ok) throw new Error(`Could not read ${found.file}`);
         return response.text();
       })
-      .then((body) => setText(found.kind === "guide" ? prepareMarkdown(body, "guide") : body))
+      .then((body) => setText(found.kind === "guide" || found.kind === "lab" ? prepareMarkdown(body, found.kind) : body))
       .catch((reason: unknown) => setError(reason instanceof Error ? reason.message : "Could not read this file."))
       .finally(() => setLoading(false));
   }, [found]);
@@ -319,7 +387,7 @@ export function DocPage() {
         <iframe title={found.title} sandbox="" src={contentUrl(found.file)} className="h-[75vh] w-full rounded-md border border-line bg-white" />
       ) : null}
       {found.kind === "code" && text ? <CodeView text={text} file={found.file} /> : null}
-      {(found.kind === "guide" || found.kind === "page" || found.kind === "note" || found.kind === "exam") && !found.file.endsWith(".pdf") && text ? (
+      {(found.kind === "guide" || found.kind === "lab" || found.kind === "page" || found.kind === "note" || found.kind === "exam") && !found.file.endsWith(".pdf") && text ? (
         <MarkdownView text={text} section={section} />
       ) : null}
       {found.kind === "csv" && text ? <pre className="overflow-auto whitespace-pre-wrap rounded-md border border-line bg-card p-3 text-sm">{text}</pre> : null}
@@ -328,7 +396,7 @@ export function DocPage() {
 }
 
 export function ExamsPage() {
-  const { catalog, question, unit } = useCatalog();
+  const { catalog, question, unit, doc } = useCatalog();
   if (!catalog) return null;
   const semesters = [...catalog.exams].sort((a, b) => a.semesterOrder - b.semesterOrder || a.title.localeCompare(b.title));
   const groups: { semester: string; items: typeof semesters }[] = [];
@@ -341,7 +409,7 @@ export function ExamsPage() {
     <div>
       <h1 className="font-serif text-4xl">Past exams</h1>
       <p className="mt-2 max-w-3xl text-ink/75">
-        Each page is grouped from the file’s own text. The link opens that page. Solution files are marked so you can tell a blank paper from a key.
+        Start with the three sample finals. Each one has the official PDF, the Gradescope question print, and the skeleton .cpp files. Solution keys are separate. Other pages are grouped from the file’s own text.
       </p>
       {groups.map((group) => (
         <section key={group.semester} className="mt-8">
@@ -351,12 +419,26 @@ export function ExamsPage() {
               <article key={item.id} className="rounded-lg border border-line bg-card p-4">
                 <div className="flex flex-wrap items-center gap-2">
                   <h3 className="font-serif text-xl">{item.title}</h3>
+                  {item.priority ? <Badge tone="focus">Final practice</Badge> : null}
                   {item.solution ? <Badge>Solutions</Badge> : <Badge tone="note">Exam</Badge>}
                 </div>
                 <p className="mt-1 text-sm text-ink/70">{item.note}</p>
                 <Link className="mt-2 inline-block text-sm font-semibold text-cardinal" to={docHref(item.docId, 1)}>
                   Open the file
                 </Link>
+                {item.relatedDocIds.length ? (
+                  <div className="mt-2 flex flex-wrap gap-3 text-sm">
+                    {item.relatedDocIds.map((docId) => {
+                      const related = doc(docId);
+                      if (!related) return null;
+                      return (
+                        <Link key={docId} className="text-cardinal" to={docHref(docId, 1)}>
+                          {related.kind === "code" ? related.title : "Gradescope question text"}
+                        </Link>
+                      );
+                    })}
+                  </div>
+                ) : null}
                 <ul className="mt-3 space-y-2">
                   {item.questionIds.map((qid) => {
                     const q = question(qid);
@@ -461,6 +543,9 @@ export function InfoPage() {
   const pages = ["pages/final-info.md", "pages/mt1-info.md", "pages/mt2-info.md"]
     .map((file) => catalog.docs.find((item) => item.file === file))
     .filter((item): item is Doc => Boolean(item));
+  const gradescopeInfo = ["gradescope/MT1_Info_Page.html", "gradescope/MT2_Info_Page.html"]
+    .map((file) => catalog.docs.find((item) => item.file === file))
+    .filter((item): item is Doc => Boolean(item));
   const syllabus = catalog.docs.find((item) => item.file.endsWith("CS102Syllabus.pdf"));
   return (
     <div>
@@ -480,6 +565,20 @@ export function InfoPage() {
         ) : null}
         <p className="mt-2 text-xs text-ink/50">The weight table is a layout the text extractor only partly read. Use the PDF page for the real grid.</p>
       </section>
+      {gradescopeInfo.length ? (
+        <section className="mt-6">
+          <h2 className="font-serif text-2xl">Gradescope info pages</h2>
+          <ul className="mt-2 space-y-1">
+            {gradescopeInfo.map((item) => (
+              <li key={item.id}>
+                <Link className="font-semibold text-cardinal" to={docHref(item.id)}>
+                  {item.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
       {pages.map((item) => (
         <InfoDoc key={item.id} docId={item.id} />
       ))}
@@ -566,6 +665,25 @@ export function LibraryPage() {
   const [filter, setFilter] = useState("");
   if (!catalog) return null;
   const needle = filter.trim().toLowerCase();
+  if (kind === "lab") {
+    const items = catalog.labs.filter((item) => !needle || item.title.toLowerCase().includes(needle));
+    return (
+      <div>
+        <h1 className="font-serif text-4xl">Labs</h1>
+        <p className="mt-2 max-w-3xl text-sm text-ink/70">
+          Codio lab guides and project files. Review labs for the midterms and the final are marked exam prep on the roadmap.
+        </p>
+        <Input className="mt-4 max-w-sm" value={filter} onChange={(event) => setFilter(event.target.value)} placeholder="Filter by title" />
+        <div className="mt-4 space-y-3">
+          {items.map((item) => (
+            <LabCard key={item.id} id={item.id} />
+          ))}
+          {items.length === 0 ? <p className="text-sm">No lab matched.</p> : null}
+        </div>
+      </div>
+    );
+  }
+
   if (kind === "hw") {
     const items = catalog.homework.filter((item) => !needle || item.title.toLowerCase().includes(needle));
     return (
@@ -606,9 +724,10 @@ export function LibraryPage() {
 
   const docs = catalog.docs.filter((doc) => {
     if (kind === "page" && (doc.kind !== "page" || doc.legacy)) return false;
+    if (kind === "lab") return false;
     if (kind === "slide" && doc.kind !== "slide") return false;
     if (kind === "note" && doc.kind !== "note") return false;
-    if (kind && !["page", "slide", "note", "hw"].includes(kind) && doc.kind !== kind) return false;
+    if (kind && !["page", "slide", "note", "hw", "lab"].includes(kind) && doc.kind !== kind) return false;
     if (!kind) return false;
     if (!needle) return true;
     return `${doc.title} ${doc.file}`.toLowerCase().includes(needle);

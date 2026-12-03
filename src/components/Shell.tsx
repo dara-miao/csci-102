@@ -9,6 +9,7 @@ const LINKS = [
   ["/info", "Exam info"],
   ["/library?kind=slide", "Slides"],
   ["/library?kind=hw", "Homework"],
+  ["/library?kind=lab", "Labs"],
   ["/exams", "Exams"],
   ["/drills", "Tracing drills"],
   ["/library?kind=note", "Notes"],

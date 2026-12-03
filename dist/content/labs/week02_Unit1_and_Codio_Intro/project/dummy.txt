@@ -1,0 +1,3 @@
+Dummy text file...
+
+Try to open the output-format.cpp file in the code subfolder

@@ -102,6 +102,7 @@ export function kindLabel(kind: string) {
     slide: "Slides",
     exam: "Exam",
     guide: "Homework guide",
+    lab: "Lab guide",
     code: "Code",
     page: "Course page",
     note: "Your notes",

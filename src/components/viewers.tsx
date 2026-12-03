@@ -153,8 +153,10 @@ function childrenText(node: ReactNode): string {
 }
 
 export function prepareMarkdown(text: string, kind: string) {
-  if (kind !== "guide") return text;
-  return text.replace(/<!--\s*page\s+(\d+)\s*-->/g, "\n\n## Guide page $1\n\n").replace(/^Current layout:.*$/gm, "");
+  if (kind !== "guide" && kind !== "lab") return text;
+  return text
+    .replace(/<!--\s*(?:guide\s+)?page\s+(\d+)\s*-->/g, "\n\n## Guide page $1\n\n")
+    .replace(/^Current layout:.*$/gm, "");
 }
 
 export function MarkdownView({ text, section }: { text: string; section?: string }) {

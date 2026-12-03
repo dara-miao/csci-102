@@ -278,7 +278,7 @@ def md_sections(text: str) -> list[dict]:
 
 
 def guide_sections(text: str) -> list[dict]:
-    parts = re.split(r"<!--\s*page\s+(\d+)\s*-->", text)
+    parts = re.split(r"<!--\s*(?:guide\s+)?page\s+(\d+)\s*-->", text)
     # parts[0] is preamble, then pairs of (num, body)
     sections = []
     if parts[0].strip():
@@ -559,6 +559,173 @@ HOMEWORK = [
     },
 ]
 
+# Codio labs. Topic labs attach to a roadmap unit. Review labs stay on the
+# exam-prep section instead of a single topic unit. Week 14 was not in the drop.
+LABS = [
+    {
+        "id": "week02",
+        "title": "Week 2 · Unit 1 and Codio intro",
+        "folder": "labs/week02_Unit1_and_Codio_Intro",
+        "units": ["expressions"],
+        "examPrep": False,
+        "blurb": "How Codio is organized, then the first programs: files, compile, run, and playback.",
+        "skills": [
+            "hello.cpp and prog1.cpp: create a file, compile it, and run it",
+            "The guide covers the file tree, checkpoints, the terminal, and code playback",
+        ],
+    },
+    {
+        "id": "week03",
+        "title": "Week 3 · Expressions and variables",
+        "folder": "labs/week03_Expressions_and_Variables",
+        "units": ["expressions"],
+        "examPrep": False,
+        "blurb": "Trace assignments, then print decimals and write small expressions.",
+        "skills": [
+            "trace-ex1.cpp and trace-ex2.cpp: walk variables by hand",
+            "decimals.cpp and iomanip.cpp: fixed and setprecision",
+            "pi.cpp, apy.cpp, and root-solver.cpp: types, casting, and formulas",
+        ],
+    },
+    {
+        "id": "week04",
+        "title": "Week 4 · Conditionals",
+        "folder": "labs/week04_Conditionals",
+        "units": ["conditionals"],
+        "examPrep": False,
+        "blurb": "Write short if / else if / else programs from a blank file, then trace one.",
+        "skills": [
+            "ex1.cpp, ex2.cpp, and ex3.cpp: muscle-memory programs, including months to years",
+            "sales-tax.cpp, guess-age.cpp, and menu.cpp: branches",
+            "trace.cpp: trace a conditional",
+        ],
+    },
+    {
+        "id": "week05",
+        "title": "Week 5 · Loops",
+        "folder": "labs/week05_Loops",
+        "units": ["loops"],
+        "examPrep": False,
+        "blurb": "Trace while and for loops, then write one.",
+        "skills": [
+            "trace1.cpp, trace2.cpp, and trace3.cpp: keep a table of the loop variables",
+            "plot.cpp: write a loop",
+            "trace1-sol.cpp is a solution copy",
+        ],
+    },
+    {
+        "id": "week06",
+        "title": "Week 6 · Writing loops",
+        "folder": "labs/week06_Writing_Loops",
+        "units": ["loops"],
+        "examPrep": False,
+        "blurb": "Write for and while loops: roulette, the next odd, a sum, a parabola, and digits.",
+        "skills": [
+            "roulette.cpp, next-odd.cpp, and sum-of-bets.cpp",
+            "parabola.cpp and sum-digits.cpp",
+            "banca.cpp is the extra loop exercise in this project",
+        ],
+    },
+    {
+        "id": "week07",
+        "title": "Week 7 · Midterm review",
+        "folder": "labs/week07_Midterm_Review",
+        "units": ["expressions", "conditionals", "loops"],
+        "examPrep": True,
+        "blurb": "Review before midterm 1: loop tracing and short coding exercises.",
+        "skills": [
+            "loop.cpp and vol.cpp",
+            "The guide lists topics from lectures 1 through loops",
+        ],
+    },
+    {
+        "id": "week08",
+        "title": "Week 8 · Arrays",
+        "folder": "labs/week08_Arrays",
+        "units": ["arrays"],
+        "examPrep": False,
+        "blurb": "Declare a fixed array, trace one, and write two small array programs.",
+        "skills": [
+            "tracing.cpp: fill an array in a loop and say what prints",
+            "netflix.cpp and sumpairs.cpp: coding exercises",
+        ],
+    },
+    {
+        "id": "week09",
+        "title": "Week 9 · Strings",
+        "folder": "labs/week09_Strings",
+        "units": ["strings"],
+        "examPrep": False,
+        "blurb": "Character arrays versus C++ strings, then tracing and short string programs.",
+        "skills": [
+            "stringTF.cpp: true/false on char arrays and std::string",
+            "capitalization.cpp, extract-pwd.cpp, and secretAgent.cpp",
+        ],
+    },
+    {
+        "id": "week10",
+        "title": "Week 10 · Nested loops",
+        "folder": "labs/week10_Nested_Loops",
+        "units": ["nested"],
+        "examPrep": False,
+        "blurb": "A loop inside a loop: trace one, then GCD and pattern programs.",
+        "skills": [
+            "tracing.cpp: trace nested loops",
+            "gcd.cpp: greatest common divisor",
+            "pattern0.cpp through pattern4.cpp: grids drawn with two indices",
+        ],
+    },
+    {
+        "id": "week11",
+        "title": "Week 11 · Midterm 2 review",
+        "folder": "labs/week11_MT2_Review",
+        "units": ["arrays", "strings", "nested", "functions"],
+        "examPrep": True,
+        "blurb": "Open review before midterm 2: input patterns, homework, and sample midterms.",
+        "skills": [
+            "letters.cpp, count_duplicates.cpp, and points2.cpp",
+            "letters-sol.cpp and points2-sol.cpp are solution copies",
+        ],
+    },
+    {
+        "id": "week12",
+        "title": "Week 12 · Functions",
+        "folder": "labs/week12_Functions",
+        "units": ["functions"],
+        "examPrep": False,
+        "blurb": "Trace calls, then write functions that take inputs and return a result.",
+        "skills": [
+            "wakeup.cpp, bank_balance.cpp, and dd.cpp",
+            "Prototype, call, and return",
+        ],
+    },
+    {
+        "id": "week13",
+        "title": "Week 13 · Functions, part 2",
+        "folder": "labs/week13_Functions_Part2",
+        "units": ["functions", "arrays"],
+        "examPrep": False,
+        "blurb": "Pass arrays into functions and pull repeated code into a function.",
+        "skills": [
+            "sum.cpp, split.cpp, and combine_arrays.cpp: arrays passed to a function",
+            "admit.cpp, max_to_end.cpp, and climate.cpp",
+            "tracing.cpp: trace a call",
+        ],
+    },
+    {
+        "id": "week15",
+        "title": "Week 15 · Final review",
+        "folder": "labs/week15_Final_Review",
+        "units": ["nested", "functions"],
+        "examPrep": True,
+        "blurb": "Last lab. Nested loops, functions, and sample-final questions.",
+        "skills": [
+            "charfunc.cpp and unique.cpp / unique2.cpp",
+            "The guide names nested loops and functions as the final focus",
+        ],
+    },
+]
+
 
 SLIDE_TITLES = {
     "CS102-Lec-CompileDebug.pdf": "Compile and debug",
@@ -568,6 +735,42 @@ SLIDE_TITLES = {
 }
 
 EXAMS = [
+    {
+        "id": "fi-20203",
+        "semester": "Sample finals",
+        "semesterOrder": -3,
+        "title": "Fall 2020 final",
+        "file": "gradescope/FI-20203/CS102-20203Final.pdf",
+        "solution": False,
+        "priority": True,
+        "gradescopePdf": "gradescope/FI-20203/gradescope_page_FI-20203.pdf",
+        "codeDir": "gradescope/FI-20203",
+        "note": "Gradescope sample final FI-20203. Official exam PDF, Gradescope question print, and skeleton .cpp files. Attempt this before the published solution key.",
+    },
+    {
+        "id": "fi-20211",
+        "semester": "Sample finals",
+        "semesterOrder": -2,
+        "title": "Spring 2021 final",
+        "file": "gradescope/FI-20211/CS102-20211-Final.pdf",
+        "solution": False,
+        "priority": True,
+        "gradescopePdf": "gradescope/FI-20211/gradescope_page_FI-20211.pdf",
+        "codeDir": "gradescope/FI-20211",
+        "note": "Gradescope sample final FI-20211. Official exam PDF, Gradescope question print, and skeleton .cpp files. Attempt this before the published solution key.",
+    },
+    {
+        "id": "fi-20213",
+        "semester": "Sample finals",
+        "semesterOrder": -1,
+        "title": "Fall 2021 final",
+        "file": "gradescope/FI-20213/CS102-20213-Final.pdf",
+        "solution": False,
+        "priority": True,
+        "gradescopePdf": "gradescope/FI-20213/gradescope_page_FI-20213.pdf",
+        "codeDir": "gradescope/FI-20213",
+        "note": "Gradescope sample final FI-20213. Official exam PDF, Gradescope question print, and skeleton .cpp files. Attempt this before the published solution key.",
+    },
     {
         "id": "fa26-mt1",
         "semester": "Fall 2026",
@@ -676,7 +879,7 @@ EXAMS = [
         "title": "Final solutions",
         "file": "materials/exams/CS102-20203Final-Sol.pdf",
         "solution": True,
-        "note": "Published final solutions. The Gradescope blank exam is not in this archive.",
+        "note": "Published solutions for the Fall 2020 sample final (FI-20203).",
     },
     {
         "id": "sp21-mt2",
@@ -704,7 +907,7 @@ EXAMS = [
         "title": "Final solutions",
         "file": "materials/exams/CS102-20211-Final-Sol.pdf",
         "solution": True,
-        "note": "Published final solutions. The Gradescope blank exam is not in this archive.",
+        "note": "Published solutions for the Spring 2021 sample final (FI-20211).",
     },
     {
         "id": "fa21-final-sol",
@@ -713,7 +916,7 @@ EXAMS = [
         "title": "Final solutions",
         "file": "materials/exams/CS102-20213-Final-Sol.pdf",
         "solution": True,
-        "note": "Published final solutions. The Gradescope blank exam is not in this archive.",
+        "note": "Published solutions for the Fall 2021 sample final (FI-20213).",
     },
     {
         "id": "mt1-prac",
@@ -948,6 +1151,52 @@ def main() -> None:
                         f"No unit keyword match: {exam['semester']} {exam['title']} section {section['title']}."
                     )
 
+    exam_related: dict[str, list[str]] = {exam["id"]: [] for exam in EXAMS}
+    for exam in EXAMS:
+        gradescope_pdf = exam.get("gradescopePdf")
+        if gradescope_pdf:
+            path = SOURCE / gradescope_pdf
+            if not path.exists():
+                gaps.append(f"Missing Gradescope question print {gradescope_pdf}.")
+            else:
+                raw_pages = pdf_pages(path)
+                text_pages = []
+                for index, raw in enumerate(raw_pages, start=1):
+                    text = clean(raw)
+                    if text:
+                        text_pages.append({"n": index, "text": text, "anchor": ""})
+                record = push_doc(
+                    docs,
+                    gradescope_pdf,
+                    id=f"exam-{exam['id']}-gradescope",
+                    kind="exam",
+                    title=f"{exam['semester']} · {exam['title']} · Gradescope question text",
+                    text_pages=text_pages or [{"n": 1, "text": "", "anchor": ""}],
+                    solution=False,
+                    examId=exam["id"],
+                )
+                exam_related[exam["id"]].append(record["id"])
+        code_dir = exam.get("codeDir")
+        if not code_dir:
+            continue
+        root = SOURCE / code_dir
+        if not root.exists():
+            gaps.append(f"Missing skeleton directory {code_dir}.")
+            continue
+        for path in sorted(root.glob("*.cpp")):
+            rel = str(path.relative_to(SOURCE)).replace("\\", "/")
+            source = path.read_text(encoding="utf-8", errors="replace")
+            code_doc = push_doc(
+                docs,
+                rel,
+                kind="code",
+                title=path.name,
+                units=score_units(source),
+                examId=exam["id"],
+                text_pages=[{"n": 1, "text": clean(source)[:20000], "anchor": ""}],
+            )
+            exam_related[exam["id"]].append(code_doc["id"])
+
     # Codio homework guides and code
     hw_docs: dict[str, dict] = {}
     for hw in HOMEWORK:
@@ -1045,6 +1294,55 @@ def main() -> None:
             "altGuideId": f"{hw['id']}-alt-guide" if hw["alt"] else None,
         }
 
+    lab_docs: dict[str, dict] = {}
+    for lab in LABS:
+        guide = SOURCE / lab["folder"] / "guide.md"
+        if not guide.exists():
+            gaps.append(f"Missing lab guide {lab['folder']}/guide.md.")
+            continue
+        guide_text = guide.read_text(encoding="utf-8", errors="replace")
+        sections = guide_sections(guide_text)
+        guide_doc = push_doc(
+            docs,
+            f"{lab['folder']}/guide.md",
+            id=f"{lab['id']}-guide",
+            kind="lab",
+            title=lab["title"],
+            units=list(lab["units"]),
+            text_pages=[{"n": s["n"], "text": s["text"], "anchor": s["anchor"]} for s in sections],
+        )
+        code_ids = []
+        project = SOURCE / lab["folder"] / "project"
+        if not project.exists():
+            gaps.append(f"Missing lab project {lab['folder']}/project.")
+        else:
+            for path in sorted(project.rglob("*")):
+                if not path.is_file() or path.suffix.lower() not in {".cpp", ".h", ".hpp"} or is_elf(path):
+                    continue
+                rel = str(path.relative_to(SOURCE)).replace("\\", "/")
+                solution = "/sol/" in f"/{rel}" or path.name.endswith("-sol.cpp")
+                source = path.read_text(encoding="utf-8", errors="replace")
+                code_doc = push_doc(
+                    docs,
+                    rel,
+                    kind="code",
+                    title=f"{path.name} (solution)" if solution else path.name,
+                    units=list(lab["units"]),
+                    solution=solution,
+                    text_pages=[{"n": 1, "text": clean(source)[:20000], "anchor": ""}],
+                )
+                code_ids.append(code_doc["id"])
+        lab_docs[lab["id"]] = {
+            "id": lab["id"],
+            "title": lab["title"],
+            "blurb": lab["blurb"],
+            "skills": lab["skills"],
+            "units": lab["units"],
+            "examPrep": lab["examPrep"],
+            "guideId": guide_doc["id"],
+            "codeIds": code_ids,
+        }
+
     # Legacy public writeups
     legacy_hw = []
     for rel in LEGACY_PAGES:
@@ -1101,6 +1399,25 @@ def main() -> None:
             title=title,
             units=units,
             text_pages=[{"n": s["n"], "text": s["text"], "anchor": s["anchor"]} for s in sections],
+        )
+
+    for rel, title, units in (
+        ("gradescope/MT1_Info_Page.html", "Gradescope · Midterm 1 info", ["expressions", "conditionals", "loops"]),
+        (
+            "gradescope/MT2_Info_Page.html",
+            "Gradescope · Midterm 2 info",
+            ["strings", "nested", "arrays", "functions", "sorting"],
+        ),
+    ):
+        text = html_main_text(SOURCE / rel)
+        push_doc(
+            docs,
+            rel,
+            kind="html",
+            title=title,
+            units=units,
+            searchable=True,
+            text_pages=[{"n": 1, "text": text[:15000], "anchor": "info"}],
         )
 
     # Notes
@@ -1186,9 +1503,11 @@ def main() -> None:
     gaps.extend(
         [
             "HW1a (DivAndMod) and HW1b (Expressions) were not in the archive.",
-            "Gradescope’s interactive sample finals and the Codio labs are not in this drop. The published final solution PDFs for Fall 2020, Spring 2021, and Fall 2021 are included.",
-            "No Codio assignment is only about strings. Portfolio and Practice HW8 are the string practice in this archive.",
-            "No Codio assignment teaches bubble sort or selection sort. Lecture 25 is the source. Practice HW8 only asks for a leaderboard in candy order.",
+            "Codio labs in this drop are weeks 2–13 and week 15. There is no week 14 lab.",
+            "Week 2 (Unit 1 and Codio intro) and week 3 (expressions and variables) are linked from Data types and expressions.",
+            "No lab folder is only about sorting. Lecture 25 is still the sorting source. Practice HW8 only asks for a leaderboard in candy order.",
+            "No Fall 2026 Codio homework is only about strings. The week 9 lab is the strings practice. Portfolio and Practice HW8 also use strings.",
+            "Sample finals FI-20203, FI-20211, and FI-20213 include the official PDF, the Gradescope question print, and skeleton .cpp files. The published solution PDFs for those semesters are separate entries.",
             "The Fall 2026 midterm preview PDFs redact program text (placeholders such as “Code to trace”). They are not a substitute for the paper you sat.",
             "There is no Fall 2026 midterm 1 solution file in the archive.",
             "Lecture recordings are Zoom links in LectureRecordings.csv. The videos were not downloaded.",
@@ -1222,6 +1541,7 @@ def main() -> None:
     for unit in UNITS:
         hw_ids = [hw["id"] for hw in HOMEWORK if unit["id"] in hw["units"]]
         legacy_ids = [hw["id"] for hw in legacy_hw if unit["id"] in hw["units"]]
+        lab_ids = [lab["id"] for lab in LABS if unit["id"] in lab["units"] and not lab["examPrep"]]
         units_out.append(
             {
                 "id": unit["id"],
@@ -1233,6 +1553,7 @@ def main() -> None:
                 "blurb": unit["blurb"],
                 "slideIds": unit_slide_ids[unit["id"]],
                 "hwIds": hw_ids,
+                "labIds": lab_ids,
                 "legacyHwIds": legacy_ids,
                 "noteIds": note_units[unit["id"]],
                 "questionIds": unit_question_ids[unit["id"]],
@@ -1249,8 +1570,10 @@ def main() -> None:
                 "title": exam["title"],
                 "docId": f"exam-{exam['id']}",
                 "solution": exam["solution"],
+                "priority": bool(exam.get("priority")),
                 "note": exam["note"],
                 "questionIds": exam_question_ids[exam["id"]],
+                "relatedDocIds": exam_related[exam["id"]],
             }
         )
 
@@ -1267,6 +1590,8 @@ def main() -> None:
         "gradingExcerpt": grading_excerpt,
         "units": units_out,
         "homework": list(hw_docs.values()) + legacy_hw,
+        "labs": list(lab_docs.values()),
+        "examPrepLabIds": [lab["id"] for lab in LABS if lab["examPrep"]],
         "docs": docs,
         "questions": questions,
         "drills": drills,
@@ -1285,8 +1610,10 @@ def main() -> None:
     for unit in units_out:
         print(
             f"  {unit['id']}: slides {len(unit['slideIds'])} hw {len(unit['hwIds'])} "
+            f"labs {len(unit['labIds'])} "
             f"legacy {len(unit['legacyHwIds'])} notes {len(unit['noteIds'])} questions {len(unit['questionIds'])}"
         )
+    print(f"labs {len(lab_docs)} exam-prep {[lab['id'] for lab in LABS if lab['examPrep']]}")
     missing = [unit["id"] for unit in units_out if not unit["slideIds"] or not unit["hwIds"]]
     quiet = [unit["id"] for unit in units_out if not unit["questionIds"]]
     if missing:

@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import type { Catalog, Doc, Exam, Homework, Question, Unit } from "./types";
+import type { Catalog, Doc, Exam, Homework, Lab, Question, Unit } from "./types";
 
 type Store = {
   catalog: Catalog | null;
@@ -7,6 +7,7 @@ type Store = {
   doc: (id: string) => Doc | undefined;
   unit: (id: string) => Unit | undefined;
   hw: (id: string) => Homework | undefined;
+  lab: (id: string) => Lab | undefined;
   question: (id: string) => Question | undefined;
   exam: (id: string) => Exam | undefined;
 };
@@ -31,6 +32,7 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
   const docs = new Map(catalog?.docs.map((item) => [item.id, item]));
   const units = new Map(catalog?.units.map((item) => [item.id, item]));
   const homework = new Map(catalog?.homework.map((item) => [item.id, item]));
+  const labs = new Map(catalog?.labs.map((item) => [item.id, item]));
   const questions = new Map(catalog?.questions.map((item) => [item.id, item]));
   const exams = new Map(catalog?.exams.map((item) => [item.id, item]));
 
@@ -40,6 +42,7 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
     doc: (id) => docs.get(id),
     unit: (id) => units.get(id),
     hw: (id) => homework.get(id),
+    lab: (id) => labs.get(id),
     question: (id) => questions.get(id),
     exam: (id) => exams.get(id),
   };
