@@ -2,6 +2,7 @@ import { Navigate, Outlet, Route, Routes } from "react-router-dom";
 import { useCatalog } from "./catalog";
 import { Shell } from "./components/Shell";
 import { DocPage, DrillsPage, ExamsPage, InfoPage, LibraryPage, RecordingsPage, Roadmap, SearchPage, UnitPage } from "./pages";
+import { PracticeExam, PracticeHome, PracticeSandbox, QuestionPractice, TopicPractice } from "./practice/Practice";
 
 function Gate() {
   const { catalog, error } = useCatalog();
@@ -26,6 +27,11 @@ export function App() {
           <Route path="/doc/:id" element={<DocPage />} />
           <Route path="/exams" element={<ExamsPage />} />
           <Route path="/drills" element={<DrillsPage />} />
+          <Route path="/practice" element={<PracticeHome />} />
+          <Route path="/practice/sandbox" element={<PracticeSandbox />} />
+          <Route path="/practice/exam" element={<PracticeExam />} />
+          <Route path="/practice/topic/:topic" element={<TopicPractice />} />
+          <Route path="/practice/q/:id" element={<QuestionPractice />} />
           <Route path="/info" element={<InfoPage />} />
           <Route path="/search" element={<SearchPage />} />
           <Route path="/library" element={<LibraryPage />} />

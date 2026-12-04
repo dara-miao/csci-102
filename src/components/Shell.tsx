@@ -6,6 +6,7 @@ import { Input } from "./ui";
 
 const LINKS = [
   ["/", "Roadmap"],
+  ["/practice", "Practice"],
   ["/info", "Exam info"],
   ["/library?kind=slide", "Slides"],
   ["/library?kind=hw", "Homework"],

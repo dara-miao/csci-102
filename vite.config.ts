@@ -117,6 +117,22 @@ function contentPlugin(): Plugin {
 export default defineConfig({
   base: "./",
   plugins: [react(), tailwindcss(), contentPlugin()],
+  build: {
+    assetsInlineLimit: 0,
+    chunkSizeWarningLimit: 4000,
+    rollupOptions: {
+      output: {
+        assetFileNames: (assetInfo) => {
+          const sourceName = assetInfo.originalFileNames?.[0] || assetInfo.names?.[0] || assetInfo.name || "";
+          if (/\.(wasm|tar|pch)$/i.test(sourceName)) {
+            const base = sourceName.split("/").pop() || sourceName;
+            return `assets/${base}`;
+          }
+          return "assets/[name]-[hash][extname]";
+        },
+      },
+    },
+  },
   server: { host: "127.0.0.1", port: 4721, strictPort: true },
   preview: { host: "127.0.0.1", port: 4721, strictPort: true },
 });

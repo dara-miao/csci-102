@@ -42,6 +42,12 @@ export function Roadmap() {
       <p className="mt-4 max-w-3xl border-l-4 border-cardinal pl-3 text-ink/80">
         Cumulative, but study strings, nested loops, arrays, and functions first. Lecture 25 is bubble sort, selection sort, and linear versus quadratic.
       </p>
+      <Section title="Practice">
+        <p className="max-w-3xl text-sm text-ink/75">
+          A question bank and an in-browser C++ editor. Mastery is saved in this browser.
+        </p>
+        <Link className="mt-2 inline-block font-semibold text-cardinal" to="/practice">Open practice</Link>
+      </Section>
       <Section title="Study these first">
         <div className="grid gap-3 md:grid-cols-2">
           {focus.map((unit) => (
@@ -167,6 +173,9 @@ export function UnitPage() {
         {found.focus ? <Badge tone="focus">Final focus</Badge> : <Badge>Cumulative</Badge>}
       </div>
       <p className="mt-3 max-w-3xl text-lg text-ink/80">{found.blurb}</p>
+      <p className="mt-2 text-sm">
+        <Link className="font-semibold text-cardinal" to={`/practice/topic/${found.id}`}>Practice this unit</Link>
+      </p>
       <div className="mt-4">
         <Check id={`unit:${found.id}`}>I have reviewed this unit</Check>
       </div>
