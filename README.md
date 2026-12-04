@@ -1,41 +1,33 @@
-# CSCI 102 final desk
+# CSCI 102 Study Site
 
-A personal study site for USC CSCI 102, Fall 2026 (Mark Redekopp). It holds the lecture slides, past exams, Codio homework, course pages, and lecture notes that were in the source archives, and it indexes them so a search hit opens the page it came from.
+A private study desk for USC CSCI 102, Fall 2026. Slides, homework, labs, and past exams, indexed so a search hit opens the page it came from.
 
-The material is copyrighted course content. Run it locally. Do not publish it.
+[![Open the site](https://img.shields.io/badge/Open_the_site-password_protected-8d1d1d?style=for-the-badge)](https://dara-miao.github.io/csci-102/)
 
-## Final
+The public site is locked. Nothing in the deployed folder is readable until the password is entered in the browser.
 
-Saturday, December 12, 2026, 11:00 a.m. Pacific, THH 101, 75 minutes, on paper, closed book. Cumulative, with the first pass on strings, nested loops, arrays, and functions (Lectures 12–25).
+## What's inside
 
-## Run
+| | |
+| --- | --- |
+| Roadmap | Units in final-exam order, with the focus topics first |
+| Lecture slides | The lecture decks, linked from each unit |
+| Homework | Fall 2026 Codio guides and project code |
+| Labs | Codio labs by topic, plus midterm and final review labs |
+| Past exams | Sample finals first, then earlier papers and solution keys |
+| Search | Slide text, exam pages, guides, and `.cpp` files |
 
-The built site is in `dist/` (pages, search index, and course files). From that folder:
+## How it works
+
+The site is static. At build time every file is encrypted with **AES-GCM**. The key is derived in the browser with **PBKDF2** when you unlock the page. A service worker then decrypts each request, so search and the PDF viewer keep working. Only that encrypted output is deployed. The lock page is the only HTML GitHub Pages serves in the clear.
+
+## Redeploying
+
+A push to `main` runs the Pages workflow and publishes the encrypted folder.
+
+This environment cannot rerun a workflow or send `workflow_dispatch`. To redeploy without changing files, push an empty commit:
 
 ```bash
-npx serve -l 43123 .
+git commit --allow-empty -m "Redeploy the site."
+git push origin main
 ```
-
-Open http://127.0.0.1:43123
-
-PDF.js needs that HTTP server. Opening `index.html` as a file will not load the slides.
-
-To rebuild from source first:
-
-```bash
-npm install
-npm run build
-cd dist
-npx serve -l 43123 .
-```
-
-## What is where
-
-- `source/` is the extracted archive: slides, exams, Codio `hw/`, course `pages/`, and `notes/`.
-- The Roadmap ties each unit to its lecture decks, the Fall 2026 Codio homework, past-exam pages, and your notes. Checkboxes stay in this browser (`localStorage`).
-- Search covers slide text, exam text, homework guides, C++ files, course pages, and notes.
-- Tracing drills are pages whose own wording asks for a trace or an output. They link back to that page.
-
-## Not in this archive
-
-HW1a and HW1b were not captured. Gradescope’s interactive sample exams and the Codio labs are not here yet. The published final solution PDFs for Fall 2020, Spring 2021, and Fall 2021 are. Lecture recordings are Zoom links only.
