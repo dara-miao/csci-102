@@ -1,8 +1,11 @@
 /* Decrypts ciphertext under app/ after the lock page hands over the AES key.
-   The key lives in the page's sessionStorage. This file has no course material. */
-const STORAGE_WAIT = "cs102.key";
+   The key lives in the page's sessionStorage. This file has no course material.
+   A restarted worker has an empty memory, so it asks the open page for the key
+   again before refusing a request. */
+const STORAGE_KEY = "cs102.key";
 
 let aesKey = null;
+let keyPromise = null;
 
 self.addEventListener("install", (event) => {
   event.waitUntil(self.skipWaiting());
@@ -19,29 +22,71 @@ function bytesFromBase64(value) {
   return out;
 }
 
+function importAes(value) {
+  return crypto.subtle.importKey("raw", bytesFromBase64(value), "AES-GCM", false, ["decrypt"]);
+}
+
+function rememberKey(value) {
+  if (!value) return Promise.resolve(false);
+  return importAes(value)
+    .then((key) => {
+      aesKey = key;
+      return true;
+    })
+    .catch(() => false);
+}
+
 self.addEventListener("message", (event) => {
   const data = event.data || {};
   if (data.type !== "key" || typeof data.key !== "string") return;
   const port = event.ports && event.ports[0];
-  crypto.subtle
-    .importKey("raw", bytesFromBase64(data.key), "AES-GCM", false, ["decrypt"])
-    .then((key) => {
-      aesKey = key;
-      if (port) port.postMessage({ ok: true });
-    })
-    .catch(() => {
-      aesKey = null;
-      if (port) port.postMessage({ ok: false });
-    });
+  rememberKey(data.key).then((ok) => {
+    if (port) port.postMessage({ ok });
+  });
 });
+
+function requestKeyFromClients() {
+  return self.clients.matchAll({ includeUncontrolled: true, type: "window" }).then((clients) => {
+    if (!clients.length) return false;
+    return new Promise((resolve) => {
+      const timeout = setTimeout(() => {
+        self.removeEventListener("message", onMessage);
+        resolve(Boolean(aesKey));
+      }, 2000);
+      function onMessage(event) {
+        const data = event.data || {};
+        if (data.type !== "key" || typeof data.key !== "string" || !data.key) return;
+        rememberKey(data.key).then((ok) => {
+          clearTimeout(timeout);
+          self.removeEventListener("message", onMessage);
+          resolve(ok);
+        });
+      }
+      self.addEventListener("message", onMessage);
+      for (const client of clients) client.postMessage({ type: "need-key" });
+    });
+  });
+}
+
+function ensureKey() {
+  if (aesKey) return Promise.resolve(true);
+  if (!keyPromise) {
+    keyPromise = requestKeyFromClients().finally(() => {
+      keyPromise = null;
+    });
+  }
+  return keyPromise;
+}
 
 function contentType(path) {
   const dot = path.lastIndexOf(".");
-  const ext = dot >= 0 ? path.slice(dot).toLowerCase() : "";
+  const query = path.indexOf("?");
+  const clean = query >= 0 ? path.slice(0, query) : path;
+  const ext = dot >= 0 ? clean.slice(clean.lastIndexOf(".")).toLowerCase() : "";
   const types = {
     ".html": "text/html; charset=utf-8",
-    ".js": "text/javascript; charset=utf-8",
-    ".mjs": "text/javascript; charset=utf-8",
+    ".js": "text/javascript",
+    ".mjs": "text/javascript",
     ".css": "text/css; charset=utf-8",
     ".json": "application/json; charset=utf-8",
     ".pdf": "application/pdf",
@@ -59,12 +104,38 @@ function contentType(path) {
     ".c": "text/plain; charset=utf-8",
     ".csv": "text/csv; charset=utf-8",
     ".py": "text/plain; charset=utf-8",
+    ".sh": "text/plain; charset=utf-8",
     ".ico": "image/x-icon",
     ".map": "application/json",
     ".woff": "font/woff",
     ".woff2": "font/woff2",
+    ".xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
   };
   return types[ext] || "application/octet-stream";
+}
+
+function sniffedType(path, body) {
+  if (body.length >= 3 && body[0] === 0xff && body[1] === 0xd8 && body[2] === 0xff) return "image/jpeg";
+  if (body.length >= 8 && body[0] === 0x89 && body[1] === 0x50 && body[2] === 0x4e && body[3] === 0x47) return "image/png";
+  if (body.length >= 4 && body[0] === 0x25 && body[1] === 0x50 && body[2] === 0x44 && body[3] === 0x46) return "application/pdf";
+  return contentType(path);
+}
+
+const KEY_BRIDGE = `<script data-cs102-key-bridge>
+navigator.serviceWorker.addEventListener("message",function(event){
+  if(!event.data||event.data.type!=="need-key")return;
+  var key=sessionStorage.getItem(${JSON.stringify(STORAGE_KEY)});
+  if(!key)return;
+  var target=event.source||navigator.serviceWorker.controller;
+  if(target)target.postMessage({type:"key",key:key});
+});
+</script>`;
+
+function withKeyBridge(bytes) {
+  const html = new TextDecoder().decode(bytes);
+  if (html.includes("data-cs102-key-bridge")) return bytes;
+  const next = html.includes("<head>") ? html.replace("<head>", `<head>${KEY_BRIDGE}`) : KEY_BRIDGE + html;
+  return new TextEncoder().encode(next);
 }
 
 function bootDocument() {
@@ -72,7 +143,7 @@ function bootDocument() {
 <meta charset="utf-8">
 <title>Unlock</title>
 <script>
-const raw = sessionStorage.getItem(${JSON.stringify(STORAGE_WAIT)});
+const raw = sessionStorage.getItem(${JSON.stringify(STORAGE_KEY)});
 if (!raw) {
   location.replace(new URL("../", location.href).href);
 } else {
@@ -111,14 +182,17 @@ self.addEventListener("fetch", (event) => {
 async function serve(request, rel) {
   if (rel === "app" || rel === "app/") rel = "app/index.html";
   if (!aesKey) {
-    if (request.mode === "navigate") {
-      return new Response(bootDocument(), {
-        headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
-      });
+    const restored = await ensureKey();
+    if (!restored) {
+      if (request.mode === "navigate") {
+        return new Response(bootDocument(), {
+          headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
+        });
+      }
+      return new Response("locked", { status: 401, headers: { "Cache-Control": "no-store" } });
     }
-    return new Response("locked", { status: 401, headers: { "Cache-Control": "no-store" } });
   }
-  const cipherUrl = new URL(rel, self.registration.scope);
+  const cipherUrl = new URL(rel.split("?")[0], self.registration.scope);
   const raw = await fetch(cipherUrl, { cache: "no-store" });
   if (!raw.ok) return new Response("missing", { status: raw.status, headers: { "Cache-Control": "no-store" } });
   const buf = new Uint8Array(await raw.arrayBuffer());
@@ -129,13 +203,15 @@ async function serve(request, rel) {
   } catch {
     return new Response("locked", { status: 403, headers: { "Cache-Control": "no-store" } });
   }
+  let body = new Uint8Array(plain);
+  if (rel.split("?")[0] === "app/index.html") body = withKeyBridge(body);
+  const type = sniffedType(rel, body);
   const headers = new Headers();
-  headers.set("Content-Type", contentType(rel));
+  headers.set("Content-Type", type);
   headers.set("Cache-Control", "private, no-store");
-  headers.set("X-Content-Type-Options", "nosniff");
-  const total = plain.byteLength;
   const range = request.headers.get("Range");
-  if (range && range.startsWith("bytes=")) {
+  if (type === "application/pdf" && range && range.startsWith("bytes=")) {
+    const total = body.byteLength;
     const match = /^bytes=(\d*)-(\d*)$/.exec(range.trim());
     if (!match) return new Response(null, { status: 416, headers: { "Content-Range": `bytes */${total}` } });
     let start = match[1] === "" ? 0 : Number(match[1]);
@@ -144,13 +220,13 @@ async function serve(request, rel) {
       return new Response(null, { status: 416, headers: { "Content-Range": `bytes */${total}` } });
     }
     end = Math.min(end, total - 1);
-    const slice = plain.slice(start, end + 1);
+    const slice = body.slice(start, end + 1);
     headers.set("Content-Range", `bytes ${start}-${end}/${total}`);
     headers.set("Accept-Ranges", "bytes");
     headers.set("Content-Length", String(slice.byteLength));
     return new Response(slice, { status: 206, headers });
   }
-  headers.set("Accept-Ranges", "bytes");
-  headers.set("Content-Length", String(total));
-  return new Response(plain, { status: 200, headers });
+  headers.set("Accept-Ranges", "none");
+  headers.set("Content-Length", String(body.byteLength));
+  return new Response(body, { status: 200, headers });
 }

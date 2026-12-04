@@ -181,6 +181,14 @@
         }
       });
 
+      navigator.serviceWorker.addEventListener("message", (event) => {
+        if (!event.data || event.data.type !== "need-key") return;
+        const key = sessionStorage.getItem(STORAGE_KEY);
+        if (!key) return;
+        const target = event.source || navigator.serviceWorker.controller;
+        if (target) target.postMessage({ type: "key", key });
+      });
+
       const saved = sessionStorage.getItem(STORAGE_KEY);
       if (saved) {
         submit.disabled = true;
